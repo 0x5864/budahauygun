@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sen Ne Ödüyorsun? · Mobil tarifeler</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#172b29;font:16px/1.5 system-ui,sans-serif}header,main,footer{width:min(1080px,91%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:22px 0;border-bottom:1px solid #d7dcd5}strong{letter-spacing:-1px;font-size:21px}strong i{display:inline-block;background:#173b34;color:#d8fc83;border-radius:11px;padding:2px 10px;margin-right:6px;font-style:normal}button,select,input{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{background:none;border:0;font-size:14px;font-weight:650;padding:10px}main{padding:56px 0}h1{font-size:clamp(38px,5.4vw,69px);letter-spacing:-.061em;line-height:1.05;margin:0 0 18px}em{color:#12745f;font-style:normal}p{color:#536863;margin:0 0 32px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}form,article,dialog{border:1px solid #dde0d8;border-radius:25px;background:white;padding:clamp(20px,3vw,36px)}article{background:#133c35;color:white;border:none;overflow:hidden}nav{display:flex;background:#f2f4ef;border-radius:14px;padding:4px}nav button{flex:1;border-radius:11px}button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #172b291a}label{display:block;font-size:14px;font-weight:600;margin-top:20px}select,input{width:100%;padding:13px;border:1px solid #cdd6d2;border-radius:12px;background:white;margin-top:7px;font-size:17px;min-width:0}label:has(input){flex:1;min-width:0}.cta{width:100%;background:#d4fa80;border-radius:13px;font-size:17px;padding:15px;margin-top:25px}small{display:block;color:#61726e;font-size:13px;margin-top:16px}article small{color:#c3dad3}article b{background:#29534b;color:#dcf89f;font-size:12px;padding:6px 12px;border-radius:22px}h2{font-size:clamp(33px,4vw,49px);letter-spacing:-.05em;margin:18px 0 0;line-height:1.14}#caption{margin:7px 0;color:#d7e6e0}.chart{display:flex;align-items:end;gap:5px;height:104px;margin-top:25px;border-bottom:1px solid #69958b}.chart i{flex:1;background:#65998c;border-radius:5px 5px 0 0}.chart .hit{background:#d4fa80}.axis{font-size:12px;color:#c3dad3;margin-top:6px}.rule{border-top:1px dashed #64857e;margin:24px 0 16px}#detail{font-weight:600;font-size:18px}footer{padding:20px 0 40px;border-top:1px solid #d7dcd5;font-size:13px;color:#536863}dialog{width:min(92%,490px);color:inherit}dialog::backdrop{background:#102f2bb3}dialog h2{font-size:27px;margin-bottom:18px}dialog p{margin-bottom:10px}button:hover{filter:brightness(.94);text-decoration:underline} [hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:34px 0}strong{font-size:16px}header button{font-size:12px;padding:4px}nav button{font-size:13px;padding:9px 4px}footer{flex-wrap:wrap}}
+</style>
+<header><strong><i>₺</i>Sen Ne Ödüyorsun?</strong><button id="help">Nasıl çalışır? ↗</button></header>
+<main>
+<h1>Aynı pakete başkaları<br><em>kaç TL ödüyor?</em></h1>
+<p>Mobil tarife ücretini örnek fiyatlarla karşılaştır veya sana gelen iki teklifin yıllık farkını gör.</p>
+<div class="grid">
+<form id="calc">
+<nav><button type="button" id="demo" aria-pressed="true">Örnek fiyatlar</button><button type="button" id="pair" aria-pressed="false">İki teklifi kıyasla</button></nav>
+<label id="pack">İnternet paketin<select id="gb"><option>10 GB</option><option>20 GB</option><option selected>30 GB</option><option>50 GB</option></select></label>
+<div class="row">
+<label><span id="first">Aylık ödediğin tutar (TL)</span><input id="price" type="number" inputmode="decimal" required min="0.01" max="99999" step="0.01" value="580"></label>
+<label hidden id="second">2. teklif (TL/ay)<input id="other" type="number" inputmode="decimal" required min="0.01" max="99999" step="0.01" disabled placeholder="449"></label>
+</div>
+<button class="cta">Karşılaştır　→</button>
+<small>Bilgilerin cihazında kalır. Üyelik gerekmez.</small>
+</form>
+<article id="result" aria-live="polite" tabindex="-1">
+<div class="row"><b id="badge"></b><span id="size"></span></div>
+<h2 id="headline"></h2><div id="caption"></div>
+<div class="chart" id="bars" aria-hidden="true"></div>
+<div class="row axis"><span id="low"></span><span id="high"></span></div>
+<div class="rule"></div><div id="detail"></div><small id="note"></small>
+</article>
+</div></main>
+<footer><span>Sen Ne Ödüyorsun? · İlk taslak</span><span>Bu sürümde gerçek kullanıcı verisi toplanmaz.</span></footer>
+<dialog id="info"><h2>Nasıl çalışır?</h2><p>Örnek fiyatlar ekranında her paket için 21 kurgusal fiyat var. Ortanca, sıralı listenin tam ortasındaki tutar. Her çubuk bir fiyatı, açık yeşil çubuk senin ücretini gösterir.</p><p>İki teklif için tüm ek ücretleri içeren aylık tutarları gir. Hesap, fiyatların 12 ay sabit kaldığını varsayar. Paket haklarını ve cayma bedelini ayrıca kontrol et.</p><button class="cta" id="close">Anladım</button></dialog>
+<script>
+const el=id=>document.getElementById(id)
+const money=n=>(n/100).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL'
+let pair=false
+function render(){
+  const valid=el('calc').checkValidity()
+  const a=Math.round(el('price').valueAsNumber*100)
+  const base=[249,349,449,599][el('gb').selectedIndex]
+  const samples=[-120,-110,-95,-80,-75,-60,-58,-40,-30,-15,0,10,20,28,40,51,68,89,125,145,170].map(x=>(base+x)*100)
+  const b=pair?Math.round(el('other').valueAsNumber*100):samples[10]
+  const diff=Math.abs(a-b)
+  const put=(id,value)=>el(id).textContent=value
+  put('badge',pair?'Kendi tekliflerin':'Örnek veri · Kurgu')
+  put('size',pair?'12 ay':el('gb').value)
+  el('bars').replaceChildren()
+  for(const id of ['caption','detail','low','high'])put(id,'')
+  put('note',pair?'Her iki ücretin de 12 ay sabit kaldığı varsayılır.':'Bu örnek gerçek piyasa fiyatlarını veya tasarruf garantisini göstermez.')
+  if(!valid){put('headline','Tutarları gir');return}
+  put('headline',diff?money(diff)+(a>b?' fazla':' az'):'Fiyatlar eşit')
+  put('caption',pair?'İlk teklifin ikinciye göre aylık farkı':'Örnek ortancaya göre aylık farkın')
+  put('detail',pair?'Yıllık toplamlar  ·  '+money(a*12)+' / '+money(b*12):'Örnek ortanca  ·  '+money(b))
+  put('note','12 aylık fark '+money(diff*12)+'. '+el('note').textContent)
+  const list=pair?[a,b]:[...samples,a].sort((x,y)=>x-y)
+  list.forEach((value,index)=>{
+    const bar=document.createElement('i')
+    bar.style.height=Math.max(2,value/Math.max(...list)*100)+'%'
+    if(index===list.indexOf(a))bar.className='hit'
+    bar.title=money(value)
+    el('bars').append(bar)
+  })
+  put('low',(pair?'1. teklif · ':'')+money(list[0]))
+  put('high',(pair?'2. teklif · ':'')+money(list.at(-1)))
+}
+function mode(value){
+  pair=value
+  el('pack').hidden=pair
+  el('second').hidden=el('other').disabled=!pair
+  el('first').textContent=pair?'1. teklif (TL/ay)':'Aylık ödediğin tutar (TL)'
+  for(const id of ['demo','pair'])el(id).setAttribute('aria-pressed',String(pair===(id==='pair')))
+  render()
+}
+el('pair').onclick=()=>mode(true)
+el('demo').onclick=()=>mode(false)
+el('help').onclick=()=>el('info').showModal()
+el('close').onclick=()=>el('info').close()
+el('calc').oninput=render
+el('calc').onsubmit=e=>{e.preventDefault();render();el('result').focus()}
+render()
+</script>
+</html>
