@@ -1,84 +1,171 @@
 <!doctype html>
 <html lang="tr">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DahaUygun · Mobil tarifeler</title>
+<meta name="theme-color" content="#f7f8f2">
+<title>DahaUygun · Mobil tarife karşılaştırma</title>
+<meta name="description" content="Mobil tarifeleri aylık ücret, internet kotası, kampanya süresi ve geçiş masrafıyla karşılaştır. 12 aylık toplam maliyetini hesapla.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#172b29;font:16px/1.5 system-ui,sans-serif}header,main,footer{width:min(1080px,91%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:22px 0;border-bottom:1px solid #d7dcd5}strong{letter-spacing:-1px;font-size:21px}strong i{display:inline-block;background:#173b34;color:#d8fc83;border-radius:11px;padding:2px 10px;margin-right:6px;font-style:normal}button,select,input{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{background:none;border:0;font-size:14px;font-weight:650;padding:10px}main{padding:56px 0}h1{font-size:clamp(38px,5.4vw,69px);letter-spacing:-.061em;line-height:1.05;margin:0 0 18px}em{color:#12745f;font-style:normal}p{color:#536863;margin:0 0 32px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}form,article,dialog{border:1px solid #dde0d8;border-radius:25px;background:white;padding:clamp(20px,3vw,36px)}article{background:#133c35;color:white;border:none;overflow:hidden}nav{display:flex;background:#f2f4ef;border-radius:14px;padding:4px}nav button{flex:1;border-radius:11px}button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #172b291a}label{display:block;font-size:14px;font-weight:600;margin-top:20px}select,input{width:100%;padding:13px;border:1px solid #cdd6d2;border-radius:12px;background:white;margin-top:7px;font-size:17px;min-width:0}label:has(input){flex:1;min-width:0}.cta{width:100%;background:#d4fa80;border-radius:13px;font-size:17px;padding:15px;margin-top:25px}small{display:block;color:#61726e;font-size:13px;margin-top:16px}article small{color:#c3dad3}article b{background:#29534b;color:#dcf89f;font-size:12px;padding:6px 12px;border-radius:22px}h2{font-size:clamp(33px,4vw,49px);letter-spacing:-.05em;margin:18px 0 0;line-height:1.14}#caption{margin:7px 0;color:#d7e6e0}.chart{display:flex;align-items:end;gap:5px;height:104px;margin-top:25px;border-bottom:1px solid #69958b}.chart i{flex:1;background:#65998c;border-radius:5px 5px 0 0}.chart .hit{background:#d4fa80}.axis{font-size:12px;color:#c3dad3;margin-top:6px}.rule{border-top:1px dashed #64857e;margin:24px 0 16px}#detail{font-weight:600;font-size:18px}footer{padding:20px 0 40px;border-top:1px solid #d7dcd5;font-size:13px;color:#536863}dialog{width:min(92%,490px);color:inherit}dialog::backdrop{background:#102f2bb3}dialog h2{font-size:27px;margin-bottom:18px}dialog p{margin-bottom:10px}button:hover{filter:brightness(.94);text-decoration:underline} [hidden]{display:none!important}
-@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:34px 0}strong{font-size:16px}header button{font-size:12px;padding:4px}nav button{font-size:13px;padding:9px 4px}footer{flex-wrap:wrap}}
-</style>
-<header><strong><i>₺</i>DahaUygun</strong><button id="help">Nasıl çalışır? ↗</button></header>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f2;color:#123b34;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(1120px,92%);margin:auto}
+header,footer,nav,.row,.brand,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:82px;border-bottom:1px solid #d8e2d9}a,button,summary{cursor:pointer;color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;font-weight:650}button:hover,a:hover{opacity:.82}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #44bc97;outline-offset:3px}
+.brand{gap:9px;font-size:25px;font-weight:820;letter-spacing:-1.3px}.brand svg{width:38px}
+nav{gap:32px;font-weight:600;font-size:14px}.pill{background:#e2f0e6;padding:7px 13px;border-radius:30px;font-size:13px;font-weight:650}
+.hero{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;padding:38px 0 32px}
+.hero svg{width:100%;max-height:252px}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,5.1vw,65px);letter-spacing:-.062em;line-height:1.05;margin:13px 0 17px}em{font-style:normal;color:#08795f}
+p,small{color:#516960;line-height:1.55}.hero p{font-size:18px;max-width:555px}.tag{font-size:12px;font-weight:750;letter-spacing:1.4px;color:#13775f}
+#calc{background:white;border:1px solid #dce6dd;box-shadow:0 12px 36px #20413309;display:grid;grid-template-columns:1.18fr 1fr;gap:14px;padding:12px;border-radius:29px}
+form,article{padding:26px;min-width:0}article{background:#103f36;color:#fff;border-radius:20px;display:flex;flex-direction:column;justify-content:center}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:#eef2ec;margin-bottom:21px}.tabs button{flex:1;padding:10px 4px;font-size:14px;border-radius:10px}.tabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #142b2420}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-size:14px;font-weight:630;min-width:0}input,select{width:100%;background:white;border:1px solid #cad7cf;border-radius:11px;padding:11px;margin-top:6px;font-size:16px;min-width:0;height:48px}
+input:focus,select:focus{outline:2px solid #26876c}input:invalid:not(:placeholder-shown){border-color:#ab5345}
+summary{font-weight:650}form details{margin-top:18px;font-size:14px}details .fields{margin-top:14px}
+.cta{background:#ccf879;color:#113a31;padding:14px 20px;border-radius:12px;width:100%;margin-top:22px;display:flex;align-items:center;justify-content:space-between}.cta span{font-size:22px;line-height:1}
+small{display:block;font-size:13px;margin-top:12px}article small{color:#c2dbd3}.badge{font-size:12px;font-weight:bold;padding:6px 11px;border-radius:20px;background:#2a564b;color:#dafe9b}
+#title{font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.045em;margin:21px 0 6px;color:#d3fa8a}#sub{color:#dfede7;font-size:15px}
+.track{height:10px;background:#366357;border-radius:10px;margin-top:7px;overflow:hidden}.track i{display:block;height:100%;background:#cef981;border-radius:10px}.metric+.track i{background:#81d9bf}#one{background:#cef981}.metric{font-size:14px;margin-top:16px}.metric b{text-align:right}
+article .actions{margin-top:18px;border-top:1px dashed #63877e;padding-top:14px}.actions button{font-size:13px;text-decoration:underline;text-underline-offset:4px}
+section,form,article{scroll-margin-top:18px}.block{margin-top:62px}h2{font-size:clamp(27px,3vw,36px);letter-spacing:-.045em;line-height:1.2;margin:8px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:24px}.card{background:#e0f2e9;border-radius:20px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}.card:nth-child(2){background:#f8e9d1}.card:nth-child(3){background:#e6e7fa}
+.card svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+h3{font-size:21px;margin:17px 0 6px;letter-spacing:-.6px}.card p{font-size:15px;margin-bottom:22px}.card button{margin-top:auto;font-size:15px}
+.faq{display:grid;grid-template-columns:1fr 1.65fr;gap:32px}.faq details{border-bottom:1px solid #ccd9d0;padding:19px 0}.faq summary{list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+'}.faq details[open] summary:after{content:'−'}.faq p{margin-top:12px;font-size:15px}
+footer{border-top:1px solid #d8e2d9;margin-top:65px;padding:26px 0;color:#50675e;font-size:14px} [hidden]{display:none!important}
+@media(max-width:850px){form,article{padding:18px}#calc{grid-template-columns:1fr 1fr;gap:4px}.card{padding:16px}nav{gap:16px}.hero p{font-size:16px}}
+@media(max-width:730px){header{height:66px}.brand{font-size:21px}.brand svg{width:32px}nav a:not(:last-child){display:none}.pill{font-size:12px}.hero{display:block;position:relative;padding:26px 0 21px}.hero svg{position:absolute;width:86px;right:0;top:3px}.hero h1{font-size:clamp(29px,8.6vw,45px);margin:19px 0 12px}.hero p{font-size:15px}#calc,.cards,.faq{grid-template-columns:1fr}#calc{padding:7px;border-radius:22px}form{padding:13px 9px 18px}.fields{gap:12px}label,.tabs button{font-size:13px}.block{margin-top:42px}.faq{gap:0}.card{padding:21px}.card p{margin-bottom:16px}.card svg{width:29px;height:29px}h3{margin-top:9px}footer{font-size:12px;margin-top:38px;flex-wrap:wrap}}
+</style></head>
+<body id="top">
+<header><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#123f36"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#d2fb86" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>DahaUygun</a>
+<nav><a href="#calc">Karşılaştır</a><a href="#examples">Örnekler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
 <main>
+<div class="hero"><div><span class="tag">MOBİL TARİFELER</span>
 <h1>Sen ne ödüyorsun,<br><em>başkaları ne ödüyor?</em></h1>
-<p>Mobil tarife ücretini örnek fiyatlarla karşılaştır veya sana gelen iki teklifin yıllık farkını gör.</p>
-<div class="grid">
-<form id="calc">
-<nav><button type="button" id="demo" aria-pressed="true">Örnek fiyatlar</button><button type="button" id="pair" aria-pressed="false">İki teklifi kıyasla</button></nav>
-<label id="pack">İnternet paketin<select id="gb"><option>10 GB</option><option>20 GB</option><option selected>30 GB</option><option>50 GB</option></select></label>
-<div class="row">
-<label><span id="first">Aylık ödediğin tutar (TL)</span><input id="price" type="number" inputmode="decimal" required min="0.01" max="99999" step="0.01" value="580"></label>
-<label hidden id="second">2. teklif (TL/ay)<input id="other" type="number" inputmode="decimal" required min="0.01" max="99999" step="0.01" disabled placeholder="449"></label>
+<p>İki teklifin 12 aylık maliyetini hesapla. Dilersen kendi ücretini örnek fiyatlarla karşılaştır.</p></div>
+<svg viewBox="0 0 380 250" aria-hidden="true">
+<ellipse cx="195" cy="222" rx="134" ry="11" fill="#dce9dc"/>
+<path d="M24 151C-3 56 203 2 318 64S310 215 201 214" fill="none" stroke="#76a597" stroke-dasharray="5 7" stroke-width="2"/>
+<g stroke="#133f36" stroke-width="3" stroke-linejoin="round">
+<g transform="rotate(-12 151 126)"><rect x="72" y="25" width="138" height="190" rx="21" fill="#123f36"/><rect x="66" y="19" width="138" height="190" rx="21" fill="#91dec0"/><path d="M116 33h38M119 195h36" stroke-width="6" stroke-linecap="round"/><path d="M85 114V99h15v15zm24 0V83h15v31zm24 0V65h15v49zm24 0V48h15v66z" fill="#d0fa80"/><path d="M85 136h93m-93 14h55" stroke-linecap="round"/></g>
+<g transform="rotate(10 224 128)"><path d="M154 45h137v164l-11-8-12 8-11-8-12 8-11-8-12 8-11-8-12 8-11-8-12 8-11-8-11 8z" fill="#fffef8"/>
+<path d="M171 68h54m14 0h34M171 88h100" stroke-width="6" stroke-linecap="round"/><path d="M168 104h109" stroke-dasharray="4 5"/><path d="M171 122h39m-39 15h60m-60 15h44" stroke="#8eaa9e" stroke-linecap="round" stroke-width="5"/>
+<path d="M171 182h101" stroke-width="4" stroke-dasharray="3 3 1 4 8 4"/></g>
+<circle cx="283" cy="164" r="43" fill="#173e34"/><circle cx="278" cy="158" r="43" fill="#d1fa7e"/><circle cx="278" cy="158" r="34" fill="none" stroke-width="1.5"/>
+<path d="M270 139v37q22 0 24-21m-32 0 24-10m-24 17 24-10" fill="none" stroke-width="4" stroke-linecap="round"/>
+<path d="M307 16q2 21 20 23-18 1-20 23-2-22-20-23 18-2 20-23zM43 133q1 14 15 16-14 2-15 16-2-14-15-16 13-2 15-16z" fill="#ffbd76"/></g></svg></div><section id="calc" aria-label="Tarife karşılaştırma">
+<form id="form"><div class="tabs"><button type="button" id="pair" aria-pressed="true">İki teklifi kıyasla</button><button type="button" id="demo" aria-pressed="false">Örnek fiyatlar</button></div>
+<div id="offers" class="fields">
+<label>1. teklif · TL/ay<input type="number" id="p0" min=".01" max="99999" step=".01" inputmode="decimal" required value="580"></label><label>2. teklif · TL/ay<input type="number" id="p1" min=".01" max="99999" step=".01" inputmode="decimal" required value="449"></label>
+<label>1. paket · GB/ay<input type="number" id="g0" min=".1" max="9999" step=".1" inputmode="decimal" required value="30"></label><label>2. paket · GB/ay<input type="number" id="g1" min=".1" max="9999" step=".1" inputmode="decimal" required value="30"></label>
 </div>
-<button class="cta">Karşılaştır　→</button>
-<small>Bilgilerin cihazında kalır. Üyelik gerekmez.</small>
-</form>
-<article id="result" aria-live="polite" tabindex="-1">
-<div class="row"><b id="badge"></b><span id="size"></span></div>
-<h2 id="headline"></h2><div id="caption"></div>
-<div class="chart" id="bars" aria-hidden="true"></div>
-<div class="row axis"><span id="low"></span><span id="high"></span></div>
-<div class="rule"></div><div id="detail"></div><small id="note"></small>
-</article>
-</div></main>
-<footer><span>DahaUygun · İlk taslak</span><span>Bu sürümde gerçek kullanıcı verisi toplanmaz.</span></footer>
-<dialog id="info"><h2>Nasıl çalışır?</h2><p>Örnek fiyatlar ekranında her paket için 21 kurgusal fiyat var. Ortanca, sıralı listenin tam ortasındaki tutar. Her çubuk bir fiyatı, açık yeşil çubuk senin ücretini gösterir.</p><p>İki teklif için tüm ek ücretleri içeren aylık tutarları gir. Hesap, fiyatların 12 ay sabit kaldığını varsayar. Paket haklarını ve cayma bedelini ayrıca kontrol et.</p><button class="cta" id="close">Anladım</button></dialog>
-<script>
+<details id="more"><summary>Kampanya ve tek seferlik masraflar</summary><small>İndirim varsa üstte ilk aylardaki fiyatı yaz. Fiyat değişmiyorsa süreyi 12 ay bırak.</small><div class="fields">
+<label>1. teklif<br>İlk fiyatın süresi (ay)<input type="number" id="m0" min="1" max="12" step="1" inputmode="numeric" value="12"  required></label><label>2. teklif<br>İlk fiyatın süresi (ay)<input type="number" id="m1" min="1" max="12" step="1" inputmode="numeric" value="12"  required></label><label>1. teklif<br>Sonraki ücret (TL/ay)<input type="number" id="r0" min="0.01" max="99999" step=".01" inputmode="decimal" value="" disabled placeholder="Sabit" required></label><label>2. teklif<br>Sonraki ücret (TL/ay)<input type="number" id="r1" min="0.01" max="99999" step=".01" inputmode="decimal" value="" disabled placeholder="Sabit" required></label><label>1. teklif<br>Ek masraf (TL)<input type="number" id="f0" min="0" max="99999" step=".01" inputmode="decimal" value="0"  required></label><label>2. teklif<br>Ek masraf (TL)<input type="number" id="f1" min="0" max="99999" step=".01" inputmode="decimal" value="0"  required></label>
+</div></details>
+<div id="samples" hidden><p>Bu bölümdeki fiyatlar tamamen kurgusal. Henüz gerçek kullanıcı verisi yok.</p><br><div class="fields"><label>Paketin<select id="gb" disabled><option>10 GB</option><option>20 GB</option><option selected>30 GB</option><option>50 GB</option></select></label><label>Ücretin (TL/ay)<input type="number" id="price" min=".01" max="99999" step=".01" inputmode="decimal" value="580" required disabled></label></div></div>
+<button class="cta">Karşılaştır <span>→</span></button>
+<div class="row"><small>Hesaplama cihazında yapılır.</small><button id="reset" type="button" style="font-size:13px;margin-top:12px">Sıfırla</button></div></form>
+<article id="result" tabindex="-1" aria-live="polite">
+<div class="row"><b class="badge" id="badge"></b><span id="period">12 ay</span></div>
+<h2 id="title"></h2><p id="sub"></p>
+<div id="chart"><div class="row metric"><span id="name0"></span><b id="sum0"></b></div><div class="track"><i id="one"></i></div><div class="row metric"><span id="name1"></span><b id="sum1"></b></div><div class="track"><i id="two"></i></div></div>
+<small id="note"></small><div class="actions"><b id="unit"></b><button id="copy">Özeti kopyala</button></div>
+<small id="status" hidden></small></article></section>
+<section class="block" id="examples"><span class="tag">ÖRNEK HESAPLAR</span><h2>Hangi teklif daha uygun?</h2><p>Bir senaryo seç, örnek tutarları kendi teklifinle değiştir.</p>
+<div class="cards">
+<div class="card"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24v18H4zM10 4v8m12-8v8M4 15h24m-18 6h4"/></svg><h3>İlk 3 ay indirimli</h3><p>İlk 3 ay 299 TL, sonra 549 TL. Yıl boyu 479 TL olan paketle kıyasla.</p><button id="eg0" aria-label="İlk 3 ay indirimli örneğini dene">Örneği dene ↗</button></div><div class="card"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10h25l-6-6M29 22H4l6 6"/></svg><h3>Operatör değişikliği</h3><p>Aylık 520 TL yerine 450 TL ödeyeceksin. 900 TL geçiş masrafına değer mi?</p><button id="eg1" aria-label="Operatör değişikliği örneğini dene">Örneği dene ↗</button></div><div class="card"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27v-7h5v7zM14 27V13h5v14zM23 27V5h5v22z"/></svg><h3>Daha fazla internet</h3><p>20 GB için 390 TL veya 40 GB için 550 TL. Hem toplamı hem GB maliyetini gör.</p><button id="eg2" aria-label="Daha fazla internet örneğini dene">Örneği dene ↗</button></div>
+</div></section>
+<section class="block faq" id="faq"><div><span class="tag">MERAK EDİLENLER</span><h2>Nasıl çalışır?</h2></div><div>
+<details open><summary>Fiyatlar gerçek kullanıcılardan mı geliyor?</summary><p>Henüz hayır. Örnek fiyatlar sekmesinde her paket için kurgusal bir ortanca değer kullanıyoruz. Ortanca, sıralanmış bir fiyat listesinin ortasındaki değerdir. Bu örnekler piyasa fiyatı hakkında bilgi vermez.</p></details>
+<details><summary>12 aylık maliyet nasıl hesaplanıyor?</summary><p>İlk fiyatı geçerli olduğu ay sayısıyla, sonraki fiyatı kalan ay sayısıyla çarpıp topluyoruz. Tek seferlik masrafı bir kez ekliyoruz. Vergi ve ek paketler için faturana yansıyacak toplam tutarı gir.</p></details>
+<details><summary>GB başına maliyet ne anlama geliyor?</summary><p>12 aylık toplamı yıllık internet kotasına bölüyoruz. Bu hesap her ay aynı kota verildiğini varsayar. Kullanmadığın interneti, çekim kalitesini ve sınırsız uygulama haklarını hesaba katmaz.</p></details>
+<details><summary>Bilgilerim kaydediliyor mu?</summary><p>Girdiğin fiyatlar tarayıcında hesaplanır ve sunucuya gönderilmez. Özeti kopyalarsan sonuç cihazının panosuna yazılır.</p></details></div></section>
+</main><footer><b>DahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script>
 const el=id=>document.getElementById(id)
+const val=id=>el(id).valueAsNumber
+const cents=id=>Math.round(val(id)*100)
 const money=n=>(n/100).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL'
-let pair=false
+const put=(id,t)=>el(id).textContent=t
+let demo=false,example=true,summary=''
+function total(i){
+  const months=val('m'+i)
+  return cents('p'+i)*months+(months<12?cents('r'+i)*(12-months):0)+cents('f'+i)
+}
 function render(){
-  const valid=el('calc').checkValidity()
-  const a=Math.round(el('price').valueAsNumber*100)
-  const base=[249,349,449,599][el('gb').selectedIndex]
-  const samples=[-120,-110,-95,-80,-75,-60,-58,-40,-30,-15,0,10,20,28,40,51,68,89,125,145,170].map(x=>(base+x)*100)
-  const b=pair?Math.round(el('other').valueAsNumber*100):samples[10]
+  el('status').hidden=true
+  for(const i of [0,1]){
+    const fixed=val('m'+i)===12
+    el('r'+i).disabled=demo||fixed
+    el('r'+i).placeholder=fixed?'Sabit':'Ücret gir'
+  }
+  put('badge',demo?'Kurgusal örnek':example?'Örnek hesap':'Tekliflerin')
+  put('period',demo?el('gb').value:'12 ay')
+  const valid=el('form').checkValidity()
+  el('chart').hidden=el('copy').hidden=!valid
+  if(!valid){
+    put('title','Tutarları kontrol et')
+    put('sub','Geçerli değerleri girdiğinde sonuç burada görünecek.')
+    put('note','');put('unit','')
+    return
+  }
+  const median=[249,349,449,599][el('gb').selectedIndex]*100
+  const a=demo?cents('price')*12:total(0)
+  const b=demo?median*12:total(1)
   const diff=Math.abs(a-b)
-  const put=(id,value)=>el(id).textContent=value
-  put('badge',pair?'Kendi tekliflerin':'Örnek veri · Kurgu')
-  put('size',pair?'12 ay':el('gb').value)
-  el('bars').replaceChildren()
-  for(const id of ['caption','detail','low','high'])put(id,'')
-  put('note',pair?'Her iki ücretin de 12 ay sabit kaldığı varsayılır.':'Bu örnek gerçek piyasa fiyatlarını veya tasarruf garantisini göstermez.')
-  if(!valid){put('headline','Tutarları gir');return}
-  put('headline',diff?money(diff)+(a>b?' fazla':' az'):'Fiyatlar eşit')
-  put('caption',pair?'İlk teklifin ikinciye göre aylık farkı':'Örnek ortancaya göre aylık farkın')
-  put('detail',pair?'Yıllık toplamlar  ·  '+money(a*12)+' / '+money(b*12):'Örnek ortanca  ·  '+money(b))
-  put('note','12 aylık fark '+money(diff*12)+'. '+el('note').textContent)
-  const list=pair?[a,b]:[...samples,a].sort((x,y)=>x-y)
-  list.forEach((value,index)=>{
-    const bar=document.createElement('i')
-    bar.style.height=Math.max(2,value/Math.max(...list)*100)+'%'
-    if(index===list.indexOf(a))bar.className='hit'
-    bar.title=money(value)
-    el('bars').append(bar)
+  const cheaper=a<b?'1. teklif':'2. teklif'
+  put('title',!diff?'Maliyetler eşit':demo?money(diff/12)+(a>b?' fazla':' az'):money(diff)+' fark')
+  put('sub',demo?'Aylık ücretin ile örnek ortanca arasındaki fark':diff?cheaper+' 12 ayda daha ucuz. Aylık ortalama fark '+money(diff/12)+'.':'İki teklifin yıllık toplamı aynı.')
+  ;[a,b].forEach((n,i)=>{
+    put('name'+i,demo?['Senin ücretin','Örnek ortanca'][i]:i+1+'. teklif')
+    put('sum'+i,money(demo?n/12:n))
+    el(i?'two':'one').style.width=n/Math.max(a,b)*100+'%'
   })
-  put('low',(pair?'1. teklif · ':'')+money(list[0]))
-  put('high',(pair?'2. teklif · ':'')+money(list.at(-1)))
+  put('note',demo?'Kurgusal fiyatlar piyasa verisi değildir. 12 aylık fark '+money(diff)+'.':
+    'GB başına maliyet · 1. teklif '+money(a/(12*val('g0')))+' / 2. teklif '+money(b/(12*val('g1')))+'.')
+  put('unit',demo?'Aylık tutarlar':val('g0')===val('g1')?val('g0')+' GB / ay':'Kotalar farklı')
+  summary=['DahaUygun · '+el('badge').textContent,el('unit').textContent,...[0,1].map(i=>el('name'+i).textContent+' '+el('sum'+i).textContent),el('title').textContent,el('sub').textContent,el('note').textContent].join('\n')
 }
 function mode(value){
-  pair=value
-  el('pack').hidden=pair
-  el('second').hidden=el('other').disabled=!pair
-  el('first').textContent=pair?'1. teklif (TL/ay)':'Aylık ödediğin tutar (TL)'
-  for(const id of ['demo','pair'])el(id).setAttribute('aria-pressed',String(pair===(id==='pair')))
+  demo=value
+  for(const id of ['offers','more','samples']){
+    const hidden=id==='samples'?!demo:demo
+    el(id).hidden=hidden
+    el(id).querySelectorAll('input,select').forEach(input=>input.disabled=hidden)
+  }
+  el('pair').setAttribute('aria-pressed',String(!demo))
+  el('demo').setAttribute('aria-pressed',String(demo))
   render()
 }
-el('pair').onclick=()=>mode(true)
-el('demo').onclick=()=>mode(false)
-el('help').onclick=()=>el('info').showModal()
-el('close').onclick=()=>el('info').close()
-el('calc').oninput=render
-el('calc').onsubmit=e=>{e.preventDefault();render();el('result').focus()}
-render()
-</script>
-</html>
+el('form').oninput=()=>{if(!demo)example=false;render()}
+el('form').addEventListener('invalid',e=>{if(el('more').contains(e.target))el('more').open=true},true)
+el('form').onsubmit=e=>{e.preventDefault();render();el('result').focus({preventScroll:true});el('result').scrollIntoView({block:'nearest'})}
+el('pair').onclick=()=>mode(false)
+el('demo').onclick=()=>mode(true)
+el('reset').onclick=()=>{
+  if(demo){el('price').value='';el('gb').selectedIndex=2}
+  else{
+    for(const i of [0,1]){
+      for(const key of ['p','g','r'])el(key+i).value=''
+      el('m'+i).value=12;el('f'+i).value=0
+    }
+    example=false;el('more').open=false
+  }
+  render();el(demo?'price':'p0').focus()
+}
+const scenarios=[[299,479,30,30,3,549,0],[520,450,30,30,12,'',900],[390,550,20,40,12,'',0]]
+scenarios.forEach((values,index)=>{
+  el('eg'+index).onclick=()=>{
+    el('form').reset()
+    ;['p0','p1','g0','g1','m0','r0','f1'].forEach((key,i)=>el(key).value=values[i])
+    example=true;el('more').open=index<2
+    mode(false);el('calc').scrollIntoView();el('p0').focus({preventScroll:true})
+  }
+})
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(summary);put('status','Özet kopyalandı.')}
+  catch{put('status',summary)}
+  el('status').hidden=false
+}
+mode(false)
+</script></body></html>
