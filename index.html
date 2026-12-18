@@ -36,14 +36,15 @@ h3{font-size:21px;margin:17px 0 6px;letter-spacing:-.6px}.card p{font-size:15px;
 footer{border-top:1px solid #d8e2d9;margin-top:65px;padding:26px 0;color:#50675e;font-size:14px} [hidden]{display:none!important}
 @media(max-width:850px){form,article{padding:18px}#calc{grid-template-columns:1fr 1fr;gap:4px}.card{padding:16px}nav{gap:16px}.hero p{font-size:16px}}
 @media(max-width:730px){header{height:66px}.brand{font-size:21px}.brand svg{width:32px}nav a:not(:last-child){display:none}.pill{font-size:12px}.hero{display:block;position:relative;padding:26px 0 21px}.hero svg{position:absolute;width:86px;right:0;top:3px}.hero h1{font-size:clamp(29px,8.6vw,45px);margin:19px 0 12px}.hero p{font-size:15px}#calc,.cards,.faq{grid-template-columns:1fr}#calc{padding:7px;border-radius:22px}form{padding:13px 9px 18px}.fields{gap:12px}label,.tabs button{font-size:13px}.block{margin-top:42px}.faq{gap:0}.card{padding:21px}.card p{margin-bottom:16px}.card svg{width:29px;height:29px}h3{margin-top:9px}footer{font-size:12px;margin-top:38px;flex-wrap:wrap}}
+.tariff{display:grid;grid-template-columns:1.4fr 1fr .7fr 1fr;gap:14px;align-items:center;padding:18px;border-bottom:1px solid #d9e4db;background:white}.tariff small{margin:3px 0}.tariff a{text-decoration:underline;font-size:13px}.tariff button{background:#e1f4dc;padding:9px;border-radius:10px;font-size:13px}.tariff strong{font-size:20px}.tariff .row{gap:6px;justify-content:start}#catalog{border-radius:16px;overflow:hidden;margin-top:12px}#plans .fields{margin-top:18px}#plans p{max-width:800px}#plans select,#form select{font-size:15px;text-overflow:ellipsis}@media(max-width:730px){.tariff{grid-template-columns:1fr 1fr;font-size:14px;padding:13px;gap:10px}.tariff button{padding:7px}.tariff strong{font-size:17px}nav a:first-child{display:block}nav{gap:8px}.pill{padding:6px}.brand{gap:4px;font-size:18px}.brand svg{width:25px}}
 </style></head>
 <body id="top">
 <header><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#123f36"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#d2fb86" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>DahaUygun</a>
-<nav><a href="#calc">Karşılaştır</a><a href="#examples">Örnekler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
+<nav><a href="#plans">Tarifeler</a><a href="#calc">Karşılaştır</a><a href="#examples">Örnekler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
 <main>
 <div class="hero"><div><span class="tag">MOBİL TARİFELER</span>
 <h1>Sen ne ödüyorsun,<br><em>başkaları ne ödüyor?</em></h1>
-<p>İki teklifin 12 aylık maliyetini hesapla. Dilersen kendi ücretini örnek fiyatlarla karşılaştır.</p></div>
+<p>İki teklifin 12 aylık maliyetini hesapla. Kendi ücretini gir veya <a href="#plans"><u>13 faturalı tarifeden</u></a> birini seç.</p></div>
 <svg viewBox="0 0 380 250" aria-hidden="true">
 <ellipse cx="195" cy="222" rx="134" ry="11" fill="#dce9dc"/>
 <path d="M24 151C-3 56 203 2 318 64S310 215 201 214" fill="none" stroke="#76a597" stroke-dasharray="5 7" stroke-width="2"/>
@@ -55,7 +56,7 @@ footer{border-top:1px solid #d8e2d9;margin-top:65px;padding:26px 0;color:#50675e
 <circle cx="283" cy="164" r="43" fill="#173e34"/><circle cx="278" cy="158" r="43" fill="#d1fa7e"/><circle cx="278" cy="158" r="34" fill="none" stroke-width="1.5"/>
 <path d="M270 139v37q22 0 24-21m-32 0 24-10m-24 17 24-10" fill="none" stroke-width="4" stroke-linecap="round"/>
 <path d="M307 16q2 21 20 23-18 1-20 23-2-22-20-23 18-2 20-23zM43 133q1 14 15 16-14 2-15 16-2-14-15-16 13-2 15-16z" fill="#ffbd76"/></g></svg></div><section id="calc" aria-label="Tarife karşılaştırma">
-<form id="form"><div class="tabs"><button type="button" id="pair" aria-pressed="true">İki teklifi kıyasla</button><button type="button" id="demo" aria-pressed="false">Örnek fiyatlar</button></div>
+<form id="form"><div class="fields" style="margin-bottom:15px"><label>1. tarife<select id="plan0"><option value="">Kendim gireceğim</option></select></label><label>2. tarife<select id="plan1"><option value="">Kendim gireceğim</option></select></label></div>
 <div id="offers" class="fields">
 <label>1. teklif · TL/ay<input type="number" id="p0" min=".01" max="99999" step=".01" inputmode="decimal" required value="580"></label><label>2. teklif · TL/ay<input type="number" id="p1" min=".01" max="99999" step=".01" inputmode="decimal" required value="449"></label>
 <label>1. paket · GB/ay<input type="number" id="g0" min=".1" max="9999" step=".1" inputmode="decimal" required value="30"></label><label>2. paket · GB/ay<input type="number" id="g1" min=".1" max="9999" step=".1" inputmode="decimal" required value="30"></label>
@@ -63,7 +64,7 @@ footer{border-top:1px solid #d8e2d9;margin-top:65px;padding:26px 0;color:#50675e
 <details id="more"><summary>Kampanya ve tek seferlik masraflar</summary><small>İndirim varsa üstte ilk aylardaki fiyatı yaz. Fiyat değişmiyorsa süreyi 12 ay bırak.</small><div class="fields">
 <label>1. teklif<br>İlk fiyatın süresi (ay)<input type="number" id="m0" min="1" max="12" step="1" inputmode="numeric" value="12"  required></label><label>2. teklif<br>İlk fiyatın süresi (ay)<input type="number" id="m1" min="1" max="12" step="1" inputmode="numeric" value="12"  required></label><label>1. teklif<br>Sonraki ücret (TL/ay)<input type="number" id="r0" min="0.01" max="99999" step=".01" inputmode="decimal" value="" disabled placeholder="Sabit" required></label><label>2. teklif<br>Sonraki ücret (TL/ay)<input type="number" id="r1" min="0.01" max="99999" step=".01" inputmode="decimal" value="" disabled placeholder="Sabit" required></label><label>1. teklif<br>Ek masraf (TL)<input type="number" id="f0" min="0" max="99999" step=".01" inputmode="decimal" value="0"  required></label><label>2. teklif<br>Ek masraf (TL)<input type="number" id="f1" min="0" max="99999" step=".01" inputmode="decimal" value="0"  required></label>
 </div></details>
-<div id="samples" hidden><p>Bu bölümdeki fiyatlar tamamen kurgusal. Henüz gerçek kullanıcı verisi yok.</p><br><div class="fields"><label>Paketin<select id="gb" disabled><option>10 GB</option><option>20 GB</option><option selected>30 GB</option><option>50 GB</option></select></label><label>Ücretin (TL/ay)<input type="number" id="price" min=".01" max="99999" step=".01" inputmode="decimal" value="580" required disabled></label></div></div>
+
 <button class="cta">Karşılaştır <span>→</span></button>
 <div class="row"><small>Hesaplama cihazında yapılır.</small><button id="clearFields" type="button" style="font-size:13px;margin-top:12px">Sıfırla</button></div></form>
 <article id="result" tabindex="-1" aria-live="polite">
@@ -72,12 +73,16 @@ footer{border-top:1px solid #d8e2d9;margin-top:65px;padding:26px 0;color:#50675e
 <div id="chart"><div class="row metric"><span id="name0"></span><b id="sum0"></b></div><div class="track"><i id="one"></i></div><div class="row metric"><span id="name1"></span><b id="sum1"></b></div><div class="track"><i id="two"></i></div></div>
 <small id="note"></small><div class="actions"><b id="unit"></b><button id="copy">Özeti kopyala</button></div>
 <small id="status" hidden></small></article></section>
+<section class="block" id="plans"><span class="tag">OPERATÖR FİYATLARI · 19 ARALIK 2026</span>
+<h2>Faturalı tarifeler</h2><p>Yeni hat ve numara taşıma için seçili online teklifler. Fiyatlar 12 fatura dönemi içindir. Hediye interneti temel kotaya eklemedik. Telsiz ücretleri, yeni hat masrafları ve aşım ayrıca yansıyabilir.</p>
+<div class="fields"><label>Operatör<select id="network"><option value="">Tüm operatörler</option><option value="0">Turkcell</option><option value="1">Vodafone</option><option value="2">Türk Telekom</option></select></label><label>En az internet<select id="minGB"><option value="0">Tüm paketler</option><option value="5">5 GB</option><option value="10">10 GB</option><option value="15">15 GB</option><option value="20">20 GB</option><option value="25">25 GB</option><option value="30">30 GB</option><option value="40">40 GB</option></select></label></div>
+<small>Fiyatı ve başvuru koşullarını operatörün sitesinden doğrula. Tarife seçimi o sütunun kampanya ve masraf alanlarını sıfırlar.</small><small id="count" role="status"></small><div id="catalog"></div></section>
 <section class="block" id="examples"><span class="tag">ÖRNEK HESAPLAR</span><h2>Hangi teklif daha uygun?</h2><p>Bir senaryo seç, örnek tutarları kendi teklifinle değiştir.</p>
 <div class="cards">
 <div class="card"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24v18H4zM10 4v8m12-8v8M4 15h24m-18 6h4"/></svg><h3>İlk 3 ay indirimli</h3><p>İlk 3 ay 299 TL, sonra 549 TL. Yıl boyu 479 TL olan paketle kıyasla.</p><button id="eg0" aria-label="İlk 3 ay indirimli örneğini dene">Örneği dene ↗</button></div><div class="card"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10h25l-6-6M29 22H4l6 6"/></svg><h3>Operatör değişikliği</h3><p>Aylık 520 TL yerine 450 TL ödeyeceksin. 900 TL geçiş masrafına değer mi?</p><button id="eg1" aria-label="Operatör değişikliği örneğini dene">Örneği dene ↗</button></div><div class="card"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27v-7h5v7zM14 27V13h5v14zM23 27V5h5v22z"/></svg><h3>Daha fazla internet</h3><p>20 GB için 390 TL veya 40 GB için 550 TL. Hem toplamı hem GB maliyetini gör.</p><button id="eg2" aria-label="Daha fazla internet örneğini dene">Örneği dene ↗</button></div>
 </div></section>
 <section class="block faq" id="faq"><div><span class="tag">MERAK EDİLENLER</span><h2>Nasıl çalışır?</h2></div><div>
-<details open><summary>Fiyatlar gerçek kullanıcılardan mı geliyor?</summary><p>Henüz hayır. Örnek fiyatlar sekmesinde her paket için kurgusal bir ortanca değer kullanıyoruz. Ortanca, sıralanmış bir fiyat listesinin ortasındaki değerdir. Bu örnekler piyasa fiyatı hakkında bilgi vermez.</p></details>
+<details open><summary>Fiyatlar gerçek kullanıcılardan mı geliyor?</summary><p>Hayır. Tarifeler operatörlerin kamuya açık tekliflerinden derlendi. Kişisel yenileme teklifleri farklı olabilir. Örnek hesaplar ise yalnızca hesaplamayı anlatır.</p></details>
 <details><summary>12 aylık maliyet nasıl hesaplanıyor?</summary><p>İlk fiyatı geçerli olduğu ay sayısıyla, sonraki fiyatı kalan ay sayısıyla çarpıp topluyoruz. Tek seferlik masrafı bir kez ekliyoruz. Vergi ve ek paketler için faturana yansıyacak toplam tutarı gir.</p></details>
 <details><summary>GB başına maliyet ne anlama geliyor?</summary><p>12 aylık toplamı yıllık internet kotasına bölüyoruz. Bu hesap her ay aynı kota verildiğini varsayar. Kullanmadığın interneti, çekim kalitesini ve sınırsız uygulama haklarını hesaba katmaz.</p></details>
 <details><summary>Bilgilerim kaydediliyor mu?</summary><p>Girdiğin fiyatlar tarayıcında hesaplanır ve sunucuya gönderilmez. Özeti kopyalarsan sonuç cihazının panosuna yazılır.</p></details></div></section>
@@ -87,7 +92,58 @@ const val=id=>el(id).valueAsNumber
 const cents=id=>Math.round(val(id)*100)
 const money=n=>(n/100).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL'
 const put=(id,t)=>el(id).textContent=t
-let demo=false,example=true,summary=''
+let example=false,summary=''
+const networks=["Turkcell","Vodafone","Türk Telekom"]
+const sources=["https://www.turkcell.com.tr/turkcellli-olmak/paket-secimi","https://www.vodafone.com.tr/","https://bireysel.turktelekom.com.tr/mobil/online-tarifeler"]
+const plans=[[0,5,400,"5G Ultra Dijital",1000],[0,15,500,"5G Ultra Dijital",1000],[0,25,600,"5G Ultra Dijital",1000],[0,40,720,"5G Dijital",2000],[1,5,315,"5G Online Plus",1000],[1,10,365,"5G Online Plus",1000],[1,20,465,"5G Online Plus",1000],[1,30,565,"5G Online Plus",1000],[2,1,275,"Yeni Dijital Lider",1000],[2,5,315,"Yeni Dijital Lider",1000],[2,10,365,"Yeni Dijital Lider",1000],[2,20,465,"Yeni Dijital Lider",1000],[2,30,565,"Yeni Dijital Lider",1000]]
+function planLabel(index){
+  const [op,g,p,name]=plans[index]
+  return networks[op]+' · '+name+' '+g+' GB · '+p+' TL'
+}
+function choose(i){
+  const index=el('plan'+i).value
+  if(index!==''){
+    const [,g,p]=plans[index]
+    el('p'+i).value=p
+    el('g'+i).value=g
+    el('m'+i).value=12
+    el('r'+i).value=''
+    el('f'+i).value=0
+  }
+  example=false
+  render()
+}
+for(const i of [0,1]){
+  plans.forEach((plan,j)=>el('plan'+i).add(new Option(networks[plan[0]]+' · '+plan[1]+' GB · '+plan[2]+' TL',String(j))))
+  el('plan'+i).onchange=()=>choose(i)
+}
+function catalog(){
+  const list=el('catalog')
+  list.replaceChildren()
+  plans.map(([op,g,p,name,minutes],j)=>({op,g,p,name,minutes,j}))
+    .filter(t=>(el('network').value===''||t.op===Number(el('network').value))&&t.g>=Number(el('minGB').value))
+    .sort((a,b)=>a.p-b.p).forEach(({op,g,p,name,minutes,j})=>{
+      const row=document.createElement('div')
+      row.className='tariff'
+      row.innerHTML='<div><b>'+networks[op]+'</b><small>'+name+' '+g+' GB</small><a target="_blank" rel="noopener noreferrer" href="'+sources[op]+'">Resmî kaynak ↗</a></div><div><strong>'+g+' GB</strong><small>'+minutes+' dk'+(op?' · 250 SMS':'')+'</small></div><div><b>'+p+' TL/ay</b><small>'+money(p*1200)+' / yıl</small></div><div class="row"></div>'
+      for(const i of [0,1]){
+        const b=document.createElement('button')
+        b.textContent=(i+1)+'. seçeneğe ekle'
+        b.setAttribute('aria-label',planLabel(j)+' '+b.textContent)
+        b.onclick=()=>{
+          el('plan'+i).value=String(j)
+          choose(i)
+          el('calc').scrollIntoView()
+          el('plan'+i).focus({preventScroll:true})
+        }
+        row.lastElementChild.append(b)
+      }
+      list.append(row)
+    })
+  put('count',list.childElementCount?list.childElementCount+' tarife · Düşükten yüksek fiyata':'Bu filtrelere uygun tarife yok. Daha düşük bir kota seç.')
+}
+el('network').onchange=el('minGB').onchange=catalog
+catalog()
 function total(i){
   const months=val('m'+i)
   return cents('p'+i)*months+(months<12?cents('r'+i)*(12-months):0)+cents('f'+i)
@@ -96,11 +152,11 @@ function render(){
   el('status').hidden=true
   for(const i of [0,1]){
     const fixed=val('m'+i)===12
-    el('r'+i).disabled=demo||fixed
+    el('r'+i).disabled=fixed
     el('r'+i).placeholder=fixed?'Sabit':'Ücret gir'
   }
-  put('badge',demo?'Kurgusal örnek':example?'Örnek hesap':'Tekliflerin')
-  put('period',demo?el('gb').value:'12 ay')
+  put('badge',example?'Örnek hesap':'Tekliflerin')
+  put('period','12 ay')
   const valid=el('form').checkValidity()
   el('chart').hidden=el('copy').hidden=!valid
   if(!valid){
@@ -109,49 +165,37 @@ function render(){
     put('note','');put('unit','')
     return
   }
-  const median=[249,349,449,599][el('gb').selectedIndex]*100
-  const a=demo?cents('price')*12:total(0)
-  const b=demo?median*12:total(1)
+  const a=total(0)
+  const b=total(1)
   const diff=Math.abs(a-b)
   const cheaper=a<b?'1. teklif':'2. teklif'
-  put('title',!diff?'Maliyetler eşit':demo?money(diff/12)+(a>b?' fazla':' az'):money(diff)+' fark')
-  put('sub',demo?'Aylık ücretin ile örnek ortanca arasındaki fark':diff?cheaper+' 12 ayda daha ucuz. Aylık ortalama fark '+money(diff/12)+'.':'İki teklifin yıllık toplamı aynı.')
+  put('title',!diff?'Maliyetler eşit':money(diff)+' fark')
+  put('sub',diff?cheaper+' 12 ayda daha ucuz. Aylık ortalama fark '+money(diff/12)+'.':'İki teklifin yıllık toplamı aynı.')
   ;[a,b].forEach((n,i)=>{
-    put('name'+i,demo?['Senin ücretin','Örnek ortanca'][i]:i+1+'. teklif')
-    put('sum'+i,money(demo?n/12:n))
+    put('name'+i,el('plan'+i).value===''?i+1+'. teklif':networks[plans[el('plan'+i).value][0]]+' · '+val('g'+i)+' GB')
+    put('sum'+i,money(n))
     el(i?'two':'one').style.width=n/Math.max(a,b)*100+'%'
   })
-  put('note',demo?'Kurgusal fiyatlar piyasa verisi değildir. 12 aylık fark '+money(diff)+'.':
-    'GB başına maliyet · 1. teklif '+money(a/(12*val('g0')))+' / 2. teklif '+money(b/(12*val('g1')))+'.')
-  put('unit',demo?'Aylık tutarlar':val('g0')===val('g1')?val('g0')+' GB / ay':'Kotalar farklı')
+  put('note',    'GB başına maliyet · 1. teklif '+money(a/(12*val('g0')))+' / 2. teklif '+money(b/(12*val('g1')))+'.')
+  put('unit',val('g0')===val('g1')?val('g0')+' GB / ay':'Kotalar farklı')
   summary=['DahaUygun · '+el('badge').textContent,el('unit').textContent,...[0,1].map(i=>el('name'+i).textContent+' '+el('sum'+i).textContent),el('title').textContent,el('sub').textContent,el('note').textContent].join('\n')
 }
-function mode(value){
-  demo=value
-  for(const id of ['offers','more','samples']){
-    const hidden=id==='samples'?!demo:demo
-    el(id).hidden=hidden
-    el(id).querySelectorAll('input,select').forEach(input=>input.disabled=hidden)
-  }
-  el('pair').setAttribute('aria-pressed',String(!demo))
-  el('demo').setAttribute('aria-pressed',String(demo))
+el('form').oninput=e=>{
+  if(e.target.tagName==='SELECT')return
+  example=false
+  if(/^[pmgr]/.test(e.target.id))el('plan'+e.target.id.slice(-1)).value=''
   render()
 }
-el('form').oninput=()=>{if(!demo)example=false;render()}
 el('form').addEventListener('invalid',e=>{if(el('more').contains(e.target))el('more').open=true},true)
 el('form').onsubmit=e=>{e.preventDefault();render();el('result').focus({preventScroll:true});el('result').scrollIntoView({block:'nearest'})}
-el('pair').onclick=()=>mode(false)
-el('demo').onclick=()=>mode(true)
 el('clearFields').onclick=()=>{
-  if(demo){el('price').value='';el('gb').selectedIndex=2}
-  else{
-    for(const i of [0,1]){
+  el('form').reset()
+  for(const i of [0,1]){
       for(const key of ['p','g','r'])el(key+i).value=''
       el('m'+i).value=12;el('f'+i).value=0
     }
     example=false;el('more').open=false
-  }
-  render();el(demo?'price':'p0').focus()
+  render();el('p0').focus()
 }
 const scenarios=[[299,479,30,30,3,549,0],[520,450,30,30,12,'',900],[390,550,20,40,12,'',0]]
 scenarios.forEach((values,index)=>{
@@ -159,7 +203,7 @@ scenarios.forEach((values,index)=>{
     el('form').reset()
     ;['p0','p1','g0','g1','m0','r0','f1'].forEach((key,i)=>el(key).value=values[i])
     example=true;el('more').open=index<2
-    mode(false);el('calc').scrollIntoView();el('p0').focus({preventScroll:true})
+    render();el('calc').scrollIntoView();el('p0').focus({preventScroll:true})
   }
 })
 el('copy').onclick=async()=>{
@@ -167,5 +211,8 @@ el('copy').onclick=async()=>{
   catch{put('status',summary)}
   el('status').hidden=false
 }
-mode(false)
+el('plan0').value='6'
+el('plan1').value='11'
+choose(0)
+choose(1)
 </script></body></html>
