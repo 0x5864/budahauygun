@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f8ff">
-<title>DahaUygun · Mobil tarife karşılaştırma</title>
+<title>BuDahaUygun · Mobil tarife karşılaştırma</title>
 <meta name="description" content="Mobil tarifeleri aylık ücret, internet kotası, kampanya süresi ve geçiş masrafıyla karşılaştır. 12 aylık toplam maliyetini hesapla.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8ff;color:#102754;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
@@ -63,9 +63,10 @@ body{background:linear-gradient(160deg,#e5efff,transparent 690px),#f6f9ff;color:
 #feeNote{background:#edf4ff;border-radius:10px;padding:10px}
 @media(max-width:900px){.filters,#brands{grid-template-columns:repeat(3,minmax(0,1fr))}#catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.filters .cta{grid-column:1/-1}#finder,#profile{padding:16px}#brands a{padding:11px 2px;font-size:13px}#brands small{font-size:11px}#catalog{grid-template-columns:1fr}#count{font-size:24px}#brands{gap:6px}#profile h1{font-size:30px}#finder label{font-size:12px}#finder input,#finder select{font-size:16px;padding:7px}.hero svg{width:74px}#finder select{text-overflow:ellipsis}}
+@media(max-width:370px){nav a:first-child{display:none}}
 </style></head>
 <body id="top">
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#1749be"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>DahaUygun</a>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#1749be"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
 <nav><a href="#plans">Tarife bul</a><a href="#calc">Karşılaştır</a><a href="#examples">Örnekler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
 <main>
 <div class="hero" id="intro"><div><span class="tag">MOBİL TARİFELER</span>
@@ -136,7 +137,7 @@ body{background:linear-gradient(160deg,#e5efff,transparent 690px),#f6f9ff;color:
 <details><summary>12 aylık maliyet nasıl hesaplanıyor?</summary><p>İlk fiyatı geçerli olduğu ay sayısıyla, sonraki fiyatı kalan ay sayısıyla çarpıp topluyoruz. Seçtiğin resmî ücretleri ve tek seferlik masrafı bir kez ekliyoruz. 30 günlük paketler için 13 alım hesaplıyoruz.</p></details>
 <details><summary>GB başına maliyet ne anlama geliyor?</summary><p>Yıllık tahmini satın alınan toplam kotaya bölüyoruz. Bu hesap her ay aynı kota verildiğini varsayar. Kullanmadığın interneti, çekim kalitesini ve sınırsız uygulama haklarını hesaba katmaz.</p></details>
 <details><summary>Bilgilerim kaydediliyor mu?</summary><p>Girdiğin fiyatlar tarayıcında hesaplanır ve sunucuya gönderilmez. Özeti kopyalarsan sonuç cihazının panosuna yazılır.</p></details></div></section>
-</main><footer><b>DahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js"></script><script>
+</main><footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js"></script><script>
 const el=id=>document.getElementById(id)
 const val=id=>el(id).valueAsNumber
 const cents=id=>Math.round(val(id)*100)
@@ -169,7 +170,7 @@ function profile(){
   const i=selected?selected.op:operator
   const name=networks[i]
   const title=name+(selected?' · '+selected.name+' '+selected.g+' GB':' tarifeleri')
-  document.title=title+' | DahaUygun'
+  document.title=title+' | BuDahaUygun'
   let html='<a href="./">← Ana sayfa</a><h1>'+title+'</h1>'
   if(selected){
     const t=selected
@@ -297,7 +298,7 @@ function render(){
   })
   put('note',    'GB başına maliyet · 1. teklif '+money(a/((isPre(0)?13:12)*val('g0')))+' / 2. teklif '+money(b/((isPre(1)?13:12)*val('g1')))+'.')
   put('unit',val('g0')===val('g1')?val('g0')+' GB / ay':'Kotalar farklı')
-  summary=['DahaUygun · '+el('badge').textContent,el('unit').textContent,...[0,1].map(i=>el('name'+i).textContent+' '+el('sum'+i).textContent),el('feeNote').textContent,el('title').textContent,el('sub').textContent,el('note').textContent].join('\n')
+  summary=['BuDahaUygun · '+el('badge').textContent,el('unit').textContent,...[0,1].map(i=>el('name'+i).textContent+' '+el('sum'+i).textContent),el('feeNote').textContent,el('title').textContent,el('sub').textContent,el('note').textContent].join('\n')
 }
 el('form').oninput=e=>{
   if(e.target.tagName==='SELECT'){if(e.target.id.startsWith('cycle')){el('plan'+e.target.id.slice(-1)).value='';example=false}render();return}
