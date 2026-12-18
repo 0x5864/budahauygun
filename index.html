@@ -65,7 +65,7 @@ footer{border-top:1px solid #d8e2d9;margin-top:65px;padding:26px 0;color:#50675e
 </div></details>
 <div id="samples" hidden><p>Bu bölümdeki fiyatlar tamamen kurgusal. Henüz gerçek kullanıcı verisi yok.</p><br><div class="fields"><label>Paketin<select id="gb" disabled><option>10 GB</option><option>20 GB</option><option selected>30 GB</option><option>50 GB</option></select></label><label>Ücretin (TL/ay)<input type="number" id="price" min=".01" max="99999" step=".01" inputmode="decimal" value="580" required disabled></label></div></div>
 <button class="cta">Karşılaştır <span>→</span></button>
-<div class="row"><small>Hesaplama cihazında yapılır.</small><button id="reset" type="button" style="font-size:13px;margin-top:12px">Sıfırla</button></div></form>
+<div class="row"><small>Hesaplama cihazında yapılır.</small><button id="clearFields" type="button" style="font-size:13px;margin-top:12px">Sıfırla</button></div></form>
 <article id="result" tabindex="-1" aria-live="polite">
 <div class="row"><b class="badge" id="badge"></b><span id="period">12 ay</span></div>
 <h2 id="title"></h2><p id="sub"></p>
@@ -142,7 +142,7 @@ el('form').addEventListener('invalid',e=>{if(el('more').contains(e.target))el('m
 el('form').onsubmit=e=>{e.preventDefault();render();el('result').focus({preventScroll:true});el('result').scrollIntoView({block:'nearest'})}
 el('pair').onclick=()=>mode(false)
 el('demo').onclick=()=>mode(true)
-el('reset').onclick=()=>{
+el('clearFields').onclick=()=>{
   if(demo){el('price').value='';el('gb').selectedIndex=2}
   else{
     for(const i of [0,1]){
