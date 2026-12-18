@@ -2,14 +2,14 @@
 <html lang="tr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sen Ne Ödüyorsun? · Mobil tarifeler</title>
+<title>DahaUygun · Mobil tarifeler</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#172b29;font:16px/1.5 system-ui,sans-serif}header,main,footer{width:min(1080px,91%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:22px 0;border-bottom:1px solid #d7dcd5}strong{letter-spacing:-1px;font-size:21px}strong i{display:inline-block;background:#173b34;color:#d8fc83;border-radius:11px;padding:2px 10px;margin-right:6px;font-style:normal}button,select,input{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{background:none;border:0;font-size:14px;font-weight:650;padding:10px}main{padding:56px 0}h1{font-size:clamp(38px,5.4vw,69px);letter-spacing:-.061em;line-height:1.05;margin:0 0 18px}em{color:#12745f;font-style:normal}p{color:#536863;margin:0 0 32px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}form,article,dialog{border:1px solid #dde0d8;border-radius:25px;background:white;padding:clamp(20px,3vw,36px)}article{background:#133c35;color:white;border:none;overflow:hidden}nav{display:flex;background:#f2f4ef;border-radius:14px;padding:4px}nav button{flex:1;border-radius:11px}button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #172b291a}label{display:block;font-size:14px;font-weight:600;margin-top:20px}select,input{width:100%;padding:13px;border:1px solid #cdd6d2;border-radius:12px;background:white;margin-top:7px;font-size:17px;min-width:0}label:has(input){flex:1;min-width:0}.cta{width:100%;background:#d4fa80;border-radius:13px;font-size:17px;padding:15px;margin-top:25px}small{display:block;color:#61726e;font-size:13px;margin-top:16px}article small{color:#c3dad3}article b{background:#29534b;color:#dcf89f;font-size:12px;padding:6px 12px;border-radius:22px}h2{font-size:clamp(33px,4vw,49px);letter-spacing:-.05em;margin:18px 0 0;line-height:1.14}#caption{margin:7px 0;color:#d7e6e0}.chart{display:flex;align-items:end;gap:5px;height:104px;margin-top:25px;border-bottom:1px solid #69958b}.chart i{flex:1;background:#65998c;border-radius:5px 5px 0 0}.chart .hit{background:#d4fa80}.axis{font-size:12px;color:#c3dad3;margin-top:6px}.rule{border-top:1px dashed #64857e;margin:24px 0 16px}#detail{font-weight:600;font-size:18px}footer{padding:20px 0 40px;border-top:1px solid #d7dcd5;font-size:13px;color:#536863}dialog{width:min(92%,490px);color:inherit}dialog::backdrop{background:#102f2bb3}dialog h2{font-size:27px;margin-bottom:18px}dialog p{margin-bottom:10px}button:hover{filter:brightness(.94);text-decoration:underline} [hidden]{display:none!important}
 @media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:34px 0}strong{font-size:16px}header button{font-size:12px;padding:4px}nav button{font-size:13px;padding:9px 4px}footer{flex-wrap:wrap}}
 </style>
-<header><strong><i>₺</i>Sen Ne Ödüyorsun?</strong><button id="help">Nasıl çalışır? ↗</button></header>
+<header><strong><i>₺</i>DahaUygun</strong><button id="help">Nasıl çalışır? ↗</button></header>
 <main>
-<h1>Aynı pakete başkaları<br><em>kaç TL ödüyor?</em></h1>
+<h1>Sen ne ödüyorsun,<br><em>başkaları ne ödüyor?</em></h1>
 <p>Mobil tarife ücretini örnek fiyatlarla karşılaştır veya sana gelen iki teklifin yıllık farkını gör.</p>
 <div class="grid">
 <form id="calc">
@@ -30,7 +30,7 @@
 <div class="rule"></div><div id="detail"></div><small id="note"></small>
 </article>
 </div></main>
-<footer><span>Sen Ne Ödüyorsun? · İlk taslak</span><span>Bu sürümde gerçek kullanıcı verisi toplanmaz.</span></footer>
+<footer><span>DahaUygun · İlk taslak</span><span>Bu sürümde gerçek kullanıcı verisi toplanmaz.</span></footer>
 <dialog id="info"><h2>Nasıl çalışır?</h2><p>Örnek fiyatlar ekranında her paket için 21 kurgusal fiyat var. Ortanca, sıralı listenin tam ortasındaki tutar. Her çubuk bir fiyatı, açık yeşil çubuk senin ücretini gösterir.</p><p>İki teklif için tüm ek ücretleri içeren aylık tutarları gir. Hesap, fiyatların 12 ay sabit kaldığını varsayar. Paket haklarını ve cayma bedelini ayrıca kontrol et.</p><button class="cta" id="close">Anladım</button></dialog>
 <script>
 const el=id=>document.getElementById(id)
