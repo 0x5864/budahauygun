@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efe9">
+<title>Ev interneti karşılaştırma · BuDahaUygun</title>
+<link rel="stylesheet" href="home.min.css">
+<link rel="stylesheet" href="internet.min.css">
+<script defer src="internet.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
+<a href="./">← Ana sayfa</a></header>
+<main>
+<small>Ev interneti</small>
+<h1>Aynı hız için fazla mı ödüyorum?</h1>
+<p>Hız testindeki sonucu değil, paketinde yazan indirme hızını seç.</p>
+<form>
+<label>Paket hızı (Mbps)<input id="speed" list="speeds" type="number" min="1" max="100000" required value="100"></label>
+<datalist id="speeds"><option value="16"><option value="35"><option value="50"><option value="100"><option value="200"><option value="500"><option value="1000"></datalist>
+<label>Aylık internet bedelin (TL)<input id="bill" type="number" step=".01" min=".01" max="999999" required placeholder="Örn. 850"></label>
+<button>Karşılaştır →</button>
+<details><summary>Başka bir teklif ekle</summary>
+<label>Aynı hızdaki teklifin aylık ortalaması (TL)<input id="custom" type="number" min=".01" max="999999" step=".01" placeholder="İsteğe bağlı"></label></details>
+</form>
+<section aria-live="polite" id="result"></section>
+<h2 id="heading"></h2>
+<div id="offers"></div>
+<p>19 Aralık 2026 · Fiyatlar sağlayıcıların ilan ettiği üst hızlara göre eşleştirilir. Adresindeki altyapıyı ve kampanya koşullarını kontrol et. Hesap, mevcut bedelinin ve süresiz teklif fiyatının 12 ay değişmediğini varsayar. Ek modem, kurulum ve cayma ücretleri hariçtir.</p>
+</main></body></html>

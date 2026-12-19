@@ -1,0 +1,21 @@
+header{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+main{text-align:left;max-width:870px;padding:44px 0}
+small,summary,article a{color:#145784;font-weight:700}
+h1{max-width:none;margin:6px 0 12px}
+p{margin:0 0 20px;max-width:none;font-size:16px}
+form,article{padding:24px;background:#f8f4ee;border-radius:22px;box-shadow:-4px -4px 9px #fffdf5cc,5px 6px 12px #80664138}
+form{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:end}
+label{font-size:15px;font-weight:600}
+input,button{font:inherit;color:inherit;border:1px solid #dcd8d1;border-radius:13px;padding:13px;width:100%;margin-top:6px}
+button{background:linear-gradient(160deg,#327eb6,#11416c);color:white;font-weight:bold;border:none}
+details{grid-column:1/-1}
+summary,button{cursor:pointer}
+details label{display:block;margin-top:12px}
+#result:not(:empty){background:#d6eee6;padding:20px;border-radius:18px;margin-top:24px;font-size:19px;font-weight:650}
+h2{margin:32px 0 16px}
+article{margin-bottom:16px}
+article strong{display:block;font-size:22px;color:#145784}
+article p{margin:6px 0}
+article a{text-decoration:underline}
+#offers+p{font-size:14px;margin-top:24px}
+@media(max-width:700px){form{grid-template-columns:1fr}.brand{font-size:18px}.brand svg{width:28px}main{padding:24px 0}form,article{padding:17px}}
