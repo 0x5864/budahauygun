@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f8ff">
+<meta name="theme-color" content="#eee7d9">
 <title>BuDahaUygun · Mobil tarife karşılaştırma</title>
 <meta name="description" content="Mobil tarifeleri aylık ücret, internet kotası, kampanya süresi ve geçiş masrafıyla karşılaştır. 12 aylık toplam maliyetini hesapla.">
 <style>
@@ -85,9 +85,48 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 #preview{margin-top:16px;border-left:3px solid #1554dc;padding:10px 14px;background:#ffffffc9;color:#173c82;font-size:15px;border-radius:0 10px 10px 0}#preview small{display:block;margin-top:4px}#guideNav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
 #prevStep{color:#174bb4}#prevStep:disabled{visibility:hidden}
 @media(max-width:600px){#guide{padding:14px}#guide summary{font-size:16px}#guide summary:after{padding:9px 12px}}
+</style><style>
+/* Krem yüzeyler ve petrol yeşili kontroller */
+:root{--blue:#00585b;--ink:#202523;--cream:#eee7d9;--panel:#f3eddf;--line:#d6cbb9;--mute:#58564e;--lift:-4px -4px 9px #fffdf5cc,5px 6px 12px #80664138;--well:inset 2px 3px 5px #80654040,inset -2px -2px 4px #fffdf5;--small:-2px -2px 5px #fffdf5,3px 4px 6px #80654040;--action:linear-gradient(160deg,#086b6b,#004e54)}
+body{background:var(--cream);accent-color:var(--blue)}
+header,footer,.faq details,#guideBody,.offer hr,td,th{border-color:var(--line)}
+p,small,#finder label,.bill,#guideFields label,#feeNote,footer{color:var(--mute)}
+em,.tag,.offer .label,.card svg,.card button,#prevStep,#grid button,#guide summary,#catalog td:nth-child(3) a,.offer a,#grid a,#jumpFilters{color:var(--blue)}
+.brand svg{border-radius:32%;box-shadow:var(--small)}
+.pill,#guide[open] summary:after,#compare,#jumpFilters{background:var(--panel);box-shadow:var(--small);color:var(--blue)}
+#finder,#profile,.charges,#guide,#calc,#matrix,.card:nth-child(n),#brands a,.offer,.scroll{background:var(--panel);border:1px solid #fff9eb99;box-shadow:var(--lift);color:var(--ink)}
+#guide{margin-bottom:22px;padding-block:18px}
+#guide summary{justify-content:flex-start}
+#guide summary:before{content:"";width:42px;height:42px;flex:none;border-radius:50%;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300585b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") center/23px no-repeat;box-shadow:var(--well)}
+#guide summary:after{margin-left:auto}
+#guide summary:after,#goStep,.filters .cta,.cta,#expand,.switch [aria-pressed=true],.selects button{background:var(--action);color:#fffdf4;border-radius:24px;box-shadow:0 4px 7px #58432845,inset 0 1px 1px #ffffff45}
+#guide[open] summary:after{border-radius:24px}
+#guideFields select,#guideFields input,#finder select,#finder input,.bill input,select,input:not([type=checkbox]),#tray select{background:var(--cream);border:1px solid #d9cebd;color:var(--ink);box-shadow:var(--well);border-radius:10px}
+input::placeholder{color:#70695e}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #00676a;outline-offset:3px}
+#guideBody progress{accent-color:var(--blue);height:9px}
+#preview{background:#e1e6d7;color:#004f50;border-color:var(--blue);box-shadow:var(--well)}
+.switch{background:var(--cream);box-shadow:var(--well);border-radius:24px}
+#catalog input[type=checkbox]{appearance:none;display:grid;place-content:center;width:19px;height:19px;padding:0;border:1px solid #c3b8a4;border-radius:5px;background:var(--cream);box-shadow:var(--well);cursor:pointer;accent-color:var(--blue)}
+#catalog input[type=checkbox]:checked{background:var(--action);border-color:var(--blue);box-shadow:0 2px 4px #48392344}
+#catalog input[type=checkbox]:checked:after{content:"";width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+table{background:var(--panel)}
+th{background:#e6dece;color:#393a33;box-shadow:inset 0 1px #fffcf4,inset 0 -1px #cfc3af}
+th[aria-sort=ascending],th[aria-sort=descending]{background:#d5e2d6;color:#004e50}
+#catalog tr[data-id]:hover{background:#eae1d1}
+.picked,#catalog tr.picked:hover,.best{background:#dbe6da;color:#004e50}
+.picked td:first-child{box-shadow:inset 4px 0 var(--blue)}
+#brands a:hover,.offer:hover{border-color:#699c95}
+#tray,article{background:#064f51;color:#fffbef;box-shadow:0 7px 16px #53412838}
+#matrix::backdrop{background:#29261ec2}
+article small,#sub{color:#edf1e5}#title{color:#fff3d5}.badge{background:#286768;color:white}
+.track{background:#003d40}.track #one{background:#a3ded0}.track #two{background:#f4ce96}article .actions{border-color:#92b7af}
+button:active:not(:disabled),.pill:active,#guide summary:active:after{box-shadow:var(--well)}
+button:disabled{opacity:.55;cursor:default}
+@media(max-width:540px){#guide summary:before{display:none}#guide summary{gap:6px}#guide summary small{font-size:13px}#guide{margin-bottom:16px}}
 </style></head>
 <body id="top">
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#1749be"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#00585b"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
 <nav><a href="#plans">Tarifeler</a><a href="#calc">Hesaplayıcı</a><a href="#examples">Örnekler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
 <main>
 <div id="intro"><h1>Mobil tarifeleri <em>karşılaştır</em></h1><p>Sen ne ödüyorsun, başkaları ne ödüyor? Aylık faturanı gir, yıllık farkı gör.</p></div><div id="profile" hidden></div>
