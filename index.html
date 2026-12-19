@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head>
+<head><style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4efe9">
@@ -13,23 +13,25 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 }
 </script>
 <link rel="stylesheet" href="home.min.css">
+<link rel="stylesheet" href="motion.min.css">
+<script defer src="motion.js"></script>
 </head>
-<body>
+<body class="landing">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
 </header>
 <main>
-<h1>Hangi aboneliğini karşılaştırmak istiyorsun?</h1>
+<h1>Hangi aboneliğini <em>karşılaştırmak</em> istiyorsun?</h1>
 <div class="choices">
 <a href="mobil.html">
 <svg viewBox="0 0 260 190" aria-hidden="true">
 <defs><linearGradient id="sea" x2=".7" y2="1"><stop stop-color="#68dbdf"/><stop offset="1" stop-color="#2472bb"/></linearGradient></defs>
-<circle cx="130" cy="95" r="82" fill="#d6ebf4"/>
+<g class="orbit" fill="none" stroke="currentColor"><circle cx="130" cy="95" r="93" stroke-dasharray="76 28 22 166" opacity=".4"/><circle cx="37" cy="95" r="4" fill="currentColor"/><path d="M209 34v16m-8-8h16M60 151v12m-6-6h12" stroke-width="3"/></g><circle cx="130" cy="95" r="82" fill="#d6ebf4"/>
 <ellipse cx="131" cy="171" rx="56" ry="6" fill="#102d4922"/>
-<g transform="rotate(-11 130 95)">
+<g class="phone" transform="rotate(-11 130 95)">
 <rect x="88" y="19" width="84" height="149" rx="17" fill="#103353"/>
 <rect x="94" y="25" width="72" height="136" rx="12" fill="url(#sea)"/>
 <path d="M120 31h20M119 155h22" stroke="#123f62" stroke-width="5"/>
-<path d="M108 111V99m14 12V88m14 23V77m14 34V66" stroke="white" stroke-width="9"/>
+<g class="bars" stroke="white" stroke-width="9"><path d="M108 111V99"/><path d="M122 111V88"/><path d="M136 111V77"/><path d="M150 111V66"/></g>
 </g>
 <g class="float"><rect x="150" y="25" width="64" height="43" rx="16" fill="#ffad43"/><path d="M161 60v20l21-17" fill="#ffad43"/>
 <path d="M169 47h.1m13 0h.1m13 0h.1" stroke="white" stroke-width="7"/></g>
@@ -40,19 +42,19 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 </a>
 <a href="ev-interneti.html">
 <svg viewBox="0 0 260 190" aria-hidden="true">
-<circle cx="130" cy="95" r="82" fill="#d4efe5"/>
+<g class="orbit" fill="none" stroke="currentColor"><circle cx="130" cy="95" r="93" stroke-dasharray="76 28 22 166" opacity=".4"/><circle cx="37" cy="95" r="4" fill="currentColor"/><path d="M209 34v16m-8-8h16M60 151v12m-6-6h12" stroke-width="3"/></g><circle cx="130" cy="95" r="82" fill="#d4efe5"/>
 <ellipse cx="130" cy="166" rx="86" ry="8" fill="#102d4922"/>
 <path d="M63 129L48 52m149 77 15-77" stroke="#173d58" stroke-width="10"/>
 <g fill="none" stroke="#12988d" stroke-width="11">
 <path class="wave" d="M80 53q50-45 100 0"/>
 <path class="wave" d="M97 72q33-30 66 0"/>
-<path d="M115 90q15-14 30 0"/>
+<path class="wave" d="M115 90q15-14 30 0"/>
 </g>
 <circle cx="130" cy="107" r="6" fill="#f89535"/>
 <rect x="42" y="126" width="176" height="37" rx="14" fill="#153c5f"/>
 <rect x="42" y="119" width="176" height="26" rx="13" fill="#4087b0"/>
 <path d="M63 132h34" stroke="#c1edff" stroke-width="5"/>
-<path d="M164 132h.1m14 0h.1m14 0h.1" stroke="#85ffbe" stroke-width="7"/>
+<path class="lights" d="M164 132h.1m14 0h.1m14 0h.1" stroke="#85ffbe" stroke-width="7"/>
 </svg>
 <h2>Ev interneti</h2><p>Aynı hız için fazla mı ödüyorum?</p>
 <span>Karşılaştır <b>→</b></span>
@@ -60,12 +62,12 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 <article>
 <svg viewBox="0 0 260 190" aria-hidden="true">
 <defs><linearGradient id="sun" x2=".8" y2="1"><stop stop-color="#ffbd55"/><stop offset="1" stop-color="#ee6571"/></linearGradient></defs>
-<circle cx="130" cy="95" r="82" fill="#ffe5cc"/>
+<g class="orbit" fill="none" stroke="currentColor"><circle cx="130" cy="95" r="93" stroke-dasharray="76 28 22 166" opacity=".4"/><circle cx="37" cy="95" r="4" fill="currentColor"/><path d="M209 34v16m-8-8h16M60 151v12m-6-6h12" stroke-width="3"/></g><circle cx="130" cy="95" r="82" fill="#ffe5cc"/>
 <ellipse cx="130" cy="164" rx="87" ry="6" fill="#102d4922"/>
 <path d="M87 138l-17 23m103-23 17 23" stroke="#113556" stroke-width="9"/>
 <rect x="33" y="37" width="194" height="108" rx="13" fill="#133654"/>
 <rect x="40" y="44" width="180" height="92" rx="7" fill="url(#sun)"/>
-<path d="M40 115q47-35 92-10t88-15v39q0 7-7 7H47q-7 0-7-7" fill="#bc467a" opacity=".5"/>
+<path class="horizon" d="M40 115q47-35 92-10t88-15v39q0 7-7 7H47q-7 0-7-7" fill="#bc467a" opacity=".5"/>
 <g class="play"><circle cx="130" cy="90" r="28" fill="white"/><path d="M123 76v28l21-14Z" fill="#e85655"/></g>
 </svg>
 <h2>Televizyon paketleri</h2><p>Benim aboneliğim pahalı mı?</p>

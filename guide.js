@@ -88,6 +88,7 @@ panel.oninput=e=>{
 root.onclick=async e=>{
  const b=e.target.closest('button')
  if(!b)return
+ const previous=step
  const {action,key,value,edit}=b.dataset
  if(action==='save'){
   const status=el('shareStatus')
@@ -116,6 +117,15 @@ root.onclick=async e=>{
   step++
  }
  draw()
+ if(!key&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const offset=step<previous?-18:18
+  panel.animate?.([{opacity:.55,translate:offset+'px 0'},{opacity:1,translate:'0 0'}],{duration:290,easing:'cubic-bezier(.22,1,.36,1)'})
+  const progress=panel.querySelector('progress')
+  if(progress&&previous<5){
+   progress.value=previous+1
+   requestAnimationFrame(()=>requestAnimationFrame(()=>progress.value=step+1))
+  }
+ }
  if(!key){panel.focus();panel.scrollIntoView({block:'start'})}
  else [...panel.querySelectorAll('[data-key]')].find(x=>x.dataset.key===key&&x.dataset.value===value)?.focus({preventScroll:true})
 }
