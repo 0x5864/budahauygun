@@ -70,6 +70,21 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 #tray{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0d2c63;color:white;z-index:9;padding:12px 18px;display:flex;align-items:center;gap:18px;border-radius:17px;box-shadow:0 9px 32px #11294d30;white-space:nowrap;font-size:14px}#compare{background:#fff;color:#104bb9;border-radius:10px;padding:10px 15px}.picking{padding-bottom:96px}#matrix{width:min(1070px,96%);padding:22px;border-radius:20px;border:none;color:var(--ink)}#matrix::backdrop{background:#061a40a1}#matrix .scroll{max-height:60vh;margin-top:12px}#grid td,#grid th{min-width:154px;white-space:normal}#grid th:first-child{position:sticky;left:0;z-index:1;min-width:106px}#grid thead th:first-child{z-index:3}#grid button{color:#617291;text-decoration:underline;margin-top:6px}#dismiss{padding:12px}
 @media(max-width:760px){#finder .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#finder{padding:14px}#finder select,#finder input,.bill input{font-size:16px}#intro p{font-size:14px}#intro{margin:20px 0}#catalog.cardsMode{grid-template-columns:1fr}.tools .row{width:100%;gap:6px}.bill{font-size:12px}.bill input{width:76px}.switch button{padding:7px;font-size:12px}#tray{gap:8px;font-size:12px;width:96%;justify-content:space-between;padding:11px;white-space:normal}#compare{padding:9px;white-space:nowrap}#matrix{padding:12px}#grid td,#grid th{padding:10px 8px;font-size:13px;min-width:125px}#grid th:first-child{min-width:85px}#grid th a{overflow-wrap:anywhere}#finder summary{font-size:13px}#catalog .offer{padding:16px}}
 @media(max-width:370px){.tools .controls{flex-wrap:wrap}.bill input{width:85px}#tray{font-size:11px}}#jumpFilters{display:none}#finder{scroll-margin-top:12px}#tray select{width:auto;max-width:215px;height:36px;padding:6px;margin:0;font-size:13px;color:#123567}#tray{flex-wrap:wrap;max-width:96%}@media(max-width:760px){#jumpFilters{display:block;position:sticky;top:0;z-index:5;background:#f5f8ff;padding:10px;color:#164cc1;text-align:center;font-weight:650;font-size:14px}#tray select{order:4;width:100%;max-width:100%}.picking{padding-bottom:140px}#results{scroll-margin-top:45px}}
+</style><style>
+#guide{margin:0 0 14px;background:linear-gradient(115deg,#e7f0ff,#f4f8ff);border:1px solid #cadcfc;border-radius:18px;padding:16px 22px}
+#guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:#103677;font-size:18px;font-weight:750}
+#guide summary::-webkit-details-marker{display:none}
+#guide summary small{display:block;font-size:14px;font-weight:450;margin-top:3px}
+#guide summary:after,#goStep{content:"Başla →";border-radius:11px;background:#1554dc;color:white;padding:11px 18px;font-size:15px;white-space:nowrap}
+#guide[open] summary:after{content:"Kapat ×";background:white;color:#1554dc}
+#guideBody{border-top:1px solid #cbdcf8;margin-top:15px;padding-top:16px}
+#guideBody progress{width:100%;height:7px;accent-color:#1554dc;display:block;margin:9px 0 16px}
+#guideFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:14px}
+#guideFields label{display:grid;gap:6px;align-content:end;font-size:14px;color:#243f6b}
+#guideFields select,#guideFields input{width:100%;min-width:0;background:white;font-size:16px;padding:10px;border:1px solid #b9cef4;border-radius:10px}
+#guideNav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+#prevStep{color:#174bb4}#prevStep:disabled{visibility:hidden}
+@media(max-width:600px){#guide{padding:14px}#guide summary{font-size:16px}#guide summary:after{padding:9px 12px}}
 </style></head>
 <body id="top">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#1749be"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
@@ -77,9 +92,12 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 <main>
 <div id="intro"><h1>Mobil tarifeleri <em>karşılaştır</em></h1><p>Sen ne ödüyorsun, başkaları ne ödüyor? Aylık faturanı gir, yıllık farkı gör.</p></div><div id="profile" hidden></div>
 <section id="plans" aria-label="Tarife bulucu">
+<details id="guide"><summary><span>İhtiyacını anlat<small>3 adımda sana uygun tarifeleri bul.</small></span></summary>
+<form id="guideBody"><strong id="stepName" tabindex="-1" aria-live="polite"></strong><progress id="stepBar" max="3" aria-label="İlerleme"></progress>
+<div id="guideFields"></div><div id="guideNav"><button type="button" id="prevStep">← Geri</button><button id="goStep" type="submit">Devam →</button></div></form></details>
 <form id="finder">
 <div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
-<label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 dönem</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">En çok GB</option><option value="per">En düşük TL/GB</option><option value="price">En düşük ücret</option><option value="minutes">En çok dakika</option></select></label></div>
+<label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 ay taahhüt</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">En çok GB</option><option value="per">En düşük TL/GB</option><option value="price">En düşük ücret</option><option value="minutes">En çok dakika</option></select></label></div>
 <details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Paket süresi<select id="duration"><option value="">Tümü</option><option value="ay">Aylık</option><option>28 gün</option><option>30 gün</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>En az SMS<select id="sms"><option value="">Fark etmez</option><option value="100">100 SMS</option><option value="250">250 SMS</option><option value="500">500 SMS</option><option value="1000">1000 SMS</option><option value="Infinity">Sınırsız</option></select></label><label>Başvuru kanalı<select id="channel"><option value="">Tümü</option><option value="online">Online teklifler</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Şu anki operatörün, numara taşıma ve mevcut hat seçimlerinde dikkate alınır. SMS miktarı bilinmeyen paketler SMS filtresinde gösterilmez.</small></details>
 <small>Bütçe, yıllık tahminin aylık ortalamasına uygulanır. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
@@ -94,7 +112,7 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 <dialog id="matrix" aria-labelledby="matrixTitle"><div class="row"><h2 id="matrixTitle">Tarife karşılaştırması</h2><button id="dismiss" aria-label="Kapat">✕</button></div><p id="basis"></p><div class="scroll" id="grid"></div><small>En düşük maliyet ve en yüksek kullanım hakları maviyle işaretlenir. Haklar paket dönemi içindir. Yılda 28 günlük paketler için 14, 30 günlükler için 13 alım varsayılır.</small></dialog>
 <details class="charges"><summary>Hesaplama ve ek ücretler</summary>
 <p>2026 bedellerini sabit tuttuğumuz bir yıllık tahmin gösteriyoruz. Telsiz kullanım ücreti 323,81 TL. Yeni hat seçilirse 700 TL ÖİV ve 323,81 TL ruhsat ücreti de eklenir. Gelecek yılın bedelleri, paket fiyatları, aşım ve diğer masraflar değişebilir. Hediye internet kotaya dahil değil.</p>
-<p>365 gün kesintisiz kullanım için 28 günlük paketlerde 14, 30 günlüklerde 13 tam alım varsayılır. Son alımın bir bölümü sonraki yıla kalır. Faturalı tarifelerde 12 dönem esas alınır.</p><a id="feeLink" target="_blank" rel="noopener">Ücretlerin resmî kaynağı ↗</a></details>
+<p>365 gün kesintisiz kullanım için 28 günlük paketlerde 14, 30 günlüklerde 13 tam alım varsayılır. Son alımın bir bölümü sonraki yıla kalır. Faturalı tarifelerde 12 ay esas alınır.</p><a id="feeLink" target="_blank" rel="noopener">Ücretlerin resmî kaynağı ↗</a></details>
 </section>
 <div class="block"><span class="tag">MALİYET HESABI</span><h2>İki teklifi karşılaştır</h2><p>Tarifelerini seç veya kendi teklifini gir. Paket fiyatına eklediğin masrafları iki kez sayma.</p></div><section id="calc" aria-label="Tarife karşılaştırma">
 <form id="form"><div class="fields" style="margin-bottom:15px"><label>1. tarife<select id="plan0"><option value="">Kendim gireceğim</option></select></label><label>2. tarife<select id="plan1"><option value="">Kendim gireceğim</option></select></label></div>
@@ -136,7 +154,7 @@ const params=new URLSearchParams(location.search)
 const selected=offers.find(t=>t.id===params.get('tarife'))
 const operator=slugs.indexOf(params.get('operator'))
 const typeOf=t=>t.pre?'Faturasız':'Faturalı'
-const termOf=t=>t.months?'12 dönem taahhüt':'Taahhütsüz'
+const termOf=t=>t.months?'12 ay taahhüt':'Taahhütsüz'
 const period=t=>t.pre?(t.days||30)+' gün':'ay'
 const payments=t=>t.pre?Math.ceil(365/(t.days||30)):12
 const qty=v=>v==='Sınırsız'?Infinity:v
@@ -166,7 +184,7 @@ function profile(){
     const kind=t.existing?'stay':params.get('islem')==='new'?'new':'port'
     el('kind').value=kind
     el('minGB').value=t.g
-    html+='<p>'+typeOf(t)+' · '+termOf(t)+' · '+t.minutes+' dk'+(t.sms?' · '+t.sms+' SMS':'')+'</p><p>'+t.condition+'</p><strong>'+t.p+' TL / '+period(t)+'</strong><p>'+ (t.pre?payments(t)+' paket':'12 dönem')+' + '+money(charge(kind))+' ek ücret = '+money(yearly(t))+' yıllık tahmin ('+(kind==='new'?'yeni hat':t.existing?'mevcut hat':'numara taşıma')+', 2026 ücretleri sabit).</p><p>Son kontrol '+t.date+' · '+sourceLink(t.source)+' · <a href="?operator='+slugs[i]+'">'+name+' sayfası</a></p><h3>Fiyat geçmişi</h3><p>'+(t.history||[t]).map(h=>h.date+' · '+h.p+' TL / '+period(t)).join('<br>')+'</p><button id="compareDetail">Hesaplayıcıya ekle ↓</button>'
+    html+='<p>'+typeOf(t)+' · '+termOf(t)+' · '+t.minutes+' dk'+(t.sms?' · '+t.sms+' SMS':'')+'</p><p>'+t.condition+'</p><strong>'+t.p+' TL / '+period(t)+'</strong><p>'+ (t.pre?payments(t)+' paket':'12 ay')+' + '+money(charge(kind))+' ek ücret = '+money(yearly(t))+' yıllık tahmin ('+(kind==='new'?'yeni hat':t.existing?'mevcut hat':'numara taşıma')+', 2026 ücretleri sabit).</p><p>Son kontrol '+t.date+' · '+sourceLink(t.source)+' · <a href="?operator='+slugs[i]+'">'+name+' sayfası</a></p><h3>Fiyat geçmişi</h3><p>'+(t.history||[t]).map(h=>h.date+' · '+h.p+' TL / '+period(t)).join('<br>')+'</p><button id="compareDetail">Hesaplayıcıya ekle ↓</button>'
   }else{
     el('kind').value='all'
     el('minGB').value='0'
@@ -419,4 +437,52 @@ el('plan0').value='2'
 el('plan1').value='11'
 choose(0)
 choose(1)
+
+{
+const guide=el('guide'),steps=[
+ ['Kullanımın',['minGB','mins','sms','type']],
+ ['Bütçen ve önceliğin',['custom','term','sort']],
+ ['Hattın ve kullanıcı grubun',['current','kind','audience']]
+]
+const prompts={minGB:'En az kaç GB gerekir?',mins:'En az kaç dakika?',sms:'En az kaç SMS?',type:'Hat tipi',custom:'Aylık üst sınır (TL, isteğe bağlı)',term:'Taahhüt tercihin',sort:'Önceliğin',current:'Şu anki operatörün',kind:'Ne yapmak istiyorsun?',audience:'Kullanıcı grubu'}
+let step=0,draft={}
+function showStep(n){
+ step=n
+ const [title,ids]=steps[n]
+ el('stepName').textContent=(n+1)+' / 3 · '+title
+ el('stepBar').value=n+1
+ el('prevStep').disabled=n===0
+ el('goStep').textContent=n===2?'Tarifeleri göster →':'Devam →'
+ el('guideFields').replaceChildren()
+ for(const id of ids){
+   const label=document.createElement('label'),field=el(id).cloneNode(true)
+   field.id='guide-'+id
+   field.value=draft[id]
+   field.oninput=()=>{draft[id]=field.value}
+   label.textContent=prompts[id]
+   label.append(field)
+   el('guideFields').append(label)
+ }
+ el('stepName').focus()
+}
+guide.ontoggle=()=>{
+ if(!guide.open)return
+ for(const id of Object.keys(prompts))draft[id]=el(id).value
+ draft.custom ||= el('budget').value
+ draft.sort ||= 'cost'
+ showStep(0)
+}
+el('prevStep').onclick=()=>showStep(step-1)
+el('guideBody').onsubmit=e=>{
+ e.preventDefault()
+ if(step<2){showStep(step+1);return}
+ for(const id of Object.keys(prompts))el(id).value=draft[id]
+ el('budget').value=''
+ el('advanced').open=!!(draft.custom||draft.sms||draft.current||draft.audience||el('channel').value||el('duration').value)
+ guide.open=false
+ el('sort').dispatchEvent(new Event('input',{bubbles:true}))
+ el('results').focus()
+ el('results').scrollIntoView({block:'start'})
+}
+}
 </script></body></html>
