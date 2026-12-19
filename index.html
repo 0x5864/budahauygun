@@ -82,7 +82,7 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 #guideFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:14px}
 #guideFields label{display:grid;gap:6px;align-content:end;font-size:14px;color:#243f6b}
 #guideFields select,#guideFields input{width:100%;min-width:0;background:white;font-size:16px;padding:10px;border:1px solid #b9cef4;border-radius:10px}
-#guideNav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+#preview{margin-top:16px;border-left:3px solid #1554dc;padding:10px 14px;background:#ffffffc9;color:#173c82;font-size:15px;border-radius:0 10px 10px 0}#preview small{display:block;margin-top:4px}#guideNav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
 #prevStep{color:#174bb4}#prevStep:disabled{visibility:hidden}
 @media(max-width:600px){#guide{padding:14px}#guide summary{font-size:16px}#guide summary:after{padding:9px 12px}}
 </style></head>
@@ -94,11 +94,11 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 <section id="plans" aria-label="Tarife bulucu">
 <details id="guide"><summary><span>İhtiyacını anlat<small>3 adımda sana uygun tarifeleri bul.</small></span></summary>
 <form id="guideBody"><strong id="stepName" tabindex="-1" aria-live="polite"></strong><progress id="stepBar" max="3" aria-label="İlerleme"></progress>
-<div id="guideFields"></div><div id="guideNav"><button type="button" id="prevStep">← Geri</button><button id="goStep" type="submit">Devam →</button></div></form></details>
+<div id="guideFields"></div><div id="preview" role="status"></div><div id="guideNav"><button type="button" id="prevStep">← Geri</button><button id="goStep" type="submit">Devam →</button></div></form></details>
 <form id="finder">
 <div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
 <label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 ay taahhüt</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">En çok GB</option><option value="per">En düşük TL/GB</option><option value="price">En düşük ücret</option><option value="minutes">En çok dakika</option></select></label></div>
-<details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Paket süresi<select id="duration"><option value="">Tümü</option><option value="ay">Aylık</option><option>28 gün</option><option>30 gün</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>En az SMS<select id="sms"><option value="">Fark etmez</option><option value="100">100 SMS</option><option value="250">250 SMS</option><option value="500">500 SMS</option><option value="1000">1000 SMS</option><option value="Infinity">Sınırsız</option></select></label><label>Başvuru kanalı<select id="channel"><option value="">Tümü</option><option value="online">Online teklifler</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
+<details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcının yaşı<select id="ageBand"><option value="">Belirtmedim</option><option value="0">0–6</option><option value="7">7–15</option><option value="16">16</option><option value="17">17–28</option><option value="29">29–64</option><option value="65">65+</option></select></label><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Paket süresi<select id="duration"><option value="">Tümü</option><option value="ay">Aylık</option><option>28 gün</option><option>30 gün</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>En az SMS<select id="sms"><option value="">Fark etmez</option><option value="100">100 SMS</option><option value="250">250 SMS</option><option value="500">500 SMS</option><option value="1000">1000 SMS</option><option value="Infinity">Sınırsız</option></select></label><label>Başvuru kanalı<select id="channel"><option value="">Tümü</option><option value="online">Online teklifler</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Şu anki operatörün, numara taşıma ve mevcut hat seçimlerinde dikkate alınır. SMS miktarı bilinmeyen paketler SMS filtresinde gösterilmez.</small></details>
 <small>Bütçe, yıllık tahminin aylık ortalamasına uygulanır. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
@@ -161,7 +161,8 @@ const qty=v=>v==='Sınırsız'?Infinity:v
 const access=t=>t.existing?'Mevcut hat':'Yeni hat / taşıma'
 const sourceLink=url=>'<a href="'+url+'" target="_blank" rel="noopener">Resmî kaynak ↗</a>'
 const charge=kind=>fees.annual+(kind==='new'?fees.newLine:0)
-const yearly=t=>t.p*100*(payments(t))+charge(t.existing?'stay':el('kind').value)
+const annualCost=(t,kind)=>t.p*100*payments(t)+charge(t.existing?'stay':kind)
+const yearly=t=>annualCost(t,el('kind').value)
 const href=t=>'?tarife='+t.id+'&islem='+el('kind').value
 
 networks.forEach((name,i)=>{
@@ -214,16 +215,24 @@ function saving(t){
   const delta=currentBill()-yearly(t)
   return delta===0?'Eşit':'<b class="'+(delta>0?'less':'higher')+'">'+money(Math.abs(delta))+(delta>0?' daha az':' daha fazla')+'</b>'
 }
-function matches(t){
-  const kind=el('kind').value,cur=el('current').value
+const readFilter=id=>el(id).value
+const matches=t=>fits(t,readFilter)
+const ageRanges={'7–15 yaş':[7,15],'7–16 yaş':[7,16],'7–28 yaş':[7,28],'65 yaş ve üzeri':[65,Infinity]}
+function fits(t,get){
+  const age=get('ageBand')
+  if(age!==''&&t.eligibility){
+    const range=ageRanges[t.eligibility]
+    if(!range||+age<range[0]||+age>range[1])return false
+  }
+  const kind=get('kind'),cur=get('current')
   if(kind!=='all'&&t.existing!==(kind==='stay'))return false
   if(cur!==''&&((kind==='port'&&t.op===+cur)||(kind==='stay'&&t.op!==+cur)))return false
-  const cap=el('custom').value||el('budget').value
-  return [['network',t.op],['type',typeOf(t)],['term',t.months],['audience',t.group||'Genel'],['duration',period(t)]].every(([id,v])=>!el(id).value||el(id).value===String(v))
-    &&t.g>=+el('minGB').value&&qty(t.minutes)>=+el('mins').value
-    &&(!el('sms').value||qty(t.sms)>=+el('sms').value)
-    &&(!el('channel').value||(!t.existing&&!t.pre&&t.op<3))
-    &&(!cap||yearly(t)<=Math.round(Number(cap)*100)*12)
+  const cap=get('custom')||get('budget')
+  return [['network',t.op],['type',typeOf(t)],['term',t.months],['audience',t.group||'Genel'],['duration',period(t)]].every(([id,v])=>!get(id)||get(id)===String(v))
+    &&t.g>=+get('minGB')&&qty(t.minutes)>=+get('mins')
+    &&(!get('sms')||qty(t.sms)>=+get('sms'))
+    &&(!get('channel')||(!t.existing&&!t.pre&&t.op<3))
+    &&(!cap||annualCost(t,kind)<=Math.round(Number(cap)*100)*12)
 }
 const columns=[
  ['operator','Operatör',company],['name','Tarife',t=>t.name],['data','İnternet',t=>t.g],
@@ -321,13 +330,14 @@ el('cardView').onclick=()=>{view='card';catalog()}
 mobile.addEventListener('change',()=>{if(!view)catalog()})
 el('bill').oninput=()=>{if(order==='diff'&&currentBill()===null){order='cost';direction=1}catalog()}
 el('finder').oninput=e=>{
+  el('guide').open=false
   if(e.target.id==='budget')el('custom').value=''
   if(e.target.id==='custom')el('budget').value=''
   if(e.target.id==='sort'){order=e.target.value;direction=['data','minutes'].includes(order)?-1:1}
   catalog()
 }
 el('finder').onsubmit=e=>{e.preventDefault();catalog();el('results').scrollIntoView()}
-el('clear').onclick=()=>{el('finder').reset();order='cost';direction=1;catalog()}
+el('clear').onclick=()=>{el('guide').open=false;el('finder').reset();order='cost';direction=1;catalog()}
 for(const g of [...new Set(offers.map(t=>t.g))].sort((a,b)=>a-b))el('minGB').add(new Option(g+' GB',String(g)))
 profile()
 catalog()
@@ -442,10 +452,22 @@ choose(1)
 const guide=el('guide'),steps=[
  ['Kullanımın',['minGB','mins','sms','type']],
  ['Bütçen ve önceliğin',['custom','term','sort']],
- ['Hattın ve kullanıcı grubun',['current','kind','audience']]
+ ['Hattın ve kullanıcı grubun',['current','kind','ageBand','audience']]
 ]
-const prompts={minGB:'En az kaç GB gerekir?',mins:'En az kaç dakika?',sms:'En az kaç SMS?',type:'Hat tipi',custom:'Aylık üst sınır (TL, isteğe bağlı)',term:'Taahhüt tercihin',sort:'Önceliğin',current:'Şu anki operatörün',kind:'Ne yapmak istiyorsun?',audience:'Kullanıcı grubu'}
+const prompts={minGB:'En az kaç GB gerekir?',mins:'En az kaç dakika?',sms:'En az kaç SMS?',type:'Hat tipi',custom:'Aylık üst sınır (TL, isteğe bağlı)',term:'Taahhüt tercihin',sort:'Önceliğin',current:'Şu anki operatörün',kind:'Ne yapmak istiyorsun?',ageBand:'Kullanıcının yaşı (isteğe bağlı)',audience:'Tarife grubu'}
 let step=0,draft={}
+function preview(){
+ const get=id=>id==='budget'?'':draft[id]??readFilter(id)
+ const cost=t=>annualCost(t,get('kind'))
+ const pool=offers.filter(t=>fits(t,id=>id==='custom'?'':get(id)))
+ const rows=pool.filter(t=>fits(t,get))
+ const low=Math.min(...pool.map(cost))
+ const price=money(Math.ceil(low/12))
+ const special=rows.filter(t=>t.eligibility).length
+ const note=special&&!draft.ageBand?special+' seçenekte yaş koşulu var. Son adımda yaş aralığını seçebilirsin.':'Yıllık tahminin aylık ortalaması kullanılır. Başvuru koşullarını tarife detaylarında kontrol et.'
+ const summary=rows.length?rows.length+' seçenek · En düşük aylık ortalama '+money(low/12):pool.length?'Bütçene uygun seçenek yok. En düşük aylık bütçe '+price+'.':'Bu filtrelerle eşleşme yok. Kullanım ve hat tercihlerini kontrol et.'
+ el('preview').innerHTML='<b>'+summary+'</b><small>'+note+'</small>'
+}
 function showStep(n){
  step=n
  const [title,ids]=steps[n]
@@ -458,11 +480,12 @@ function showStep(n){
    const label=document.createElement('label'),field=el(id).cloneNode(true)
    field.id='guide-'+id
    field.value=draft[id]
-   field.oninput=()=>{draft[id]=field.value}
+   field.oninput=()=>{draft[id]=field.value;preview()}
    label.textContent=prompts[id]
    label.append(field)
    el('guideFields').append(label)
  }
+ preview()
  el('stepName').focus()
 }
 guide.ontoggle=()=>{
@@ -478,7 +501,7 @@ el('guideBody').onsubmit=e=>{
  if(step<2){showStep(step+1);return}
  for(const id of Object.keys(prompts))el(id).value=draft[id]
  el('budget').value=''
- el('advanced').open=!!(draft.custom||draft.sms||draft.current||draft.audience||el('channel').value||el('duration').value)
+ el('advanced').open=!!(draft.custom||draft.sms||draft.current||draft.audience||draft.ageBand||el('channel').value||el('duration').value)
  guide.open=false
  el('sort').dispatchEvent(new Event('input',{bubbles:true}))
  el('results').focus()
