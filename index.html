@@ -78,9 +78,9 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 <div id="intro"><h1>Mobil tarifeleri <em>karşılaştır</em></h1><p>Sen ne ödüyorsun, başkaları ne ödüyor? Aylık faturanı gir, yıllık farkı gör.</p></div><div id="profile" hidden></div>
 <section id="plans" aria-label="Tarife bulucu">
 <form id="finder">
-<div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option><option value="1" >1 GB</option><option value="5" >5 GB</option><option value="10" >10 GB</option><option value="12" >12 GB</option><option value="15" >15 GB</option><option value="20">20 GB</option><option value="25" >25 GB</option><option value="30" >30 GB</option><option value="40" >40 GB</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
-<label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 dönem</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">En çok GB</option><option value="per">En düşük TL/GB</option><option value="price">En düşük ücret</option><option value="minutes">En çok dakika</option></select></label></div>
-<details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>En az SMS<select id="sms"><option value="">Fark etmez</option><option value="250">250 SMS</option><option value="500">500 SMS</option><option value="1000">1000 SMS</option></select></label><label>Başvuru kanalı<select id="channel"><option value="">Tümü</option><option value="online">Online teklifler</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
+<div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
+<label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 dönem</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">En çok GB</option><option value="per">En düşük TL/GB</option><option value="price">En düşük ücret</option><option value="minutes">En çok dakika</option></select></label></div>
+<details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Paket süresi<select id="duration"><option value="">Tümü</option><option value="ay">Aylık</option><option>28 gün</option><option>30 gün</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>En az SMS<select id="sms"><option value="">Fark etmez</option><option value="100">100 SMS</option><option value="250">250 SMS</option><option value="500">500 SMS</option><option value="1000">1000 SMS</option><option value="Infinity">Sınırsız</option></select></label><label>Başvuru kanalı<select id="channel"><option value="">Tümü</option><option value="online">Online teklifler</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Şu anki operatörün, numara taşıma ve mevcut hat seçimlerinde dikkate alınır. SMS miktarı bilinmeyen paketler SMS filtresinde gösterilmez.</small></details>
 <small>Bütçe, yıllık tahminin aylık ortalamasına uygulanır. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
@@ -91,10 +91,10 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 <p id="explain"></p><div id="catalog"></div></div>
 <div id="brands"></div>
 <div id="tray" hidden><span id="chosen" role="status"></span><select aria-label="Seçilen tarifeyi çıkar" id="drop"></select><button id="empty">Temizle</button><button id="compare">Karşılaştır →</button></div>
-<dialog id="matrix" aria-labelledby="matrixTitle"><div class="row"><h2 id="matrixTitle">Tarife karşılaştırması</h2><button id="dismiss" aria-label="Kapat">✕</button></div><p id="basis"></p><div class="scroll" id="grid"></div><small>En düşük maliyet ve en yüksek kullanım hakları maviyle işaretlenir. Haklar paket dönemi içindir. 30 günlük paketler yılda 13 alım üzerinden hesaplanır.</small></dialog>
+<dialog id="matrix" aria-labelledby="matrixTitle"><div class="row"><h2 id="matrixTitle">Tarife karşılaştırması</h2><button id="dismiss" aria-label="Kapat">✕</button></div><p id="basis"></p><div class="scroll" id="grid"></div><small>En düşük maliyet ve en yüksek kullanım hakları maviyle işaretlenir. Haklar paket dönemi içindir. Yılda 28 günlük paketler için 14, 30 günlükler için 13 alım varsayılır.</small></dialog>
 <details class="charges"><summary>Hesaplama ve ek ücretler</summary>
 <p>2026 bedellerini sabit tuttuğumuz bir yıllık tahmin gösteriyoruz. Telsiz kullanım ücreti 323,81 TL. Yeni hat seçilirse 700 TL ÖİV ve 323,81 TL ruhsat ücreti de eklenir. Gelecek yılın bedelleri, paket fiyatları, aşım ve diğer masraflar değişebilir. Hediye internet kotaya dahil değil.</p>
-<p>30 günlük paketlerde 365 gün kesintisiz kullanım için 13 tam alım varsayılır. Son alımın bir bölümü sonraki yıla kalır. Faturalı tarifelerde 12 dönem esas alınır.</p><a id="feeLink" target="_blank" rel="noopener">Ücretlerin resmî kaynağı ↗</a></details>
+<p>365 gün kesintisiz kullanım için 28 günlük paketlerde 14, 30 günlüklerde 13 tam alım varsayılır. Son alımın bir bölümü sonraki yıla kalır. Faturalı tarifelerde 12 dönem esas alınır.</p><a id="feeLink" target="_blank" rel="noopener">Ücretlerin resmî kaynağı ↗</a></details>
 </section>
 <div class="block"><span class="tag">MALİYET HESABI</span><h2>İki teklifi karşılaştır</h2><p>Tarifelerini seç veya kendi teklifini gir. Paket fiyatına eklediğin masrafları iki kez sayma.</p></div><section id="calc" aria-label="Tarife karşılaştırma">
 <form id="form"><div class="fields" style="margin-bottom:15px"><label>1. tarife<select id="plan0"><option value="">Kendim gireceğim</option></select></label><label>2. tarife<select id="plan1"><option value="">Kendim gireceğim</option></select></label></div>
@@ -102,7 +102,7 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 <label>1. teklif · TL/dönem<input type="number" id="p0" min=".01" max="99999" step=".01" inputmode="decimal" required value="580"></label><label>2. teklif · TL/dönem<input type="number" id="p1" min=".01" max="99999" step=".01" inputmode="decimal" required value="449"></label>
 <label>1. paket · GB/dönem<input type="number" id="g0" min=".1" max="9999" step=".1" inputmode="decimal" required value="30"></label><label>2. paket · GB/dönem<input type="number" id="g1" min=".1" max="9999" step=".1" inputmode="decimal" required value="30"></label>
 </div>
-<div class="fields"><label>1. ücret hesabı<select id="method0"><option value="base">Telsiz ekle</option><option value="new">Yeni hat + telsiz</option><option value="none">Ek ücret yok</option></select></label><label>2. ücret hesabı<select id="method1"><option value="base">Telsiz ekle</option><option value="new">Yeni hat + telsiz</option><option value="none">Ek ücret yok</option></select></label></div><div class="fields"><label>1. dönem<select id="cycle0"><option value="month">Aylık</option><option value="30">30 gün</option></select></label><label>2. dönem<select id="cycle1"><option value="month">Aylık</option><option value="30">30 gün</option></select></label></div><small id="feeNote"></small><details id="more"><summary>Kampanya ve tek seferlik masraflar</summary><small>İndirim varsa üstte ilk aylardaki fiyatı yaz. Fiyat değişmiyorsa süreyi 12 ay bırak.</small><div class="fields">
+<div class="fields"><label>1. ücret hesabı<select id="method0"><option value="base">Telsiz ekle</option><option value="new">Yeni hat + telsiz</option><option value="none">Ek ücret yok</option></select></label><label>2. ücret hesabı<select id="method1"><option value="base">Telsiz ekle</option><option value="new">Yeni hat + telsiz</option><option value="none">Ek ücret yok</option></select></label></div><div class="fields"><label>1. dönem<select id="cycle0"><option value="month">Aylık</option><option value="28">28 gün</option><option value="30">30 gün</option></select></label><label>2. dönem<select id="cycle1"><option value="month">Aylık</option><option value="28">28 gün</option><option value="30">30 gün</option></select></label></div><small id="feeNote"></small><details id="more"><summary>Kampanya ve tek seferlik masraflar</summary><small>İndirim varsa üstte ilk aylardaki fiyatı yaz. Fiyat değişmiyorsa süreyi 12 ay bırak.</small><div class="fields">
 <label>1. teklif<br>İlk fiyatın süresi (ay)<input type="number" id="m0" min="1" max="12" step="1" inputmode="numeric" value="12"  required></label><label>2. teklif<br>İlk fiyatın süresi (ay)<input type="number" id="m1" min="1" max="12" step="1" inputmode="numeric" value="12"  required></label><label>1. teklif<br>Sonraki ücret (TL/ay)<input type="number" id="r0" min="0.01" max="99999" step=".01" inputmode="decimal" value="" disabled placeholder="Sabit" required></label><label>2. teklif<br>Sonraki ücret (TL/ay)<input type="number" id="r1" min="0.01" max="99999" step=".01" inputmode="decimal" value="" disabled placeholder="Sabit" required></label><label>1. teklif<br>Ek masraf (TL)<input type="number" id="f0" min="0" max="99999" step=".01" inputmode="decimal" value="0"  required></label><label>2. teklif<br>Ek masraf (TL)<input type="number" id="f1" min="0" max="99999" step=".01" inputmode="decimal" value="0"  required></label>
 </div></details>
 
@@ -121,7 +121,7 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 </div></section>
 <section class="block faq" id="faq"><div><span class="tag">MERAK EDİLENLER</span><h2>Nasıl çalışır?</h2></div><div>
 <details open><summary>Fiyatlar gerçek kullanıcılardan mı geliyor?</summary><p>Hayır. Tarifeler operatörlerin kamuya açık tekliflerinden derlendi. Kişisel yenileme teklifleri farklı olabilir. Örnek hesaplar ise yalnızca hesaplamayı anlatır.</p></details>
-<details><summary>12 aylık maliyet nasıl hesaplanıyor?</summary><p>İlk fiyatı geçerli olduğu ay sayısıyla, sonraki fiyatı kalan ay sayısıyla çarpıp topluyoruz. Seçtiğin resmî ücretleri ve tek seferlik masrafı bir kez ekliyoruz. 30 günlük paketler için 13 alım hesaplıyoruz.</p></details>
+<details><summary>12 aylık maliyet nasıl hesaplanıyor?</summary><p>İlk fiyatı geçerli olduğu ay sayısıyla, sonraki fiyatı kalan ay sayısıyla çarpıp topluyoruz. Seçtiğin resmî ücretleri ve tek seferlik masrafı bir kez ekliyoruz. 28 günlüklerde 14, 30 günlük paketlerde 13 alım hesaplıyoruz.</p></details>
 <details><summary>GB başına maliyet ne anlama geliyor?</summary><p>Yıllık tahmini satın alınan toplam kotaya bölüyoruz. Bu hesap her ay aynı kota verildiğini varsayar. Kullanmadığın interneti, çekim kalitesini ve sınırsız uygulama haklarını hesaba katmaz.</p></details>
 <details><summary>Bilgilerim kaydediliyor mu?</summary><p>Girdiğin fiyatlar tarayıcında hesaplanır ve sunucuya gönderilmez. Özeti kopyalarsan sonuç cihazının panosuna yazılır.</p></details></div></section>
 </main><footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js"></script><script>
@@ -137,11 +137,13 @@ const selected=offers.find(t=>t.id===params.get('tarife'))
 const operator=slugs.indexOf(params.get('operator'))
 const typeOf=t=>t.pre?'Faturasız':'Faturalı'
 const termOf=t=>t.months?'12 dönem taahhüt':'Taahhütsüz'
-const period=t=>t.pre?'30 gün':'ay'
+const period=t=>t.pre?(t.days||30)+' gün':'ay'
+const payments=t=>t.pre?Math.ceil(365/(t.days||30)):12
+const qty=v=>v==='Sınırsız'?Infinity:v
 const access=t=>t.existing?'Mevcut hat':'Yeni hat / taşıma'
 const sourceLink=url=>'<a href="'+url+'" target="_blank" rel="noopener">Resmî kaynak ↗</a>'
 const charge=kind=>fees.annual+(kind==='new'?fees.newLine:0)
-const yearly=t=>t.p*100*(t.pre?13:12)+charge(t.existing?'stay':el('kind').value)
+const yearly=t=>t.p*100*(payments(t))+charge(t.existing?'stay':el('kind').value)
 const href=t=>'?tarife='+t.id+'&islem='+el('kind').value
 
 networks.forEach((name,i)=>{
@@ -164,14 +166,14 @@ function profile(){
     const kind=t.existing?'stay':params.get('islem')==='new'?'new':'port'
     el('kind').value=kind
     el('minGB').value=t.g
-    html+='<p>'+typeOf(t)+' · '+termOf(t)+' · '+t.minutes+' dk'+(t.sms?' · '+t.sms+' SMS':'')+'</p><p>'+t.condition+'</p><strong>'+t.p+' TL / '+period(t)+'</strong><p>'+ (t.pre?'13 paket':'12 dönem')+' + '+money(charge(kind))+' ek ücret = '+money(yearly(t))+' yıllık tahmin ('+(kind==='new'?'yeni hat':t.existing?'mevcut hat':'numara taşıma')+', 2026 ücretleri sabit).</p><p>Son kontrol '+t.date+' · '+sourceLink(t.source)+' · <a href="?operator='+slugs[i]+'">'+name+' sayfası</a></p><button id="compareDetail">Hesaplayıcıya ekle ↓</button>'
+    html+='<p>'+typeOf(t)+' · '+termOf(t)+' · '+t.minutes+' dk'+(t.sms?' · '+t.sms+' SMS':'')+'</p><p>'+t.condition+'</p><strong>'+t.p+' TL / '+period(t)+'</strong><p>'+ (t.pre?payments(t)+' paket':'12 dönem')+' + '+money(charge(kind))+' ek ücret = '+money(yearly(t))+' yıllık tahmin ('+(kind==='new'?'yeni hat':t.existing?'mevcut hat':'numara taşıma')+', 2026 ücretleri sabit).</p><p>Son kontrol '+t.date+' · '+sourceLink(t.source)+' · <a href="?operator='+slugs[i]+'">'+name+' sayfası</a></p><h3>Fiyat geçmişi</h3><p>'+(t.history||[t]).map(h=>h.date+' · '+h.p+' TL / '+period(t)).join('<br>')+'</p><button id="compareDetail">Hesaplayıcıya ekle ↓</button>'
   }else{
     el('kind').value='all'
     el('minGB').value='0'
     el('network').value=String(i)
     el('advanced').open=true
     const subset=offers.filter(t=>t.op===i)
-    html+='<p>'+(subset.length?subset.length+' paket · '+Math.min(...subset.map(t=>t.g))+'–'+Math.max(...subset.map(t=>t.g))+' GB · Son kontrol '+subset[0].date:'Güncel fiyatları doğrulayamadık. Bu operatör henüz önerilerde yer almıyor.')+'</p>'+sourceLink(sources[i])
+    html+='<p>'+(subset.length?subset.length+' seçenek · '+Math.min(...subset.map(t=>t.g))+'–'+Math.max(...subset.map(t=>t.g))+' GB · Kontrol tarihleri tarife detaylarında':'Güncel fiyatları doğrulayamadık. Bu operatör henüz önerilerde yer almıyor.')+'</p>'+sourceLink(sources[i])
   }
   el('profile').innerHTML=html
   if(selected)el('compareDetail').onclick=()=>pick(0,selected)
@@ -187,7 +189,7 @@ const mobile=matchMedia('(max-width: 760px)')
 let view=null, order='cost', direction=1
 const chosen=new Map()
 const company=t=>networks[t.op]
-const label=t=>company(t)+' '+t.name+' '+t.g+' GB'
+const label=t=>company(t)+' '+t.name+' '+t.g+' GB · '+termOf(t)
 const unitPrice=t=>t.p*100/t.g
 const currentBill=()=>el('bill').value!==''&&el('bill').checkValidity()?cents('bill')*12:null
 function saving(t){
@@ -199,15 +201,15 @@ function matches(t){
   if(kind!=='all'&&t.existing!==(kind==='stay'))return false
   if(cur!==''&&((kind==='port'&&t.op===+cur)||(kind==='stay'&&t.op!==+cur)))return false
   const cap=el('custom').value||el('budget').value
-  return [['network',t.op],['type',typeOf(t)],['term',t.months]].every(([id,v])=>!el(id).value||el(id).value===String(v))
-    &&t.g>=+el('minGB').value&&t.minutes>=+el('mins').value
-    &&(!el('sms').value||t.sms>=+el('sms').value)
-    &&(!el('channel').value||(!t.existing&&t.op<3))
+  return [['network',t.op],['type',typeOf(t)],['term',t.months],['audience',t.group||'Genel'],['duration',period(t)]].every(([id,v])=>!el(id).value||el(id).value===String(v))
+    &&t.g>=+el('minGB').value&&qty(t.minutes)>=+el('mins').value
+    &&(!el('sms').value||qty(t.sms)>=+el('sms').value)
+    &&(!el('channel').value||(!t.existing&&!t.pre&&t.op<3))
     &&(!cap||yearly(t)<=Math.round(Number(cap)*100)*12)
 }
 const columns=[
  ['operator','Operatör',company],['name','Tarife',t=>t.name],['data','İnternet',t=>t.g],
- ['minutes','Dakika',t=>t.minutes],['price','Paket ücreti',t=>t.p],
+ ['minutes','Dakika',t=>qty(t.minutes)],['price','Paket ücreti',t=>t.p],
  ['cost','Yıllık tahmin',yearly],['per','TL / GB',unitPrice],['diff','Yıllık fark',t=>currentBill()-yearly(t)]
 ]
 function sorted(){
@@ -237,7 +239,7 @@ function catalog(){
   for(const key of ['table','card'])el(key+'View').setAttribute('aria-pressed',String(table===(key==='table')))
   const rows=sorted(),show=currentBill()!==null
   const valid=el('finder').checkValidity()&&el('bill').checkValidity()
-  put('count',valid?rows.length+' tarife':'Tutarı kontrol et')
+  put('count',valid?rows.length+' seçenek':'Tutarı kontrol et')
   put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':show?'Fark, mevcut faturanın 12 katına göre tahmindir. Cayma bedeli ve aşım hariçtir.':'Yan yana incelemek için 2–4 tarife seç. Yıllık tahmine telsiz kullanım ücreti dahildir.')
   list.className=table?'tableMode':'cardsMode'
   list.replaceChildren()
@@ -246,7 +248,7 @@ function catalog(){
   const content=rows.map(t=>{
     const check='<input type="checkbox" aria-label="'+label(t)+' seç" value="'+t.id+'">'
     const op='<a href="?operator='+slugs[t.op]+'"><i class="dot op'+t.op+'"></i>'+company(t)+'</a>'
-    const name='<a href="'+href(t)+'">'+t.name+' ↗</a><small>'+typeOf(t)+' · '+termOf(t)+'</small>'
+    const name='<a href="'+href(t)+'">'+t.name+' ↗</a>'+(t.eligibility?'<small><b>'+t.eligibility+'</b></small>':'')+'<small>'+typeOf(t)+' · '+termOf(t)+'</small>'
     const price='<b>'+t.p+' TL</b><small>/ '+period(t)+'</small>'
     const total='<b>'+money(yearly(t))+'</b><small>'+money(yearly(t)/12)+' / ay</small>'
     if(table)return '<tr data-id="'+t.id+'"><td>'+check+'</td><td>'+op+'</td><td>'+name+'</td><td><b>'+t.g+' GB</b></td><td>'+t.minutes+'</td><td>'+price+'</td><td>'+total+'</td><td>'+money(unitPrice(t))+'</td>'+(show?'<td>'+saving(t)+'</td>':'')+'</tr>'
@@ -279,8 +281,8 @@ function matrix(){
   if(items.length<2){el('matrix').close();return}
   const line=(name,fn,score,format=x=>x)=>{
     const values=items.map(fn)
-    const best=score&&!values.includes(null)?score(...values):null
-    return '<tr><th scope="row">'+name+'</th>'+values.map(v=>'<td class="'+(best!==null&&v===best&&new Set(values).size>1?'best':'')+'">'+format(v)+'</td>').join('')+'</tr>'
+    const best=score&&!values.includes(null)?score(...values.map(qty)):null
+    return '<tr><th scope="row">'+name+'</th>'+values.map(v=>'<td class="'+(best!==null&&qty(v)===best&&new Set(values).size>1?'best':'')+'">'+format(v)+'</td>').join('')+'</tr>'
   }
   put('basis',el('kind').selectedOptions[0].text+' · 2026 ücretleri sabit varsayılmıştır.')
   el('grid').innerHTML='<table><thead><tr><th>Özellik</th>'+items.map(t=>'<th><a href="'+href(t)+'">'+label(t)+' ↗</a><br><button data-remove="'+t.id+'">Kaldır</button></th>').join('')+'</tr></thead><tbody>'+
@@ -308,15 +310,16 @@ el('finder').oninput=e=>{
 }
 el('finder').onsubmit=e=>{e.preventDefault();catalog();el('results').scrollIntoView()}
 el('clear').onclick=()=>{el('finder').reset();order='cost';direction=1;catalog()}
+for(const g of [...new Set(offers.map(t=>t.g))].sort((a,b)=>a-b))el('minGB').add(new Option(g+' GB',String(g)))
 profile()
 catalog()
 function planLabel(index){
   const [op,g,p,name]=plans[index]
-  return networks[op]+' · '+name+' '+g+' GB · '+p+' TL'
+  return networks[op]+' · '+name+' '+g+' GB · '+p+' TL · '+termOf(offers[index])
 }
 function choose(i){
   const index=el('plan'+i).value
-  el('cycle'+i).value=offers[index]?.pre?'30':'month'
+  el('cycle'+i).value=offers[index]?.pre?String(offers[index].days||30):'month'
   if(index!==''){
     const [,g,p]=plans[index]
     el('p'+i).value=p
@@ -329,17 +332,18 @@ function choose(i){
   render()
 }
 for(const i of [0,1]){
-  plans.forEach((plan,j)=>el('plan'+i).add(new Option(networks[plan[0]]+' · '+plan[1]+' GB · '+plan[2]+' TL',String(j))))
+  plans.forEach((plan,j)=>el('plan'+i).add(new Option(planLabel(j),String(j))))
   el('plan'+i).onchange=()=>{el('method'+i).value='base';choose(i)}
 }
 function extra(i){
   const method=el('method'+i).value
   return method==='none'?0:charge(method)
 }
-function isPre(i){return el('cycle'+i).value==='30'}
+function isPre(i){return ['28','30'].includes(el('cycle'+i).value)}
+function cycles(i){return isPre(i)?Math.ceil(365/+el('cycle'+i).value):12}
 function total(i){
   const months=val('m'+i)
-  if(isPre(i))return cents('p'+i)*13+cents('f'+i)+extra(i)
+  if(isPre(i))return cents('p'+i)*cycles(i)+cents('f'+i)+extra(i)
   return extra(i)+cents('p'+i)*months+(months<12?cents('r'+i)*(12-months):0)+cents('f'+i)
 }
 function render(){
@@ -350,7 +354,7 @@ function render(){
     el('r'+i).disabled=fixed
     el('r'+i).placeholder=fixed?'Sabit':'Ücret gir'
   }
-  put('feeNote',[0,1].map(i=>(i+1)+'. teklif · '+(isPre(i)?'13 × 30 gün':'12 ay')+' + '+money(extra(i))+' resmî ücret').join(' / ')+' (2026 tahmini)')
+  put('feeNote',[0,1].map(i=>(i+1)+'. teklif · '+(isPre(i)?cycles(i)+' × '+el('cycle'+i).value+' gün':'12 ay')+' + '+money(extra(i))+' resmî ücret').join(' / ')+' (2026 tahmini)')
   put('badge',example?'Örnek hesap':'Tekliflerin')
   put('period','12 ay')
   const valid=el('form').checkValidity()
@@ -372,7 +376,7 @@ function render(){
     put('sum'+i,money(n))
     el(i?'two':'one').style.width=n/Math.max(a,b)*100+'%'
   })
-  put('note',    'GB başına maliyet · 1. teklif '+money(a/((isPre(0)?13:12)*val('g0')))+' / 2. teklif '+money(b/((isPre(1)?13:12)*val('g1')))+'.')
+  put('note',    'GB başına maliyet · 1. teklif '+money(a/((cycles(0))*val('g0')))+' / 2. teklif '+money(b/((cycles(1))*val('g1')))+'.')
   put('unit',val('g0')===val('g1')?val('g0')+' GB / ay':'Kotalar farklı')
   summary=['BuDahaUygun · '+el('badge').textContent,el('unit').textContent,...[0,1].map(i=>el('name'+i).textContent+' '+el('sum'+i).textContent),el('feeNote').textContent,el('title').textContent,el('sub').textContent,el('note').textContent].join('\n')
 }
@@ -381,7 +385,7 @@ el('form').oninput=e=>{
   example=false
   if(/^[pmgr]/.test(e.target.id)){
     const i=e.target.id.slice(-1)
-    if(isPre(i))el('cycle'+i).value='30'
+    
     el('plan'+i).value=''
   }
   render()
