@@ -205,7 +205,7 @@ button:disabled{opacity:.55;cursor:default}
 <details><summary>12 aylık maliyet nasıl hesaplanıyor?</summary><p>İlk fiyatı geçerli olduğu ay sayısıyla, sonraki fiyatı kalan ay sayısıyla çarpıp topluyoruz. Seçtiğin resmî ücretleri ve tek seferlik masrafı bir kez ekliyoruz. 28 günlüklerde 14, 30 günlük paketlerde 13 alım hesaplıyoruz.</p></details>
 <details><summary>GB başına maliyet ne anlama geliyor?</summary><p>Yıllık tahmini satın alınan toplam kotaya bölüyoruz. Bu hesap her ay aynı kota verildiğini varsayar. Kullanmadığın interneti, çekim kalitesini ve sınırsız uygulama haklarını hesaba katmaz.</p></details>
 <details><summary>Bilgilerim kaydediliyor mu?</summary><p>Girdiğin fiyatlar tarayıcında hesaplanır ve sunucuya gönderilmez. Özeti kopyalarsan sonuç cihazının panosuna yazılır.</p></details></div></section>
-</main><footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js?v=tekno-20261219"></script><script>
+</main><footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js?v=five-20261219"></script><script>
 const el=id=>document.getElementById(id)
 const val=id=>el(id).valueAsNumber
 const cents=id=>Math.round(val(id)*100)
@@ -231,7 +231,7 @@ const href=t=>'?tarife='+t.id+'&islem='+el('kind').value
 networks.forEach((name,i)=>{
   for(const id of ['current','network'])el(id).add(new Option(name,String(i)))
   const n=offers.filter(t=>t.op===i).length
-  el('brands').innerHTML+='<a href="?operator='+slugs[i]+'">'+name+'<small>'+(n?n+' tarife':packageGroups.filter(g=>g.op===i).reduce((sum,g)=>sum+g.items.length,0)+' paket')+'</small></a>'
+  el('brands').innerHTML+='<a href="?operator='+slugs[i]+'">'+name+'<small>'+(n?n+' tarife':'Kontrol bekliyor')+'</small></a>'
 })
 el('feeLink').href=fees.url
 el('bimGroups').innerHTML=bimPackages.map(group=>{
@@ -263,7 +263,7 @@ function profile(){
     el('network').value=String(i)
     el('advanced').open=true
     const subset=offers.filter(t=>t.op===i)
-    html+='<p>'+(subset.length?subset.length+' seçenek · '+Math.min(...subset.map(t=>t.g))+'–'+Math.max(...subset.map(t=>t.g))+' GB · Kontrol tarihleri tarife detaylarında':'Faturasız, faturalı ek paket ve WiFi fiyatları aşağıda. Ana tarife fiyatları doğrulanamadığı için yıllık karşılaştırmaya dahil edilmedi.')+'</p>'+sourceLink(sources[i])
+    html+='<p>'+(subset.length?subset.length+' seçenek · '+Math.min(...subset.map(t=>t.g))+'–'+Math.max(...subset.map(t=>t.g))+' GB · Kontrol tarihleri tarife detaylarında':'Güncel fiyatları doğrulayamadık. Bu operatör henüz önerilerde yer almıyor.')+'</p>'+sourceLink(sources[i])
   }
   if(packageGroups.some(g=>g.op===i))html+='<p><a href="#packages" id="allPackages">Paketler ve kampanyalar ↓</a></p>'
   if(i===3)html+='<p><a href="#bimExtras" id="showBim">Diğer BİMcell paketleri ve hediyeler ↓</a></p>'
@@ -366,12 +366,11 @@ function showPackages(){
         section.append(link)
       }
     }
-    section.open=!!query||network==='5'
+    section.open=!!query
     box.append(section)
   }
   el('packageCount').textContent=total?total+' kayıt':'Eşleşen paket yok'
   el('packages').hidden=network==='3'
-  if(network==='5')el('packages').open=true
 }
 el('packageSearch').oninput=showPackages
 
@@ -383,9 +382,8 @@ function catalog(){
   for(const key of ['table','card'])el(key+'View').setAttribute('aria-pressed',String(table===(key==='table')))
   const rows=sorted(),show=currentBill()!==null
   const valid=el('finder').checkValidity()&&el('bill').checkValidity()
-  const packagesOnly=el('network').value==='5'
-  put('count',packagesOnly?'Teknosacell paketleri':valid?rows.length+' seçenek':'Tutarı kontrol et')
-  put('explain',packagesOnly?'Aşağıdaki paketlerde arama yapabilir ve fiyatların kaynağını açabilirsin.':!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':show?'Fark, mevcut faturanın 12 katına göre tahmindir. Cayma bedeli ve aşım hariçtir.':'Yan yana incelemek için 2–4 tarife seç. Yıllık tahmine telsiz kullanım ücreti dahildir.')
+  put('count',valid?rows.length+' seçenek':'Tutarı kontrol et')
+  put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':show?'Fark, mevcut faturanın 12 katına göre tahmindir. Cayma bedeli ve aşım hariçtir.':'Yan yana incelemek için 2–4 tarife seç. Yıllık tahmine telsiz kullanım ücreti dahildir.')
   list.className=table?'tableMode':'cardsMode'
   list.replaceChildren()
   if(!valid||!rows.length){sync();return}
