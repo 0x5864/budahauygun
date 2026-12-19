@@ -140,16 +140,17 @@ button:disabled{opacity:.55;cursor:default}
 #packageList details{border-top:1px solid var(--line);padding:6px 0}
 #packageList a{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
 #packageList b{color:var(--blue);text-align:right;flex:0 0 30%}
-</style></head>
+</style><link rel="stylesheet" href="guide.min.css"></head>
 <body id="top">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
-<nav><a href="#plans">Tarifeler</a><a href="#calc">Hesaplayıcı</a><a href="#examples">Örnekler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
+<nav><a href="#plans">Tüm tarifeler</a><a href="#calc">Hesaplayıcı</a><a href="#examples">Örnekler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
 <main>
-<div id="intro"><h1>Mobil tarifeleri <em>karşılaştır</em></h1><p>Sen ne ödüyorsun, başkaları ne ödüyor? Aylık faturanı gir, yıllık farkı gör.</p></div><div id="profile" hidden></div>
-<section id="plans" aria-label="Tarife bulucu">
-<details id="guide"><summary><span>İhtiyacını anlat<small>3 adımda sana uygun tarifeleri bul.</small></span></summary>
-<form id="guideBody"><strong id="stepName" tabindex="-1" aria-live="polite"></strong><progress id="stepBar" max="3" aria-label="İlerleme"></progress>
-<div id="guideFields"></div><div id="preview" role="status"></div><div id="guideNav"><button type="button" id="prevStep">← Geri</button><button id="goStep" type="submit">Devam →</button></div></form></details>
+<div id="intro"><h1>Bugün nasıl <em>tasarruf etmek istiyorsun?</em></h1><p>Beş adımda tarifeni bul, yıllık maliyetini gör.</p></div><div id="profile" hidden></div>
+<section id="assistant" hidden>
+<div class="choices" id="modes"><button data-mode="find">Tarifemi bul<small>İhtiyacıma göre öner</small></button><button data-mode="offer">Teklifim iyi mi?<small>Yenileme fiyatını değerlendir</small></button><button data-mode="bill">Fazla mı ödüyorum?<small>Yıllık farkı hesapla</small></button></div>
+<div id="journey" tabindex="-1"></div></section>
+<a id="browse" href="#plans">Tüm tarifeleri incele ↓</a>
+<section id="plans" aria-label="Tüm tarifeler"><h2>Tüm tarifeler</h2>
 <form id="finder">
 <div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
 <label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 ay taahhüt</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">En çok GB</option><option value="per">En düşük TL/GB</option><option value="price">En düşük ücret</option><option value="minutes">En çok dakika</option></select></label></div>
@@ -446,14 +447,14 @@ el('cardView').onclick=()=>{view='card';catalog()}
 mobile.addEventListener('change',()=>{if(!view)catalog()})
 el('bill').oninput=()=>{if(order==='diff'&&currentBill()===null){order='cost';direction=1}catalog()}
 el('finder').oninput=e=>{
-  el('guide').open=false
+
   if(e.target.id==='budget')el('custom').value=''
   if(e.target.id==='custom')el('budget').value=''
   if(e.target.id==='sort'){order=e.target.value;direction=['data','minutes'].includes(order)?-1:1}
   catalog()
 }
 el('finder').onsubmit=e=>{e.preventDefault();catalog();el('results').scrollIntoView()}
-el('clear').onclick=()=>{el('guide').open=false;el('finder').reset();order='cost';direction=1;catalog()}
+el('clear').onclick=()=>{el('finder').reset();order='cost';direction=1;catalog()}
 for(const g of [...new Set(offers.map(t=>t.g))].sort((a,b)=>a-b))el('minGB').add(new Option(g+' GB',String(g)))
 profile()
 catalog()
@@ -564,64 +565,4 @@ el('plan1').value='11'
 choose(0)
 choose(1)
 
-{
-const guide=el('guide'),steps=[
- ['Kullanımın',['minGB','mins','sms','type']],
- ['Bütçen ve önceliğin',['custom','term','sort']],
- ['Hattın ve kullanıcı grubun',['current','kind','ageBand','audience']]
-]
-const prompts={minGB:'En az kaç GB gerekir?',mins:'En az kaç dakika?',sms:'En az kaç SMS?',type:'Hat tipi',custom:'Aylık üst sınır (TL, isteğe bağlı)',term:'Taahhüt tercihin',sort:'Önceliğin',current:'Şu anki operatörün',kind:'Ne yapmak istiyorsun?',ageBand:'Kullanıcının yaşı (isteğe bağlı)',audience:'Tarife grubu'}
-let step=0,draft={}
-function preview(){
- const get=id=>id==='budget'?'':draft[id]??readFilter(id)
- const cost=t=>annualCost(t,get('kind'))
- const pool=offers.filter(t=>fits(t,id=>id==='custom'?'':get(id)))
- const rows=pool.filter(t=>fits(t,get))
- const low=Math.min(...pool.map(cost))
- const price=money(Math.ceil(low/12))
- const special=rows.filter(t=>t.eligibility).length
- const note=special&&!draft.ageBand?special+' seçenekte yaş koşulu var. Son adımda yaş aralığını seçebilirsin.':'Yıllık tahminin aylık ortalaması kullanılır. Başvuru koşullarını tarife detaylarında kontrol et.'
- const summary=rows.length?rows.length+' seçenek · En düşük aylık ortalama '+money(low/12):pool.length?'Bütçene uygun seçenek yok. En düşük aylık bütçe '+price+'.':'Bu filtrelerle eşleşme yok. Kullanım ve hat tercihlerini kontrol et.'
- el('preview').innerHTML='<b>'+summary+'</b><small>'+note+'</small>'
-}
-function showStep(n){
- step=n
- const [title,ids]=steps[n]
- el('stepName').textContent=(n+1)+' / 3 · '+title
- el('stepBar').value=n+1
- el('prevStep').disabled=n===0
- el('goStep').textContent=n===2?'Tarifeleri göster →':'Devam →'
- el('guideFields').replaceChildren()
- for(const id of ids){
-   const label=document.createElement('label'),field=el(id).cloneNode(true)
-   field.id='guide-'+id
-   field.value=draft[id]
-   field.oninput=()=>{draft[id]=field.value;preview()}
-   label.textContent=prompts[id]
-   label.append(field)
-   el('guideFields').append(label)
- }
- preview()
- el('stepName').focus()
-}
-guide.ontoggle=()=>{
- if(!guide.open)return
- for(const id of Object.keys(prompts))draft[id]=el(id).value
- draft.custom ||= el('budget').value
- draft.sort ||= 'cost'
- showStep(0)
-}
-el('prevStep').onclick=()=>showStep(step-1)
-el('guideBody').onsubmit=e=>{
- e.preventDefault()
- if(step<2){showStep(step+1);return}
- for(const id of Object.keys(prompts))el(id).value=draft[id]
- el('budget').value=''
- el('advanced').open=!!(draft.custom||draft.sms||draft.current||draft.audience||draft.ageBand||el('channel').value||el('duration').value)
- guide.open=false
- el('sort').dispatchEvent(new Event('input',{bubbles:true}))
- el('results').focus()
- el('results').scrollIntoView({block:'start'})
-}
-}
-</script></body></html>
+</script><script src="guide.js"></script></body></html>
