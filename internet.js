@@ -5,57 +5,13 @@ const money = cents => currency.format(cents / 100)
 const cents = id => Math.round(byId(id).valueAsNumber * 100) || 0
 const plans = []
 
-function add(speed, name, term, monthly, extra = 0, months = 0, intro = 0) {
-  const total = (monthly * (12 - months) + intro * months + extra) * 100
-  const schedule = months ? 'İlk ' + months + ' ay ' + intro + ' TL, sonra ' : ''
-  const note = schedule + monthly + ' TL/ay.' + (extra ? ' İlk yıl ek ücretleri ' + extra + ' TL dahil.' : '')
-  const path = speed === 1000 ? 'rehber/1000-mbps-internet/' : 'tarifeler/' + speed + '-mbps/'
-  plans.push({speed, name, term, total, note, url:'https://hangi.net/' + path})
-}
-
-for (const speed of [16,35,100]) {
-  add(speed, 'Millenicom · Tek Fiyat', 'free', 869, 0, 3, 699)
-  add(speed, 'Millenicom · Tek Fiyat', 'year', 799)
-}
-add(35, 'Türksat Kablonet · Fiber Net', 'year', 799, 0, 6, 699)
-add(50, 'Superonline · Yalın VDSL Hız Keyfi', 'free', 950, 1800)
-plans.push({
-  speed:100, name:'Netspeed · Ultimate Fiber 100', term:'year',
-  total:54990 * 4 + 89990 * 8 + 125000,
-  note:'İlk 4 ay 549,90 TL, sonra 899,90 TL/ay. 1.250 TL aktivasyon ve kurulum dahil.',
-  url:'https://www.netspeed.com.tr/kampanyalar/kampanya-detay'
-})
-add(100, 'Superonline · Kablo İnternet Hız Keyfi', 'free', 750, 1200)
-add(200, 'Vodafone Net · Vodafone Fiber', 'year', 889)
-add(200, 'Superonline · Fiberde Süper Teklif', 'free', 1100, 1800)
-add(500, 'Superonline · Fiberde Süper Teklif', 'free', 1350, 1800)
-add(1000, 'Superonline · Online’a Özel Fiber Hızları', 'year', 950)
-add(1000, 'Millenicom · FiberMill', 'free', 1399)
-for (const [speed, price] of [[50,1145],[200,1235],[500,1450]]) {
-  add(speed, 'Türk Telekom · Online’da 12 Ay Avantaj', 'year', price, 85 * 12)
-}
-
-const matches = {
-  23:'Superonline · Yalın VDSL Hız Keyfi', 130:'Millenicom · Tek Fiyat',
-  157:'Vodafone Net · Vodafone Fiber', 243:'Superonline · Online’a Özel Fiber Hızları',
-  245:'Millenicom · FiberMill', 246:'Millenicom · Tek Fiyat'
-}
-for (const id of [237,239,240]) matches[id] = 'Türk Telekom · Online’da 12 Ay Avantaj'
+const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})
+byId('checked').textContent = 'Son fiyat kontrolü ' + checkedOn.split('-').reverse().join('.')
 
 function catalogPlan(row) {
   const conflict = row.months && row.name.includes('Taahhütsüz')
   const term = conflict ? 'unknown' : row.months === 12 ? 'year' : String(row.months || 'free')
-  const existing = plans.find(p => p.name === matches[row.id] && p.speed === row.speed &&
-    (p.term === term || row.id === 23))
-  const url = 'https://www.enuygunfinans.com/internet-baglantilari/' + row.path + '/'
-  const info = {type:row.type, individual:row.individual, gift:row.gift, source:url, until:row.until}
   const warning = conflict ? ' İlan adı ve taahhüt bilgisi çelişiyor. Sağlayıcıdan doğrula.' : ''
-  if (existing) {
-    Object.assign(existing, info)
-    existing.note += warning
-    if (conflict) existing.term = 'unknown'
-    return
-  }
   const periods = row.periods.length ? row.periods : [[12,row.price]]
   const mismatch = periods[0][1] !== row.price && periods[0][1] !== 0
   let remaining = 12
@@ -70,24 +26,21 @@ function catalogPlan(row) {
     total = Math.round(row.price * 100) * 12
     note += ' Ödeme planı ilanla farklı. Hesapta ilan fiyatı ' + money(row.price * 100) + '/ay kullanıldı.'
   }
-  plans.push({...info, speed:row.speed, name:row.provider + ' · ' + row.name, term, total,
-    note:note + warning, url})
-}
-for (const row of catalog) catalogPlan(row)
-
-for (const speed of [...new Set(plans.map(plan => plan.speed))].sort((a,b) => a-b)) {
-  const button = document.createElement('button')
-  button.textContent = speed + ' Mbps'
-  button.value = speed
-  button.onclick = () => {
-    byId('scope').value = ''
-    byId('speed').value = speed
-    refresh()
+  if (row.extra) {
+    total += Math.round(row.extra * 100)
+    note += ' İlk yıl ek ücretleri dahil (' + money(row.extra * 100) + ').'
   }
-  byId('quick').append(button)
+  plans.push({...row,term,total,note:note + warning})
+}
+for (const row of catalog) {
+  if (!row.until || row.until >= today) catalogPlan(row)
 }
 
-for (const plan of plans) plan.provider = plan.name.split(' · ')[0].replace(/^Superonline$/, 'Turkcell Superonline').replace(/^Vodafone Net$/, 'Vodafone').replace(/^Türksat Kablonet$/, 'Türksat Kablo')
+const speeds = [...new Set(plans.map(plan => plan.speed))].sort((a,b) => a-b)
+for (const speed of speeds) {
+  byId('speed').add(new Option(speed + ' Mbps',speed,false,speed === 100))
+  byId('scope').add(new Option(speed + ' Mbps',String(speed)))
+}
 for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => a.localeCompare(b,'tr'))) {
   const label = document.createElement('label')
   const input = document.createElement('input')
@@ -107,12 +60,9 @@ function showOffers(compare) {
   const restricted = providers.length || type || audience || gift
   const budget = byId('budget')
   const sort = byId('sort').value
-  const speed = byId('speed').valueAsNumber
+  const speed = Number(byId('speed').value)
   const term = byId('term').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
-  for (const button of byId('quick').children) {
-    button.setAttribute('aria-pressed', String(!all && Number(button.value) === speed))
-  }
   const offers = plans.filter(plan => byId('speed').validity.valid &&
     (all || (faster ? plan.speed >= speed : plan.speed === speed)) &&
     (!providers.length || providers.includes(plan.provider)) &&
@@ -150,34 +100,55 @@ function showOffers(compare) {
   for (const plan of visible) {
     const card = document.createElement('article')
     const total = plan.total + exit
-    card.textContent = plan.name + ' · ' + plan.speed + ' Mbps'
-    const badge = document.createElement('small')
-    badge.textContent = plan.term === 'year' ? '12 ay taahhüt' : plan.term === 'unknown' ? 'Taahhüt belirsiz' :
-      plan.term === 'free' ? 'Taahhütsüz' : plan.term ? plan.term + ' ay taahhüt' : 'Özel teklif'
-    if (plan.type) badge.textContent += ' · ' + plan.type
-    if (plan.individual === false) badge.textContent += ' · Kurumsal'
-    if (plan.gift) badge.textContent += ' · Modem hediyeli'
-    const price = document.createElement('strong')
-    price.textContent = money(total/12) + ' / ay ortalama'
+    const identity = document.createElement('div')
+    identity.className = 'identity'
+    if (plan.logo) {
+      const image = new Image()
+      image.alt = ''
+      image.className = plan.logo
+      image.onerror = () => image.remove()
+      image.src = 'logos/internet/' + plan.logo + '.png'
+      identity.append(image)
+    }
+    identity.append(plan.provider || plan.name)
+    const termText = plan.term === 'year' ? '12 ay' : plan.term === 'unknown' ? 'Belirsiz' :
+      plan.term === 'free' ? 'Yok' : plan.term ? plan.term + ' ay' : '—'
+    card.append(identity)
+    for (const [title,value] of [['Hız',plan.speed + ' Mbps'],['Limit',plan.limit || '—'],
+      ['Taahhüt',termText],['Aylık ortalama',money(total/12)]]) {
+      const cell = document.createElement('div')
+      const caption = document.createElement('small')
+      caption.textContent = title
+      const amount = document.createElement('b')
+      amount.textContent = value
+      cell.append(caption,amount)
+      card.append(cell)
+    }
+    const details = document.createElement('details')
+    const summary = document.createElement('summary')
+    summary.textContent = [plan.provider ? plan.name : 'Kendi teklifin',plan.type,
+      plan.individual === false && 'Kurumsal',plan.gift && 'Modem hediyeli'].filter(Boolean).join(' · ')
     const note = document.createElement('p')
     note.textContent = plan.note + (exit ? ' Cayma bedeli ' + money(exit) + ' dahil.' : '')
+    details.append(summary,note)
+    if (plan.note.includes('çelişiyor') || plan.note.includes('ilanla farklı')) details.open = true
     const annual = document.createElement('p')
     annual.textContent = 'İlk yıl toplamı ' + money(total)
     if (compare) annual.textContent += total === bill ? ' · Aynı maliyet' :
       ' · ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet')
-    card.append(badge, price, note, annual)
+    card.append(details,annual)
     if (plan.url) {
       const link = document.createElement('a')
       link.href = plan.url
-      link.textContent = plan.source === plan.url ? 'Enuygun’da incele ↗' : plan.url.includes('netspeed.com.tr') ? 'Netspeed’de incele ↗' : 'Hangi.net’te bu hızdaki tarifeler ↗'
+      link.textContent = 'Tarife detayı ↗'
       link.target = '_blank'
       link.rel = 'noopener'
       card.append(link)
-      if (plan.source && plan.source !== plan.url) {
+      if (plan.detail) {
         const source = link.cloneNode()
-        source.href = plan.source
-        source.textContent = 'Enuygun’da incele ↗'
-        card.append(source)
+        source.href = plan.detail
+        source.textContent = 'Ödeme planı ↗'
+        details.append(source)
       }
     }
     list.append(card)
@@ -187,7 +158,13 @@ let submitted = false
 function refresh() {
   showOffers(submitted && form.matches(':valid'))
 }
-form.oninput = refresh
+form.oninput = event => {
+  if (event.target.id === 'speed') byId('scope').value = ''
+  refresh()
+}
+byId('scope').oninput = event => {
+  if (Number(event.target.value)) byId('speed').value = event.target.value
+}
 const filters = document.querySelector('.filters')
 filters.oninput = refresh
 byId('sort').onchange = refresh
