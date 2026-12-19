@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#f4efe9">
 <title>Ev interneti karşılaştırma · BuDahaUygun</title>
 <link rel="stylesheet" href="home.min.css">
-<link rel="stylesheet" href="internet.min.css?v=52f8e96">
-<script defer src="internet.js?v=52f8e96"></script>
+<link rel="stylesheet" href="internet.min.css?v=filters-1">
+<script defer src="internet.js?v=filters-1"></script>
 <link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
@@ -31,7 +31,14 @@
 </form>
 <section aria-live="polite" id="result"></section>
 <div class="tools"><h2 id="heading" aria-live="polite"></h2>
-<select id="term" aria-label="Taahhüt süresi"><option value="">Tüm teklifler</option><option value="free">Taahhütsüz</option><option value="year">12 ay taahhüt</option></select></div>
+<button id="clear" type="button">Filtreleri temizle</button></div>
+<div class="filters">
+<label>Hız<select id="scope"><option value="">Aynı hız</option><option value="up">Bu hız ve üstü</option></select></label>
+<label>Sağlayıcı<select id="provider"><option value="">Tüm sağlayıcılar</option></select></label>
+<label>Taahhüt<select id="term" aria-label="Taahhüt süresi"><option value="">Tüm teklifler</option><option value="free">Taahhütsüz</option><option value="year">12 ay taahhüt</option></select></label>
+<label>Aylık üst sınır (TL)<input id="budget" type="number" min="0" step="any" placeholder="Sınırsız"></label>
+<label>Sıralama<select id="sort"><option value="">En düşük fiyat</option><option value="high">En yüksek fiyat</option><option value="fast">En hızlı</option><option value="slow">En yavaş</option></select></label>
+</div>
 <div id="offers"></div>
 <p>19 Aralık 2026 · Netspeed kendi sitesinden, diğer tarifeler <a href="https://hangi.net/tarifeler/">Hangi.net</a> üzerinden derlendi. Fiyatlar otomatik güncellenmez. Hızlar ilan edilen üst sınırlardır. Adres uygunluğunu ve ek ücretleri sağlayıcıdan doğrula.</p>
 <details><summary>Yıllık fark nasıl hesaplanıyor?</summary><p>Mevcut faturanı 12 ile çarpıp teklifin ilk yıl maliyetini çıkarıyoruz. Dönemsel fiyatlar, belirtilen ek ücretler ve girdiğin cayma bedeli hesaba katılır. Mevcut faturan ve taahhütsüz fiyatlar için belirtilen dönemler dışında zam varsaymıyoruz. Kendi teklifine tüm ek giderleri dahil et. Bu teklif yalnızca “Tüm teklifler” seçiliyken görünür.</p></details>

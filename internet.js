@@ -46,38 +46,58 @@ for (const speed of [...new Set(plans.map(plan => plan.speed))].sort((a,b) => a-
   byId('quick').append(button)
 }
 
+for (const plan of plans) plan.provider = plan.name.split(' · ')[0]
+for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => a.localeCompare(b,'tr'))) {
+  byId('provider').add(new Option(name,name))
+}
+
 function showOffers(compare) {
+  const faster = byId('scope').value === 'up'
+  const provider = byId('provider').value
+  const budget = byId('budget')
+  const sort = byId('sort').value
   const speed = byId('speed').valueAsNumber
   const term = byId('term').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
   for (const button of byId('quick').children) {
     button.setAttribute('aria-pressed', String(Number(button.value) === speed))
   }
-  const offers = plans.filter(plan => plan.speed === speed && (!term || term === plan.term))
-  if (!term && byId('custom').validity.valid && cents('custom') && byId('speed').validity.valid) {
-    offers.push({name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
+  const offers = plans.filter(plan => byId('speed').validity.valid &&
+    (faster ? plan.speed >= speed : plan.speed === speed) &&
+    (!provider || provider === plan.provider) && (!term || term === plan.term))
+  if (!provider && !term && byId('custom').validity.valid && cents('custom') && byId('speed').validity.valid) {
+    offers.push({speed, name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
   }
-  offers.sort((a,b) => a.total - b.total)
+  const limit = budget.value ? cents('budget') : Infinity
+  const visible = offers.filter(plan => Math.round((plan.total + exit)/12) <= limit)
+  visible.sort((a,b) => a.total - b.total)
   const result = byId('result')
   result.textContent = ''
-  byId('heading').textContent = byId('speed').validity.valid ? speed + ' Mbps · ' + offers.length + ' teklif' : 'Paket hızını gir'
+  byId('heading').textContent = byId('speed').validity.valid ? speed + (faster ? ' Mbps ve üstü · ' : ' Mbps · ') + visible.length + ' teklif' : 'Paket hızını gir'
   const list = byId('offers')
   list.replaceChildren()
-  if (!offers.length) {
-    list.textContent = term ? 'Bu seçimde teklif yok. Tüm teklifleri göstererek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
+  if (!budget.validity.valid) {
+    list.textContent = 'Aylık üst sınır için sıfır veya pozitif bir tutar gir.'
+    return
+  }
+  if (!visible.length) {
+    list.textContent = term || provider || budget.value ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
     return
   }
   const bill = cents('bill') * 12
   if (compare) {
-    const diff = bill - offers[0].total - exit
+    const diff = bill - visible[0].total - exit
     result.textContent = diff === 0 ? 'En ucuz teklifle ilk yıl maliyetin aynı.' :
       (diff > 0 ? 'En ucuz teklifle' : 'Mevcut paketinde') + ' ilk yıl ' + money(Math.abs(diff)) +
       ' daha az ödersin. Aylık ortalama fark ' + money(Math.abs(diff)/12) + '.'
   }
-  for (const plan of offers) {
+  if (sort === 'high') visible.reverse()
+  if (sort === 'fast') visible.sort((a,b) => b.speed - a.speed)
+  if (sort === 'slow') visible.sort((a,b) => a.speed - b.speed)
+  for (const plan of visible) {
     const card = document.createElement('article')
     const total = plan.total + exit
-    card.textContent = plan.name
+    card.textContent = plan.name + ' · ' + plan.speed + ' Mbps'
     const badge = document.createElement('small')
     badge.textContent = plan.term === 'year' ? '12 ay taahhüt' : plan.term ? 'Taahhütsüz' : 'Özel teklif'
     const price = document.createElement('strong')
@@ -105,8 +125,16 @@ function refresh() {
   showOffers(submitted && form.matches(':valid'))
 }
 form.oninput = refresh
-byId('term').onchange = refresh
-byId('custom').oninput = () => { byId('term').value = '' }
+const filters = document.querySelector('.filters')
+filters.oninput = refresh
+byId('clear').onclick = () => {
+  for (const field of filters.querySelectorAll('select,input')) field.value = ''
+  refresh()
+}
+byId('custom').oninput = () => {
+  byId('term').value = ''
+  byId('provider').value = ''
+}
 form.onsubmit = event => {
   event.preventDefault()
   submitted = true

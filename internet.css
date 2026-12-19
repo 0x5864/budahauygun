@@ -29,3 +29,8 @@ main p a{text-decoration:underline;color:#145784}
 article small{display:block;margin:4px 0 10px}
 article p+p{font-weight:650}
 details p{margin-top:12px}
+#clear{width:auto;padding:6px 0;background:none;color:#145784;text-decoration:underline;font-size:14px}
+.filters{display:grid;grid-template-columns:1fr 1.25fr 1.12fr 1fr 1.1fr;gap:10px;margin-bottom:24px}
+.filters label{min-width:0;font-size:14px}
+.filters select,.filters input{display:block;width:100%;padding:8px;height:44px;margin-top:6px;background:#fffaf4;color:#102d49;font-weight:500}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:last-child{grid-column:1/-1}}
