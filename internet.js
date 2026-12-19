@@ -35,37 +35,90 @@ for (const [speed, price] of [[50,1145],[200,1235],[500,1450]]) {
   add(speed, 'Türk Telekom · Online’da 12 Ay Avantaj', 'year', price, 85 * 12)
 }
 
+const matches = {
+  23:'Superonline · Yalın VDSL Hız Keyfi', 130:'Millenicom · Tek Fiyat',
+  157:'Vodafone Net · Vodafone Fiber', 243:'Superonline · Online’a Özel Fiber Hızları',
+  245:'Millenicom · FiberMill', 246:'Millenicom · Tek Fiyat'
+}
+for (const id of [237,239,240]) matches[id] = 'Türk Telekom · Online’da 12 Ay Avantaj'
+
+function catalogPlan(row) {
+  const conflict = row.months && row.name.includes('Taahhütsüz')
+  const term = conflict ? 'unknown' : row.months === 12 ? 'year' : String(row.months || 'free')
+  const existing = plans.find(p => p.name === matches[row.id] && p.speed === row.speed &&
+    (p.term === term || row.id === 23))
+  const url = 'https://www.enuygunfinans.com/internet-baglantilari/' + row.path + '/'
+  const info = {type:row.type, individual:row.individual, gift:row.gift, source:url, until:row.until}
+  const warning = conflict ? ' İlan adı ve taahhüt bilgisi çelişiyor. Sağlayıcıdan doğrula.' : ''
+  if (existing) {
+    Object.assign(existing, info)
+    existing.note += warning
+    if (conflict) existing.term = 'unknown'
+    return
+  }
+  const periods = row.periods.length ? row.periods : [[12,row.price]]
+  const mismatch = periods[0][1] !== row.price && periods[0][1] !== 0
+  let remaining = 12
+  let total = 0
+  for (const [months,price] of periods) {
+    const count = Math.min(remaining,months)
+    total += count * Math.round(price * 100)
+    remaining -= count
+  }
+  let note = periods.map(([months,price]) => (row.periods.length ? months + ' ay ' : '') + money(price * 100) + '/ay').join(', sonra ') + '.'
+  if (mismatch) {
+    total = Math.round(row.price * 100) * 12
+    note += ' Ödeme planı ilanla farklı. Hesapta ilan fiyatı ' + money(row.price * 100) + '/ay kullanıldı.'
+  }
+  plans.push({...info, speed:row.speed, name:row.provider + ' · ' + row.name, term, total,
+    note:note + warning, url})
+}
+for (const row of catalog) catalogPlan(row)
+
 for (const speed of [...new Set(plans.map(plan => plan.speed))].sort((a,b) => a-b)) {
   const button = document.createElement('button')
   button.textContent = speed + ' Mbps'
   button.value = speed
   button.onclick = () => {
+    byId('scope').value = ''
     byId('speed').value = speed
     refresh()
   }
   byId('quick').append(button)
 }
 
-for (const plan of plans) plan.provider = plan.name.split(' · ')[0]
+for (const plan of plans) plan.provider = plan.name.split(' · ')[0].replace(/^Superonline$/, 'Turkcell Superonline').replace(/^Vodafone Net$/, 'Vodafone').replace(/^Türksat Kablonet$/, 'Türksat Kablo')
 for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => a.localeCompare(b,'tr'))) {
-  byId('provider').add(new Option(name,name))
+  const label = document.createElement('label')
+  const input = document.createElement('input')
+  input.type = 'checkbox'
+  input.value = name
+  label.append(input,name)
+  byId('provider').append(label)
 }
 
 function showOffers(compare) {
+  const all = byId('scope').value === 'all'
   const faster = byId('scope').value === 'up'
-  const provider = byId('provider').value
+  const providers = [...document.querySelectorAll('#provider :checked')].map(input => input.value)
+  const type = byId('type').value
+  const audience = byId('audience').value
+  const gift = byId('gift').value
+  const restricted = providers.length || type || audience || gift
   const budget = byId('budget')
   const sort = byId('sort').value
   const speed = byId('speed').valueAsNumber
   const term = byId('term').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
   for (const button of byId('quick').children) {
-    button.setAttribute('aria-pressed', String(Number(button.value) === speed))
+    button.setAttribute('aria-pressed', String(!all && Number(button.value) === speed))
   }
   const offers = plans.filter(plan => byId('speed').validity.valid &&
-    (faster ? plan.speed >= speed : plan.speed === speed) &&
-    (!provider || provider === plan.provider) && (!term || term === plan.term))
-  if (!provider && !term && byId('custom').validity.valid && cents('custom') && byId('speed').validity.valid) {
+    (all || (faster ? plan.speed >= speed : plan.speed === speed)) &&
+    (!providers.length || providers.includes(plan.provider)) &&
+    (!type || type === plan.type) && (!gift || gift === String(plan.gift)) &&
+    (!audience || audience === String(plan.individual ?? true)) && (!term || term === plan.term))
+  if (!restricted && !term && byId('custom').validity.valid && cents('custom') && byId('speed').validity.valid) {
     offers.push({speed, name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
   }
   const limit = budget.value ? cents('budget') : Infinity
@@ -73,7 +126,7 @@ function showOffers(compare) {
   visible.sort((a,b) => a.total - b.total)
   const result = byId('result')
   result.textContent = ''
-  byId('heading').textContent = byId('speed').validity.valid ? speed + (faster ? ' Mbps ve üstü · ' : ' Mbps · ') + visible.length + ' teklif' : 'Paket hızını gir'
+  byId('heading').textContent = byId('speed').validity.valid ? (all ? 'Tüm hızlar · ' : speed + (faster ? ' Mbps ve üstü · ' : ' Mbps · ')) + visible.length + ' teklif' : 'Paket hızını gir'
   const list = byId('offers')
   list.replaceChildren()
   if (!budget.validity.valid) {
@@ -81,7 +134,7 @@ function showOffers(compare) {
     return
   }
   if (!visible.length) {
-    list.textContent = term || provider || budget.value ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
+    list.textContent = term || restricted || budget.value ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
     return
   }
   const bill = cents('bill') * 12
@@ -99,7 +152,11 @@ function showOffers(compare) {
     const total = plan.total + exit
     card.textContent = plan.name + ' · ' + plan.speed + ' Mbps'
     const badge = document.createElement('small')
-    badge.textContent = plan.term === 'year' ? '12 ay taahhüt' : plan.term ? 'Taahhütsüz' : 'Özel teklif'
+    badge.textContent = plan.term === 'year' ? '12 ay taahhüt' : plan.term === 'unknown' ? 'Taahhüt belirsiz' :
+      plan.term === 'free' ? 'Taahhütsüz' : plan.term ? plan.term + ' ay taahhüt' : 'Özel teklif'
+    if (plan.type) badge.textContent += ' · ' + plan.type
+    if (plan.individual === false) badge.textContent += ' · Kurumsal'
+    if (plan.gift) badge.textContent += ' · Modem hediyeli'
     const price = document.createElement('strong')
     price.textContent = money(total/12) + ' / ay ortalama'
     const note = document.createElement('p')
@@ -112,10 +169,16 @@ function showOffers(compare) {
     if (plan.url) {
       const link = document.createElement('a')
       link.href = plan.url
-      link.textContent = plan.url.includes('netspeed.com.tr') ? 'Netspeed’de incele ↗' : 'Hangi.net’te bu hızdaki tarifeler ↗'
+      link.textContent = plan.source === plan.url ? 'Enuygun’da incele ↗' : plan.url.includes('netspeed.com.tr') ? 'Netspeed’de incele ↗' : 'Hangi.net’te bu hızdaki tarifeler ↗'
       link.target = '_blank'
       link.rel = 'noopener'
       card.append(link)
+      if (plan.source && plan.source !== plan.url) {
+        const source = link.cloneNode()
+        source.href = plan.source
+        source.textContent = 'Enuygun’da incele ↗'
+        card.append(source)
+      }
     }
     list.append(card)
   }
@@ -127,13 +190,25 @@ function refresh() {
 form.oninput = refresh
 const filters = document.querySelector('.filters')
 filters.oninput = refresh
+byId('sort').onchange = refresh
+const desktop = matchMedia('(min-width:801px)')
+function setPanel() {
+  byId('panel').open = desktop.matches
+}
+desktop.onchange = setPanel
+setPanel()
 byId('clear').onclick = () => {
-  for (const field of filters.querySelectorAll('select,input')) field.value = ''
+  for (const field of filters.querySelectorAll('select,input')) {
+    if (field.type === 'checkbox') field.checked = false
+    else field.value = ''
+  }
+  byId('sort').value = ''
   refresh()
 }
 byId('custom').oninput = () => {
   byId('term').value = ''
-  byId('provider').value = ''
+  for (const field of filters.querySelectorAll('input:checked')) field.checked = false
+  for (const field of filters.querySelectorAll('select')) field.value = ''
 }
 form.onsubmit = event => {
   event.preventDefault()

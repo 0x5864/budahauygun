@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#f4efe9">
 <title>Ev interneti karşılaştırma · BuDahaUygun</title>
 <link rel="stylesheet" href="home.min.css">
-<link rel="stylesheet" href="internet.min.css?v=filters-1">
-<script defer src="internet.js?v=filters-1"></script>
+<link rel="stylesheet" href="internet.min.css?v=catalog-2">
+<script defer src="internet-catalog.js?v=catalog-2"></script>
+<script defer src="internet.js?v=catalog-2"></script>
 <link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
@@ -30,16 +31,23 @@
 <label>Aynı hızdaki teklifin aylık ortalaması (TL)<input id="custom" type="number" min=".01" max="999999" step=".01" placeholder="İsteğe bağlı"></label></details>
 </form>
 <section aria-live="polite" id="result"></section>
-<div class="tools"><h2 id="heading" aria-live="polite"></h2>
-<button id="clear" type="button">Filtreleri temizle</button></div>
+<p class="notice">İlk yıl tahminlerine yalnızca belirtilen ek ücretler dahildir. Kurumsal teklifler de listelenir. 12 ayı aşan taahhütlerde sonraki aylar toplama dahil değildir.</p>
+<div class="listing">
+<aside><details id="panel" open><summary>Filtrele</summary>
+<button id="clear" type="button">Filtreleri temizle</button>
 <div class="filters">
-<label>Hız<select id="scope"><option value="">Aynı hız</option><option value="up">Bu hız ve üstü</option></select></label>
-<label>Sağlayıcı<select id="provider"><option value="">Tüm sağlayıcılar</option></select></label>
-<label>Taahhüt<select id="term" aria-label="Taahhüt süresi"><option value="">Tüm teklifler</option><option value="free">Taahhütsüz</option><option value="year">12 ay taahhüt</option></select></label>
 <label>Aylık üst sınır (TL)<input id="budget" type="number" min="0" step="any" placeholder="Sınırsız"></label>
+<label>Hız<select id="scope"><option value="">Aynı hız</option><option value="up">Bu hız ve üstü</option><option value="all">Tüm hızlar</option></select></label>
+<label>Bağlantı türü<select id="type"><option value="">Tümü</option><option>Fiber</option><option>VDSL</option><option>ADSL</option></select></label>
+<fieldset id="provider"><legend>Sağlayıcı</legend></fieldset>
+<label>Taahhüt<select id="term" aria-label="Taahhüt süresi"><option value="">Tüm teklifler</option><option value="free">Taahhütsüz</option><option value="year">12 ay taahhüt</option><option value="14">14 ay</option><option value="15">15 ay</option><option value="18">18 ay</option><option value="24">24 ay</option><option value="unknown">Belirsiz</option></select></label>
+<label>Paket türü<select id="audience"><option value="">Tümü</option><option value="true">Bireysel</option><option value="false">Kurumsal</option></select></label>
+<label>Modem hediyesi<select id="gift"><option value="">Tümü</option><option value="true">Var</option><option value="false">Yok</option></select></label>
+</div></details></aside>
+<section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
 <label>Sıralama<select id="sort"><option value="">En düşük fiyat</option><option value="high">En yüksek fiyat</option><option value="fast">En hızlı</option><option value="slow">En yavaş</option></select></label>
 </div>
-<div id="offers"></div>
-<p>19 Aralık 2026 · Netspeed kendi sitesinden, diğer tarifeler <a href="https://hangi.net/tarifeler/">Hangi.net</a> üzerinden derlendi. Fiyatlar otomatik güncellenmez. Hızlar ilan edilen üst sınırlardır. Adres uygunluğunu ve ek ücretleri sağlayıcıdan doğrula.</p>
+<div id="offers"></div></section></div>
+<p>19 Aralık 2026 · Kaynaklar <a href="https://www.enuygunfinans.com/internet-baglantilari/tarife-karsilastir/">Enuygun Finans</a>, Netspeed ve <a href="https://hangi.net/tarifeler/">Hangi.net</a>. Fiyatlar otomatik güncellenmez. Hızlar ilan edilen üst sınırlardır. Adres uygunluğunu ve ek ücretleri sağlayıcıdan doğrula.</p>
 <details><summary>Yıllık fark nasıl hesaplanıyor?</summary><p>Mevcut faturanı 12 ile çarpıp teklifin ilk yıl maliyetini çıkarıyoruz. Dönemsel fiyatlar, belirtilen ek ücretler ve girdiğin cayma bedeli hesaba katılır. Mevcut faturan ve taahhütsüz fiyatlar için belirtilen dönemler dışında zam varsaymıyoruz. Kendi teklifine tüm ek giderleri dahil et. Bu teklif yalnızca “Tüm teklifler” seçiliyken görünür.</p></details>
 </main></body></html>
