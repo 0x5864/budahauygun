@@ -32,7 +32,11 @@ function catalogPlan(row) {
   }
   plans.push({...row,term,total,note:note + warning})
 }
+const coverageOperators = new Set([
+  'turk-telekom','superonline','turknet','vodafone','digiturk','turksat-kablonet','millenicom'
+])
 for (const row of catalog) {
+  if (!coverageOperators.has(row.logo)) continue
   if (!row.until || row.until >= today) catalogPlan(row)
 }
 
