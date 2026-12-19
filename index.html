@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eee7d9">
+<meta name="theme-color" content="#f3efe8">
 <title>BuDahaUygun · Mobil tarife karşılaştırma</title>
 <meta name="description" content="Mobil tarifeleri aylık ücret, internet kotası, kampanya süresi ve geçiş masrafıyla karşılaştır. 12 aylık toplam maliyetini hesapla.">
 <style>
@@ -19,7 +19,7 @@ nav{gap:32px;font-weight:600;font-size:14px}.pill{background:#e4edff;padding:7px
 p,small{color:#506484;line-height:1.55}.hero p{font-size:18px;max-width:555px}.tag{font-size:12px;font-weight:750;letter-spacing:1.4px;color:#205ed7}
 #calc{background:white;border:1px solid #d7e4fa;box-shadow:0 12px 36px #173d8409;display:grid;grid-template-columns:1.18fr 1fr;gap:14px;padding:12px;border-radius:29px}
 form,article{padding:26px;min-width:0}article{background:#102e71;color:#fff;border-radius:20px;display:flex;flex-direction:column;justify-content:center}
-.tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:#eef3ff;margin-bottom:21px}.tabs button{flex:1;padding:10px 4px;font-size:14px;border-radius:10px}.tabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #142b2420}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:#eef3ff;margin-bottom:21px}.tabs button{flex:1;padding:10px 4px;font-size:14px;border-radius:10px}.tabs [aria-pressed=true]{background:white;box-shadow:0 2px 6px #112e4820}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-size:14px;font-weight:630;min-width:0}input,select{width:100%;background:white;border:1px solid #cad7ed;border-radius:11px;padding:11px;margin-top:6px;font-size:16px;min-width:0;height:48px}
 input:focus,select:focus{outline:2px solid #2961df}input:invalid:not(:placeholder-shown){border-color:#ab5345}
 summary{font-weight:650}form details{margin-top:18px;font-size:14px}details .fields{margin-top:14px}
@@ -66,7 +66,7 @@ body{background:linear-gradient(160deg,#e5efff,transparent 690px),#f6f9ff;color:
 @media(max-width:370px){nav a:first-child{display:none}}
 header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0 22px}#intro h1{font-size:clamp(29px,3.4vw,43px);margin:0 0 9px;letter-spacing:-.045em}#finder{padding:20px 24px;border-radius:16px}#finder .filters{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}#finder label,.bill{color:#40567a;font-size:13px}#finder select,#finder input,.bill input{border-radius:9px;height:43px;background:#fbfcff;color:#122d58;font-size:15px;padding:9px}#finder summary{font-size:14px}#advanced{margin-top:14px}#results{margin:24px 0}.tools{flex-wrap:wrap;gap:10px}#count{font-size:25px;margin:0}.switch{display:flex;background:#e3ebfa;padding:4px;border-radius:11px}.switch button{font-size:14px;padding:7px 12px;border-radius:8px}.switch [aria-pressed=true]{background:white;color:#154fc9;box-shadow:0 1px 5px #173e7517}.bill{display:flex;align-items:center;gap:8px}.bill input{margin:0;width:110px;background:white}#explain{font-size:14px;margin-top:9px}
 #catalog.tableMode{display:block;border-radius:15px;overflow:visible;margin-top:14px}.scroll{overflow:auto;border-radius:14px;border:1px solid #d6e1f4;max-height:72vh;background:white}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:16px 12px;border-bottom:1px solid #e4ebf6}th{background:#edf3fd;color:#39527b;font-size:13px}thead th{position:sticky;top:0;z-index:2;white-space:nowrap}thead button{font-size:13px}th[aria-sort=ascending],th[aria-sort=descending]{color:#124dc8}td small{font-size:12px;margin:3px 0 0}#catalog td{white-space:nowrap}#catalog td:nth-child(3) a,.offer a,#grid a{color:#154fbf;font-weight:650}#catalog td:nth-child(2) a{font-weight:650}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffbc12;margin-right:7px}.op1{background:#eb202e}.op2{background:#12b5e3}.op3{background:#f05436}.op4{background:#1759b7}
-#catalog tr[data-id],.offer{cursor:pointer}#catalog tr[data-id]:hover{background:#f4f8ff}.picked,#catalog tr.picked:hover,.best{background:#e6f0ff;color:#1048b7}.picked td:first-child{box-shadow:inset 3px 0 #1554dc}.best{font-weight:750}#catalog input[type=checkbox]{width:20px;height:20px;margin:0;vertical-align:middle;accent-color:#1459ed;cursor:pointer}button:disabled{opacity:.52;cursor:default}.less{color:#076851}.higher{color:#ad3445}
+#catalog tr[data-id],.offer{cursor:pointer}#catalog tr[data-id]:hover{background:#f4f8ff}.picked,#catalog tr.picked:hover,.best{background:#e6f0ff;color:#1048b7}.picked td:first-child{box-shadow:inset 3px 0 #1554dc}.best{font-weight:750}#catalog input[type=checkbox]{width:20px;height:20px;margin:0;vertical-align:middle;accent-color:#1459ed;cursor:pointer}button:disabled{opacity:.52;cursor:default}.less{color:#155885}.higher{color:#ad3445}
 #tray{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0d2c63;color:white;z-index:9;padding:12px 18px;display:flex;align-items:center;gap:18px;border-radius:17px;box-shadow:0 9px 32px #11294d30;white-space:nowrap;font-size:14px}#compare{background:#fff;color:#104bb9;border-radius:10px;padding:10px 15px}.picking{padding-bottom:96px}#matrix{width:min(1070px,96%);padding:22px;border-radius:20px;border:none;color:var(--ink)}#matrix::backdrop{background:#061a40a1}#matrix .scroll{max-height:60vh;margin-top:12px}#grid td,#grid th{min-width:154px;white-space:normal}#grid th:first-child{position:sticky;left:0;z-index:1;min-width:106px}#grid thead th:first-child{z-index:3}#grid button{color:#617291;text-decoration:underline;margin-top:6px}#dismiss{padding:12px}
 @media(max-width:760px){#finder .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#finder{padding:14px}#finder select,#finder input,.bill input{font-size:16px}#intro p{font-size:14px}#intro{margin:20px 0}#catalog.cardsMode{grid-template-columns:1fr}.tools .row{width:100%;gap:6px}.bill{font-size:12px}.bill input{width:76px}.switch button{padding:7px;font-size:12px}#tray{gap:8px;font-size:12px;width:96%;justify-content:space-between;padding:11px;white-space:normal}#compare{padding:9px;white-space:nowrap}#matrix{padding:12px}#grid td,#grid th{padding:10px 8px;font-size:13px;min-width:125px}#grid th:first-child{min-width:85px}#grid th a{overflow-wrap:anywhere}#finder summary{font-size:13px}#catalog .offer{padding:16px}}
 @media(max-width:370px){.tools .controls{flex-wrap:wrap}.bill input{width:85px}#tray{font-size:11px}}#jumpFilters{display:none}#finder{scroll-margin-top:12px}#tray select{width:auto;max-width:215px;height:36px;padding:6px;margin:0;font-size:13px;color:#123567}#tray{flex-wrap:wrap;max-width:96%}@media(max-width:760px){#jumpFilters{display:block;position:sticky;top:0;z-index:5;background:#f5f8ff;padding:10px;color:#164cc1;text-align:center;font-weight:650;font-size:14px}#tray select{order:4;width:100%;max-width:100%}.picking{padding-bottom:140px}#results{scroll-margin-top:45px}}
@@ -86,8 +86,8 @@ header{height:66px}header,main,footer{width:min(1240px,94%)}#intro{margin:28px 0
 #prevStep{color:#174bb4}#prevStep:disabled{visibility:hidden}
 @media(max-width:600px){#guide{padding:14px}#guide summary{font-size:16px}#guide summary:after{padding:9px 12px}}
 </style><style>
-/* Krem yüzeyler ve petrol yeşili kontroller */
-:root{--blue:#00585b;--ink:#202523;--cream:#eee7d9;--panel:#f3eddf;--line:#d6cbb9;--mute:#58564e;--lift:-4px -4px 9px #fffdf5cc,5px 6px 12px #80664138;--well:inset 2px 3px 5px #80654040,inset -2px -2px 4px #fffdf5;--small:-2px -2px 5px #fffdf5,3px 4px 6px #80654040;--action:linear-gradient(160deg,#086b6b,#004e54)}
+/* Krem yüzeyler ve deniz mavisi kontroller */
+:root{--blue:#145784;--ink:#102d49;--cream:#f3efe8;--panel:#f8f5ef;--line:#dcd8d1;--mute:#506073;--lift:-4px -4px 9px #fffdf5cc,5px 6px 12px #80664138;--well:inset 2px 3px 5px #80654040,inset -2px -2px 4px #fffdf5;--small:-2px -2px 5px #fffdf5,3px 4px 6px #80654040;--action:linear-gradient(160deg,#327eb6,#11416c)}
 body{background:var(--cream);accent-color:var(--blue)}
 header,footer,.faq details,#guideBody,.offer hr,td,th{border-color:var(--line)}
 p,small,#finder label,.bill,#guideFields label,#feeNote,footer{color:var(--mute)}
@@ -97,36 +97,36 @@ em,.tag,.offer .label,.card svg,.card button,#prevStep,#grid button,#guide summa
 #finder,#profile,.charges,#guide,#calc,#matrix,.card:nth-child(n),#brands a,.offer,.scroll{background:var(--panel);border:1px solid #fff9eb99;box-shadow:var(--lift);color:var(--ink)}
 #guide{margin-bottom:22px;padding-block:18px}
 #guide summary{justify-content:flex-start}
-#guide summary:before{content:"";width:42px;height:42px;flex:none;border-radius:50%;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300585b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") center/23px no-repeat;box-shadow:var(--well)}
+#guide summary:before{content:"";width:42px;height:42px;flex:none;border-radius:50%;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23145784' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") center/23px no-repeat;box-shadow:var(--well)}
 #guide summary:after{margin-left:auto}
-#guide summary:after,#goStep,.filters .cta,.cta,#expand,.switch [aria-pressed=true],.selects button{background:var(--action);color:#fffdf4;border-radius:24px;box-shadow:0 4px 7px #58432845,inset 0 1px 1px #ffffff45}
+#guide summary:after,#goStep,.filters .cta,.cta,#expand,.switch [aria-pressed=true],.selects button{background:var(--action);color:#fffdf4;border-radius:24px;box-shadow:0 4px 7px #143c6145,inset 0 1px 1px #ffffff45}
 #guide[open] summary:after{border-radius:24px}
-#guideFields select,#guideFields input,#finder select,#finder input,.bill input,select,input:not([type=checkbox]),#tray select{background:var(--cream);border:1px solid #d9cebd;color:var(--ink);box-shadow:var(--well);border-radius:10px}
-input::placeholder{color:#70695e}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #00676a;outline-offset:3px}
+#guideFields select,#guideFields input,#finder select,#finder input,.bill input,select,input:not([type=checkbox]),#tray select{background:var(--cream);border:1px solid #d8d6d1;color:var(--ink);box-shadow:var(--well);border-radius:10px}
+input::placeholder{color:#5c6877}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #16689f;outline-offset:3px}
 #guideBody progress{accent-color:var(--blue);height:9px}
-#preview{background:#e1e6d7;color:#004f50;border-color:var(--blue);box-shadow:var(--well)}
+#preview{background:#e0eff9;color:#103f69;border-color:var(--blue);box-shadow:var(--well)}
 .switch{background:var(--cream);box-shadow:var(--well);border-radius:24px}
 #catalog input[type=checkbox]{appearance:none;display:grid;place-content:center;width:19px;height:19px;padding:0;border:1px solid #c3b8a4;border-radius:5px;background:var(--cream);box-shadow:var(--well);cursor:pointer;accent-color:var(--blue)}
 #catalog input[type=checkbox]:checked{background:var(--action);border-color:var(--blue);box-shadow:0 2px 4px #48392344}
 #catalog input[type=checkbox]:checked:after{content:"";width:5px;height:10px;border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 table{background:var(--panel)}
-th{background:#e6dece;color:#393a33;box-shadow:inset 0 1px #fffcf4,inset 0 -1px #cfc3af}
-th[aria-sort=ascending],th[aria-sort=descending]{background:#d5e2d6;color:#004e50}
-#catalog tr[data-id]:hover{background:#eae1d1}
-.picked,#catalog tr.picked:hover,.best{background:#dbe6da;color:#004e50}
+th{background:#ebe9e4;color:#203d58;box-shadow:inset 0 1px #fffcf4,inset 0 -1px #cfc3af}
+th[aria-sort=ascending],th[aria-sort=descending]{background:#cce5f7;color:#103e66}
+#catalog tr[data-id]:hover{background:#eaf3fa}
+.picked,#catalog tr.picked:hover,.best{background:#d9edfb;color:#103e66}
 .picked td:first-child{box-shadow:inset 4px 0 var(--blue)}
-#brands a:hover,.offer:hover{border-color:#699c95}
-#tray,article{background:#064f51;color:#fffbef;box-shadow:0 7px 16px #53412838}
+#brands a:hover,.offer:hover{border-color:#599bc9}
+#tray,article{background:linear-gradient(145deg,#215f90,#103758);color:#fffbef;box-shadow:0 7px 16px #53412838}
 #matrix::backdrop{background:#29261ec2}
-article small,#sub{color:#edf1e5}#title{color:#fff3d5}.badge{background:#286768;color:white}
-.track{background:#003d40}.track #one{background:#a3ded0}.track #two{background:#f4ce96}article .actions{border-color:#92b7af}
+article small,#sub{color:#e3f3ff}#title{color:#fff3d5}.badge{background:#236395;color:white}
+.track{background:#0a2e50}.track #one{background:#86ceff}.track #two{background:#f4ce96}article .actions{border-color:#86b8dd}
 button:active:not(:disabled),.pill:active,#guide summary:active:after{box-shadow:var(--well)}
 button:disabled{opacity:.55;cursor:default}
 @media(max-width:540px){#guide summary:before{display:none}#guide summary{gap:6px}#guide summary small{font-size:13px}#guide{margin-bottom:16px}}
 </style></head>
 <body id="top">
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#00585b"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
 <nav><a href="#plans">Tarifeler</a><a href="#calc">Hesaplayıcı</a><a href="#examples">Örnekler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
 <main>
 <div id="intro"><h1>Mobil tarifeleri <em>karşılaştır</em></h1><p>Sen ne ödüyorsun, başkaları ne ödüyor? Aylık faturanı gir, yıllık farkı gör.</p></div><div id="profile" hidden></div>
