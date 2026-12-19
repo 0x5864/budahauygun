@@ -193,4 +193,12 @@ form.onsubmit = event => {
   refresh()
   if (matchMedia('(max-width:700px)').matches) byId('heading').scrollIntoView({block:'nearest'})
 }
+const operator = new URLSearchParams(location.search).get('operator')
+const selected = plans.find(plan => plan.logo === operator)
+if (selected) {
+  byId('scope').value = 'all'
+  for (const field of byId('provider').querySelectorAll('input')) {
+    field.checked = field.value === selected.provider
+  }
+}
 refresh()
