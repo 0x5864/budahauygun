@@ -5,7 +5,7 @@ const netspeed = 'https://www.netspeed.com.tr/kampanyalar/kampanya-detay'
 const enuygun = 'https://www.enuygunfinans.com/internet-baglantilari/'
 
 async function download(url) {
-  const response = await fetch(url,{signal:AbortSignal.timeout(30000)})
+  const response = await fetch(url,{signal:AbortSignal.timeout(30000), headers:{"Accept-Language":"tr-TR"}}).catch(error => { throw new Error(url + " " + (error.cause?.message || error.message)) })
   assert(response.ok, url + ' HTTP ' + response.status)
   return response.text()
 }
@@ -90,4 +90,4 @@ async function update() {
   fs.renameSync('internet-catalog.js.tmp','internet-catalog.js')
   console.log(today,active.length,'offers')
 }
-update().catch(error => {console.error(error); process.exitCode = 1})
+update().catch(error => {console.error(error); console.error("::error::" + error.stack.split("\n").slice(0,3).join(" ")); process.exitCode = 1})
