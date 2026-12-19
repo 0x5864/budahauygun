@@ -19,3 +19,13 @@ article p{margin:6px 0}
 article a{text-decoration:underline}
 #offers+p{font-size:14px;margin-top:24px}
 @media(max-width:700px){form{grid-template-columns:1fr}.brand{font-size:18px}.brand svg{width:28px}main{padding:24px 0}form,article{padding:17px}}
+#quick,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+#quick button,select{width:auto;background:#fffaf4;border:1px solid #dcd8d1;color:#145784;padding:10px 14px;font-size:14px;font-weight:600;border-radius:12px;margin:0}
+#quick button[aria-pressed=true]{background:#145784;color:white}
+.tools{justify-content:space-between;margin-top:32px}
+.tools h2{margin:0}
+select{font:inherit}
+main p a{text-decoration:underline;color:#145784}
+article small{display:block;margin:4px 0 10px}
+article p+p{font-weight:650}
+details p{margin-top:12px}

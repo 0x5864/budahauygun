@@ -17,17 +17,22 @@
 <main>
 <small>Ev interneti</small>
 <h1>Aynı hız için fazla mı ödüyorum?</h1>
-<p>Hız testindeki sonucu değil, paketinde yazan indirme hızını seç.</p>
+<p>Paket hızını seç, teklifleri gör. Faturanı girerek yıllık farkı hesapla.</p>
+<div id="quick" role="group" aria-label="Paket hızı"></div>
+<p><a href="https://hangi.net/altyapi-sorgulama/" target="_blank" rel="noopener">Adresimde hangi altyapı var? ↗</a></p>
 <form>
 <label>Paket hızı (Mbps)<input id="speed" list="speeds" type="number" min="1" max="100000" required value="100"></label>
 <datalist id="speeds"><option value="16"><option value="35"><option value="50"><option value="100"><option value="200"><option value="500"><option value="1000"></datalist>
 <label>Aylık internet bedelin (TL)<input id="bill" type="number" step=".01" min=".01" max="999999" required placeholder="Örn. 850"></label>
 <button>Karşılaştır →</button>
-<details><summary>Başka bir teklif ekle</summary>
+<details><summary>Cayma bedeli veya kendi teklifini ekle</summary>
+<label>Geçişte ödeyeceğin tek seferlik cayma bedeli (TL)<input id="exit" type="number" min="0" max="999999" step=".01" placeholder="0"></label>
 <label>Aynı hızdaki teklifin aylık ortalaması (TL)<input id="custom" type="number" min=".01" max="999999" step=".01" placeholder="İsteğe bağlı"></label></details>
 </form>
 <section aria-live="polite" id="result"></section>
-<h2 id="heading"></h2>
+<div class="tools"><h2 id="heading" aria-live="polite"></h2>
+<select id="term" aria-label="Taahhüt süresi"><option value="">Tüm teklifler</option><option value="free">Taahhütsüz</option><option value="year">12 ay taahhüt</option></select></div>
 <div id="offers"></div>
-<p>19 Aralık 2026 · Fiyatlar sağlayıcıların ilan ettiği üst hızlara göre eşleştirilir. Adresindeki altyapıyı ve kampanya koşullarını kontrol et. Hesap, mevcut bedelinin ve süresiz teklif fiyatının 12 ay değişmediğini varsayar. Ek modem, kurulum ve cayma ücretleri hariçtir.</p>
+<p>19 Aralık 2026 · Netspeed kendi sitesinden, diğer tarifeler <a href="https://hangi.net/tarifeler/">Hangi.net</a> üzerinden derlendi. Fiyatlar otomatik güncellenmez. Hızlar ilan edilen üst sınırlardır. Adres uygunluğunu ve ek ücretleri sağlayıcıdan doğrula.</p>
+<details><summary>Yıllık fark nasıl hesaplanıyor?</summary><p>Mevcut faturanı 12 ile çarpıp teklifin ilk yıl maliyetini çıkarıyoruz. Dönemsel fiyatlar, belirtilen ek ücretler ve girdiğin cayma bedeli hesaba katılır. Mevcut faturan ve taahhütsüz fiyatlar için belirtilen dönemler dışında zam varsaymıyoruz. Kendi teklifine tüm ek giderleri dahil et. Bu teklif yalnızca “Tüm teklifler” seçiliyken görünür.</p></details>
 </main></body></html>

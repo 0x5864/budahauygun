@@ -2,55 +2,97 @@ const byId = id => document.getElementById(id)
 const form = document.querySelector('form')
 const currency = new Intl.NumberFormat('tr-TR', {style:'currency', currency:'TRY'})
 const money = cents => currency.format(cents / 100)
-const cents = id => Math.round(byId(id).valueAsNumber * 100)
+const cents = id => Math.round(byId(id).valueAsNumber * 100) || 0
+const plans = []
+
+function add(speed, name, term, monthly, extra = 0, months = 0, intro = 0) {
+  const total = (monthly * (12 - months) + intro * months + extra) * 100
+  const schedule = months ? 'İlk ' + months + ' ay ' + intro + ' TL, sonra ' : ''
+  const note = schedule + monthly + ' TL/ay.' + (extra ? ' İlk yıl ek ücretleri ' + extra + ' TL dahil.' : '')
+  const path = speed === 1000 ? 'rehber/1000-mbps-internet/' : 'tarifeler/' + speed + '-mbps/'
+  plans.push({speed, name, term, total, note, url:'https://hangi.net/' + path})
+}
+
+for (const speed of [16,35,100]) {
+  add(speed, 'Millenicom · Tek Fiyat', 'free', 869, 0, 3, 699)
+  add(speed, 'Millenicom · Tek Fiyat', 'year', 799)
+}
+add(35, 'Türksat Kablonet · Fiber Net', 'year', 799, 0, 6, 699)
+add(50, 'Superonline · Yalın VDSL Hız Keyfi', 'free', 950, 1800)
+plans.push({
+  speed:100, name:'Netspeed · Ultimate Fiber 100', term:'year',
+  total:54990 * 4 + 89990 * 8 + 125000,
+  note:'İlk 4 ay 549,90 TL, sonra 899,90 TL/ay. 1.250 TL aktivasyon ve kurulum dahil.',
+  url:'https://www.netspeed.com.tr/kampanyalar/kampanya-detay'
+})
+add(100, 'Superonline · Kablo İnternet Hız Keyfi', 'free', 750, 1200)
+add(200, 'Vodafone Net · Vodafone Fiber', 'year', 889)
+add(200, 'Superonline · Fiberde Süper Teklif', 'free', 1100, 1800)
+add(500, 'Superonline · Fiberde Süper Teklif', 'free', 1350, 1800)
+add(1000, 'Superonline · Online’a Özel Fiber Hızları', 'year', 950)
+add(1000, 'Millenicom · FiberMill', 'free', 1399)
+for (const [speed, price] of [[50,1145],[200,1235],[500,1450]]) {
+  add(speed, 'Türk Telekom · Online’da 12 Ay Avantaj', 'year', price, 85 * 12)
+}
+
+for (const speed of [...new Set(plans.map(plan => plan.speed))].sort((a,b) => a-b)) {
+  const button = document.createElement('button')
+  button.textContent = speed + ' Mbps'
+  button.value = speed
+  button.onclick = () => {
+    byId('speed').value = speed
+    refresh()
+  }
+  byId('quick').append(button)
+}
 
 function showOffers(compare) {
   const speed = byId('speed').valueAsNumber
-  const plans = []
-  if ([16,35,100].includes(speed)) {
-    plans.push({
-      name:'Millenicom · Tek Fiyat', total:69900 * 12,
-      note:'Taahhütsüz. Aylık 699 TL kampanya fiyatı.',
-      url:'https://www.milleni.com.tr/eviniz-icin/basvuru/internet/tek-fiyat-' + speed
-    })
+  const term = byId('term').value
+  const exit = byId('exit').validity.valid ? cents('exit') : 0
+  for (const button of byId('quick').children) {
+    button.setAttribute('aria-pressed', String(Number(button.value) === speed))
   }
-  if (speed === 100) {
-    plans.push({
-      name:'Netspeed · Tek Fiyat', total:54990 * 4 + 89990 * 8,
-      note:'12 ay kalma sözüyle ilk 4 ay 549,90 TL, sonraki 8 ay 899,90 TL.',
-      url:'https://www.netspeed.com.tr/'
-    })
+  const offers = plans.filter(plan => plan.speed === speed && (!term || term === plan.term))
+  if (!term && byId('custom').validity.valid && cents('custom') && byId('speed').validity.valid) {
+    offers.push({name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
   }
-  if (compare && byId('custom').value) {
-    plans.push({name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
-  }
-  plans.sort((a,b) => a.total - b.total)
-  byId('result').textContent = ''
-  byId('heading').textContent = byId('speed').checkValidity() ? speed + ' Mbps’ye kadar teklifler' : 'Paket hızını gir'
+  offers.sort((a,b) => a.total - b.total)
+  const result = byId('result')
+  result.textContent = ''
+  byId('heading').textContent = byId('speed').validity.valid ? speed + ' Mbps · ' + offers.length + ' teklif' : 'Paket hızını gir'
   const list = byId('offers')
   list.replaceChildren()
-  if (!plans.length) {
-    list.textContent = 'Bu hızda kayıtlı teklif yok. Aynı hızda aldığın bir teklifi yukarıdan ekleyebilirsin.'
+  if (!offers.length) {
+    list.textContent = term ? 'Bu seçimde teklif yok. Tüm teklifleri göstererek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
     return
   }
+  const bill = cents('bill') * 12
   if (compare) {
-    const diff = cents('bill') * 12 - plans[0].total
-    byId('result').textContent = diff === 0 ? 'Aylık bedelin listedeki en düşük fiyatla aynı.' :
-      'Listedeki en düşük fiyata göre ayda ortalama ' + money(Math.abs(diff)/12) +
-      ', yılda ' + money(Math.abs(diff)) + (diff > 0 ? ' fazla' : ' daha az') + ' ödüyorsun.'
+    const diff = bill - offers[0].total - exit
+    result.textContent = diff === 0 ? 'En ucuz teklifle ilk yıl maliyetin aynı.' :
+      (diff > 0 ? 'En ucuz teklifle' : 'Mevcut paketinde') + ' ilk yıl ' + money(Math.abs(diff)) +
+      ' daha az ödersin. Aylık ortalama fark ' + money(Math.abs(diff)/12) + '.'
   }
-  for (const plan of plans) {
+  for (const plan of offers) {
     const card = document.createElement('article')
+    const total = plan.total + exit
     card.textContent = plan.name
+    const badge = document.createElement('small')
+    badge.textContent = plan.term === 'year' ? '12 ay taahhüt' : plan.term ? 'Taahhütsüz' : 'Özel teklif'
     const price = document.createElement('strong')
-    price.textContent = money(plan.total/12) + ' / ay ortalama'
+    price.textContent = money(total/12) + ' / ay ortalama'
     const note = document.createElement('p')
-    note.textContent = plan.note + ' 12 aylık toplam ' + money(plan.total)
-    card.append(price,note)
+    note.textContent = plan.note + (exit ? ' Cayma bedeli ' + money(exit) + ' dahil.' : '')
+    const annual = document.createElement('p')
+    annual.textContent = 'İlk yıl toplamı ' + money(total)
+    if (compare) annual.textContent += total === bill ? ' · Aynı maliyet' :
+      ' · ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet')
+    card.append(badge, price, note, annual)
     if (plan.url) {
       const link = document.createElement('a')
       link.href = plan.url
-      link.textContent = 'Kampanyayı incele ↗'
+      link.textContent = plan.url.includes('netspeed.com.tr') ? 'Netspeed’de incele ↗' : 'Hangi.net’te bu hızdaki tarifeler ↗'
       link.target = '_blank'
       link.rel = 'noopener'
       card.append(link)
@@ -58,10 +100,17 @@ function showOffers(compare) {
     list.append(card)
   }
 }
-form.oninput = () => showOffers(false)
+let submitted = false
+function refresh() {
+  showOffers(submitted && form.matches(':valid'))
+}
+form.oninput = refresh
+byId('term').onchange = refresh
+byId('custom').oninput = () => { byId('term').value = '' }
 form.onsubmit = event => {
   event.preventDefault()
-  showOffers(true)
-  if (matchMedia('(max-width:700px)').matches) byId('result').scrollIntoView({block:'nearest'})
+  submitted = true
+  refresh()
+  if (matchMedia('(max-width:700px)').matches) byId('heading').scrollIntoView({block:'nearest'})
 }
-showOffers(false)
+refresh()
