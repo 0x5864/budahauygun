@@ -136,7 +136,14 @@ function showOffers(compare) {
     identity.append(plan.provider || plan.name)
     const termText = plan.term === 'year' ? '12 ay' : plan.term === 'unknown' ? 'Belirsiz' :
       plan.term === 'free' ? 'Yok' : plan.term ? plan.term + ' ay' : '—'
-    card.append(identity)
+    if (plan.type) {
+      const type = document.createElement('small')
+      type.textContent = plan.type
+      identity.append(type)
+    }
+    const name = document.createElement('h3')
+    name.textContent = plan.provider ? plan.name : 'Kendi teklifin'
+    card.append(identity,name)
     for (const [title,value] of [['Hız',plan.speed ? plan.speed + ' Mbps' : '—'],
       ['Taahhüt',termText],['Aylık ortalama',money(total/12)]]) {
       const cell = document.createElement('div')
@@ -147,23 +154,32 @@ function showOffers(compare) {
       cell.append(caption,amount)
       card.append(cell)
     }
-    const details = document.createElement('details')
-    const summary = document.createElement('summary')
-    summary.textContent = [plan.provider ? plan.name : 'Kendi teklifin',plan.type,
-      plan.individual === false && 'Kurumsal',plan.gift && 'Modem hediyeli'].filter(Boolean).join(' · ')
+    const details = document.createElement('div')
+    details.className = 'payment'
+    const toggle = document.createElement('button')
+    toggle.type = 'button'
+    const warning = plan.note.includes('çelişiyor') || plan.note.includes('ilanla farklı')
+    function setOpen(open) {
+      details.hidden = !open
+      toggle.setAttribute('aria-expanded',String(open))
+      toggle.textContent = open ? 'Detayı kapat −' : 'Ödeme planı +'
+    }
+    setOpen(warning)
+    toggle.onclick = () => setOpen(details.hidden)
     const note = document.createElement('p')
-    note.textContent = plan.note + (exit ? ' Cayma bedeli ' + money(exit) + ' dahil.' : '')
-    details.append(summary,note)
-    if (plan.note.includes('çelişiyor') || plan.note.includes('ilanla farklı')) details.open = true
+    note.textContent = [plan.individual === false && 'Kurumsal',plan.gift && 'Modem hediyeli',
+      plan.note,exit && 'Cayma bedeli ' + money(exit) + ' dahil.'].filter(Boolean).join(' · ')
+    details.append(note)
+    if (plan.individual === false) name.textContent += ' · Kurumsal'
     const annual = document.createElement('p')
     annual.textContent = 'İlk yıl toplamı ' + money(total)
     if (compare) annual.textContent += total === bill ? ' · Aynı maliyet' :
       ' · ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet')
-    card.append(details,annual)
+    card.append(annual,toggle)
     if (plan.url) {
       const link = document.createElement('a')
       link.href = plan.url
-      link.textContent = 'Tarife detayı ↗'
+      link.textContent = 'Paketi incele ↗'
       link.target = '_blank'
       link.rel = 'noopener'
       card.append(link)
@@ -174,6 +190,7 @@ function showOffers(compare) {
         details.append(source)
       }
     }
+    card.append(details)
     list.append(card)
   }
 }
