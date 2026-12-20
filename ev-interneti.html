@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f4efe9">
 <title>Ev interneti karşılaştırma · BuDahaUygun</title>
 <link rel="stylesheet" href="home.min.css">
-<link rel="stylesheet" href="internet.min.css?v=rows-3">
+<link rel="stylesheet" href="internet.min.css?v=sort-4">
 <script defer src="internet-catalog.js?v=prices-3"></script>
-<script defer src="internet.js?v=equal-2"></script>
+<script defer src="internet.js?v=sort-4"></script>
 <link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
@@ -42,7 +42,10 @@
 <p class="notice">İlk yıl tahminlerine yalnızca belirtilen ek ücretler dahildir. Kurumsal teklifler de listelenir. 12 ayı aşan taahhütlerde sonraki aylar toplama dahil değildir.</p>
 
 <section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
-<label>Sıralama<select id="sort"><option value="">En düşük fiyat</option><option value="high">En yüksek fiyat</option><option value="fast">En hızlı</option><option value="slow">En yavaş</option></select></label>
+<div id="sort" role="group" aria-label="Teklifleri sırala">
+<button type="button" data-key="price">Fiyat <span aria-hidden="true">↑</span><span aria-hidden="true">↓</span></button>
+<button type="button" data-key="speed">Hız <span aria-hidden="true">↑</span><span aria-hidden="true">↓</span></button>
+</div>
 </div>
 <div id="offers"></div></section>
 <p><span id="checked"></span> · Kaynaklar <a href="https://www.enuygunfinans.com/internet-baglantilari/tarife-karsilastir/">Enuygun Finans</a>, Netspeed ve <a href="https://hangi.net/tarifeler/">Hangi.net</a>. Fiyatlar günlük kontrol edilir. Hızlar ilan edilen üst sınırlardır. Adres uygunluğunu ve ek ücretleri sağlayıcıdan doğrula.</p>

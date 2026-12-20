@@ -89,7 +89,6 @@ function showOffers(compare) {
   const restricted = Object.values(selections).some(values => values.length)
   const matches = (key,value) => !selections[key].length || selections[key].includes(String(value))
   const capped = byId('limit').checked && byId('bill').validity.valid
-  const sort = byId('sort').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
   const offers = plans.filter(plan =>
     (!activeSpeeds.size || activeSpeeds.has(speedTier(plan.speed))) &&
@@ -117,9 +116,11 @@ function showOffers(compare) {
       (diff > 0 ? 'En ucuz teklifle' : 'Mevcut paketinde') + ' ilk yıl ' + money(Math.abs(diff)) +
       ' daha az ödersin. Aylık ortalama fark ' + money(Math.abs(diff)/12) + '.'
   }
-  if (sort === 'high') visible.reverse()
-  if (sort === 'fast') visible.sort((a,b) => b.speed - a.speed)
-  if (sort === 'slow') visible.sort((a,b) => a.speed - b.speed)
+  if (sortKey === 'price' && descending) visible.reverse()
+  if (sortKey === 'speed') visible.sort((a,b) => {
+    if (!a.speed || !b.speed) return Number(!a.speed) - Number(!b.speed)
+    return descending ? b.speed - a.speed : a.speed - b.speed
+  })
   for (const plan of visible) {
     const card = document.createElement('article')
     const total = plan.total + exit
@@ -137,7 +138,7 @@ function showOffers(compare) {
     const termText = plan.term === 'year' ? '12 ay' : plan.term === 'unknown' ? 'Belirsiz' :
       plan.term === 'free' ? 'Yok' : plan.term ? plan.term + ' ay' : '—'
     card.append(identity)
-    for (const [title,value] of [['Hız',plan.speed ? plan.speed + ' Mbps' : '—'],['Limit',plan.limit || '—'],
+    for (const [title,value] of [['Hız',plan.speed ? plan.speed + ' Mbps' : '—'],
       ['Taahhüt',termText],['Aylık ortalama',money(total/12)]]) {
       const cell = document.createElement('div')
       const caption = document.createElement('small')
@@ -188,12 +189,33 @@ byId('provider').oninput = refresh
 function clearOptions() {
   for (const field of document.querySelectorAll('#provider :checked,.filters :checked')) field.checked = false
 }
-byId('sort').onchange = refresh
+let sortKey = 'price'
+let descending = false
+function updateSort() {
+  for (const button of byId('sort').children) {
+    const active = button.dataset.key === sortKey
+    button.setAttribute('aria-pressed',String(active))
+    button.dataset.direction = active ? (descending ? 'down' : 'up') : ''
+    const label = button.dataset.key === 'price' ? 'Fiyat' : 'Hız'
+    button.setAttribute('aria-label',label + (active ? (descending ? ', azalan' : ', artan') : ''))
+  }
+}
+for (const button of byId('sort').children) {
+  button.onclick = () => {
+    descending = sortKey === button.dataset.key && !descending
+    sortKey = button.dataset.key
+    updateSort()
+    refresh()
+  }
+}
+updateSort()
 byId('clear').onclick = () => {
   clearOptions()
   activeSpeeds.clear()
   byId('limit').checked = false
-  byId('sort').value = ''
+  sortKey = 'price'
+  descending = false
+  updateSort()
   refresh()
 }
 byId('custom').oninput = clearOptions
