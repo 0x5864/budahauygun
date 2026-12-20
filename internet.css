@@ -55,3 +55,6 @@ main{padding:18px 0}
 .speed-entry{gap:5px}
 .speed-entry a{font-size:clamp(10px,3.1vw,13px);padding:0 5px;flex:auto}
 }
+:is(#provider,.boxes) label,#gauges button,#clear,.speed-entry a{background:white;color:#155784;border:1px solid #d8e0e5}
+#gauges span{color:inherit}
+#provider label:has(:checked),.boxes label:has(:checked),#gauges button[aria-pressed=true]{border-color:#155784;box-shadow:inset 0 0 0 1px #155784}

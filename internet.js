@@ -103,9 +103,9 @@ for (const [index,speed] of speeds.entries()) {
   button.value = speed
   button.setAttribute('aria-label',speedLabel(speed))
   const angle = [10,25,55,90,130,165][index]
-  const color = '#ffffff'
+  const color = '#155784'
   button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 64 36" fill="none" stroke-linecap="round">
-    <path id="arc-${speed}" d="M5 31 A27 27 0 0 1 59 31" stroke="var(--arc,#77a6c5)" stroke-width="4" pathLength="180"/>
+    <path id="arc-${speed}" d="M5 31 A27 27 0 0 1 59 31" stroke="var(--arc,#d8e0e5)" stroke-width="4" pathLength="180"/>
     <use href="#arc-${speed}" stroke-dasharray="${angle} 180" style="--arc:${color}"/>
     <path d="M32 31H6" transform="rotate(${angle} 32 31)" stroke="${color}" stroke-width="3"/>
     <circle cx="32" cy="31" r="3.5" fill="${color}"/>
