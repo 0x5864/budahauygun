@@ -129,11 +129,6 @@ button:disabled{opacity:.55;cursor:default}
 #intro p{font-size:16px;max-width:min(44%,420px);color:#324d66}
 @media(max-width:900px){#intro{background-size:100% 100%,auto 100%;background-position:center,85% center;background-image:linear-gradient(90deg,var(--panel) 28%,#f8f4eef2 42%,#f8f4ee00 70%),url(bogaz.webp)}}
 @media(max-width:680px){#intro{margin:16px 0 22px;padding:20px 18px clamp(125px,31vw,175px);border-radius:24px;background:linear-gradient(0deg,transparent 0 calc(clamp(125px,31vw,175px) - 55px),var(--panel) clamp(125px,31vw,175px)),url(bogaz.webp) right bottom/max(100%,375px) clamp(125px,31vw,175px) no-repeat var(--panel)}#intro h1,#intro p{max-width:none}#intro p{font-size:14px}}
-#bimExtras{background:var(--panel);border-radius:18px;box-shadow:var(--lift);padding:18px;margin:18px 0;scroll-margin-top:16px}
-#bimExtras summary,#bimExtras a{color:var(--blue);font-weight:700}
-#bimExtras p,#bimExtras h3{margin:14px 0 6px;font-size:15px}
-#bimExtras li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
-#bimExtras ul{margin:0;padding:0}#bimExtras b{white-space:nowrap}
 #packages{margin:16px 0;padding:16px;background:var(--panel);border-radius:18px;box-shadow:var(--lift);scroll-margin-top:12px}
 #packages summary{color:var(--blue);font-weight:700;padding:6px 0}
 #packages input{width:100%;margin:12px 0;padding:10px}
@@ -168,10 +163,6 @@ button:disabled{opacity:.55;cursor:default}
 <p>19.12.2026 tarihinde kontrol edilen liste fiyatları. Bu bölümde yalnızca operatör filtresi ve aşağıdaki arama geçerlidir. Kampanya, hat ve yenileme koşullarını görmek için paket adına dokun.</p>
 <input type="search" id="packageSearch" aria-label="Paketlerde ara" placeholder="Paket adı, operatör veya fiyat ara">
 <div id="packageList"></div></details>
-<details id="bimExtras"><summary>BİMcell · İnternet, konuşma, mesajlaşma, yurt dışı ve hediyeler</summary>
-<p>Bu paketler karma tarifelerin yıllık maliyet sıralamasına dahil edilmez. Son kontrol 19.12.2026.</p>
-<p>Ekstra internet paketleri tek seferliktir. Son 30 günde tanımlanan aktif bir Dost Küçük, Orta, Büyük, Mega, Ultra veya Hiper paketi gerekir. Standart internet, konuşma ve mesaj paketleri yeterli bakiyeyle süre veya hak bitiminde yenilenebilir.</p>
-<div id="bimGroups"></div></details>
 <div id="brands"></div>
 <div id="tray" hidden><span id="chosen" role="status"></span><select aria-label="Seçilen tarifeyi çıkar" id="drop"></select><button id="empty">Temizle</button><button id="compare">Karşılaştır →</button></div>
 <dialog id="matrix" aria-labelledby="matrixTitle"><div class="row"><h2 id="matrixTitle">Tarife karşılaştırması</h2><button id="dismiss" aria-label="Kapat">✕</button></div><p id="basis"></p><div class="scroll" id="grid"></div><small>En düşük maliyet ve en yüksek kullanım hakları maviyle işaretlenir. Haklar paket dönemi içindir. Yılda 28 günlük paketler için 14, 30 günlükler için 13 alım varsayılır.</small></dialog>
@@ -236,14 +227,6 @@ networks.forEach((name,i)=>{
   el('brands').innerHTML+='<a href="?operator='+slugs[i]+'">'+name+'<small>'+(n?n+' tarife':'Kontrol bekliyor')+'</small></a>'
 })
 el('feeLink').href=fees.url
-el('bimGroups').innerHTML=bimPackages.map(group=>{
-  const rows=group.items.map(([name,price])=>{
-    const label=typeof price==='number'?price.toLocaleString('tr-TR',{minimumFractionDigits:Number.isInteger(price)?0:2})+' TL':price
-    return '<li><span>'+name+'</span><b>'+label+'</b></li>'
-  })
-  return '<h3>'+group.title+' · '+sourceLink(group.source)+'</h3><ul>'+rows.join('')+'</ul>'
-}).join('')
-if(operator===3||selected?.op===3)el('bimExtras').open=true
 function profile(){
   if(!selected&&operator<0)return
   el('intro').hidden=true
@@ -268,10 +251,8 @@ function profile(){
     html+='<p>'+(subset.length?subset.length+' seçenek · '+Math.min(...subset.map(t=>t.g))+'–'+Math.max(...subset.map(t=>t.g))+' GB · Kontrol tarihleri tarife detaylarında':'Güncel fiyatları doğrulayamadık. Bu operatör henüz önerilerde yer almıyor.')+'</p>'+sourceLink(sources[i])
   }
   if(packageGroups.some(g=>g.op===i))html+='<p><a href="#packages" id="allPackages">Paketler ve kampanyalar ↓</a></p>'
-  if(i===3)html+='<p><a href="#bimExtras" id="showBim">Diğer BİMcell paketleri ve hediyeler ↓</a></p>'
   el('profile').innerHTML=html
   if(el('allPackages'))el('allPackages').onclick=()=>{el('packages').open=true}
-  if(i===3)el('showBim').onclick=()=>{el('bimExtras').open=true}
   if(selected)el('compareDetail').onclick=()=>pick(0,selected)
 }
 function pick(i,t){
@@ -380,9 +361,7 @@ el('packageSearch').oninput=showPackages
 
 function catalog(){
   syncFilters()
-  const ops=selectedNetworks()
   showPackages()
-  el('bimExtras').hidden=ops.length>0&&!ops.includes('3')&&operator!==3&&selected?.op!==3
   const list=el('catalog')
   const table=view==='table'
   for(const key of ['table','card'])el(key+'View').setAttribute('aria-pressed',String(table===(key==='table')))
