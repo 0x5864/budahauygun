@@ -71,7 +71,10 @@ for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => 
   const input = document.createElement('input')
   input.type = 'checkbox'
   input.value = name
-  label.append(input,name)
+  const logo = new Image()
+  logo.src = 'logos/internet/' + plans.find(plan => plan.provider === name).logo + '.png'
+  logo.alt = ''
+  label.append(input,logo,name)
   byId('provider').append(label)
 }
 
@@ -187,6 +190,10 @@ function refresh() {
 form.oninput = refresh
 const filters = document.querySelector('.filters')
 filters.oninput = refresh
+byId('provider').oninput = refresh
+function clearProviders() {
+  for (const field of byId('provider').querySelectorAll('input:checked')) field.checked = false
+}
 byId('sort').onchange = refresh
 const desktop = matchMedia('(min-width:801px)')
 function setPanel() {
@@ -195,6 +202,7 @@ function setPanel() {
 desktop.onchange = setPanel
 setPanel()
 byId('clear').onclick = () => {
+  clearProviders()
   for (const field of filters.querySelectorAll('select,input')) {
     if (field.type === 'checkbox') field.checked = false
     else field.value = ''
@@ -204,7 +212,7 @@ byId('clear').onclick = () => {
 }
 byId('custom').oninput = () => {
   byId('term').value = ''
-  for (const field of filters.querySelectorAll('input:checked')) field.checked = false
+  clearProviders()
   for (const field of filters.querySelectorAll('select')) field.value = ''
 }
 form.onsubmit = event => {
