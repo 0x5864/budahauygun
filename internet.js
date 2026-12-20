@@ -84,7 +84,7 @@ function showOffers(compare) {
   for (const button of gauges.children) {
     button.setAttribute('aria-pressed',String(activeSpeeds.has(Number(button.value))))
   }
-  const selections = Object.fromEntries(['provider','type','term','audience','gift'].map(id => [id,
+  const selections = Object.fromEntries(['provider','type','term'].map(id => [id,
     [...byId(id).querySelectorAll(':checked')].map(input => input.value)]))
   const restricted = Object.values(selections).some(values => values.length)
   const matches = (key,value) => !selections[key].length || selections[key].includes(String(value))
@@ -92,8 +92,7 @@ function showOffers(compare) {
   const exit = byId('exit').validity.valid ? cents('exit') : 0
   const offers = plans.filter(plan =>
     (!activeSpeeds.size || activeSpeeds.has(speedTier(plan.speed))) &&
-    matches('provider',plan.provider) && matches('type',plan.type) && matches('term',plan.term) &&
-    matches('audience',plan.individual ?? true) && matches('gift',plan.gift))
+    matches('provider',plan.provider) && matches('type',plan.type) && matches('term',plan.term === 'unknown' ? 'unknown' : plan.months ? 'committed' : 'free'))
   if (!restricted && byId('custom').validity.valid && cents('custom')) {
     offers.push({speed:selectedSpeeds.length === 1 ? selectedSpeeds[0] : null, name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
   }
