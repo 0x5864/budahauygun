@@ -82,11 +82,7 @@ article>div:nth-of-type(4){grid-column:2;grid-row:4;color:#2059cc;align-items:en
 article>div:nth-of-type(4) b{font-size:clamp(19px,2vw,24px);letter-spacing:-.7px}
 article p{font-size:13px;max-width:none;margin:0;text-wrap:initial}
 article>p{grid-row:4;grid-column:1}
-article>button,article>a{padding:10px 3px;margin:0;text-align:center;background:white;color:#23405e;border:1px solid #d7e1ec;border-radius:10px;font-size:13px;line-height:20px;text-decoration:none}
-article>a{background:#2059cc;border-color:#2059cc;color:white}
-.broadband article>a:hover{background:#1345aa;color:white}
-article>button:hover{background:#edf5ff}
 .payment{border-top:1px solid #e1e8ef;padding-top:10px}
-.payment a{font-size:13px;text-decoration:underline}
+.payment strong{display:block;font-size:13px;margin-bottom:3px;color:#145784}
 @media(max-width:1020px){#offers:has(article){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){#offers:has(article){grid-template-columns:1fr;gap:12px}article h3{min-height:0}}

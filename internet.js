@@ -156,41 +156,18 @@ function showOffers(compare) {
     }
     const details = document.createElement('div')
     details.className = 'payment'
-    const toggle = document.createElement('button')
-    toggle.type = 'button'
-    const warning = plan.note.includes('çelişiyor') || plan.note.includes('ilanla farklı')
-    function setOpen(open) {
-      details.hidden = !open
-      toggle.setAttribute('aria-expanded',String(open))
-      toggle.textContent = open ? 'Detayı kapat −' : 'Ödeme planı +'
-    }
-    setOpen(warning)
-    toggle.onclick = () => setOpen(details.hidden)
+    const title = document.createElement('strong')
+    title.textContent = 'Ödeme planı'
     const note = document.createElement('p')
-    note.textContent = [plan.individual === false && 'Kurumsal',plan.gift && 'Modem hediyeli',
+    note.textContent = [plan.gift && 'Modem hediyeli',
       plan.note,exit && 'Cayma bedeli ' + money(exit) + ' dahil.'].filter(Boolean).join(' · ')
-    details.append(note)
+    details.append(title,note)
     if (plan.individual === false) name.textContent += ' · Kurumsal'
     const annual = document.createElement('p')
     annual.textContent = 'İlk yıl toplamı ' + money(total)
     if (compare) annual.textContent += total === bill ? ' · Aynı maliyet' :
       ' · ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet')
-    card.append(annual,toggle)
-    if (plan.url) {
-      const link = document.createElement('a')
-      link.href = plan.url
-      link.textContent = 'Paketi incele ↗'
-      link.target = '_blank'
-      link.rel = 'noopener'
-      card.append(link)
-      if (plan.detail) {
-        const source = link.cloneNode()
-        source.href = plan.detail
-        source.textContent = 'Ödeme planı ↗'
-        details.append(source)
-      }
-    }
-    card.append(details)
+    card.append(annual,details)
     list.append(card)
   }
 }
@@ -200,7 +177,15 @@ function refresh() {
 }
 form.oninput = refresh
 const filters = document.querySelector('.filters')
-filters.oninput = refresh
+filters.oninput = event => {
+  const group = event.target.closest('#type, #term')
+  if (group && event.target.checked) {
+    for (const field of group.querySelectorAll('input:checked')) {
+      if (field !== event.target) field.checked = false
+    }
+  }
+  refresh()
+}
 byId('provider').oninput = refresh
 function clearOptions() {
   for (const field of document.querySelectorAll('#provider :checked,.filters :checked')) field.checked = false
