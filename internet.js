@@ -124,11 +124,25 @@ function showOffers(compare) {
     const card = document.createElement('article')
     const total = plan.total + exit
     const title = document.createElement('h3')
-    title.textContent = [plan.provider,plan.name].filter(Boolean).join(' · ')
+    if (plan.logo) {
+      const logo = new Image()
+      logo.alt = ''
+      logo.src = 'logos/internet/' + plan.logo + '.png'
+      title.append(logo)
+    }
+    title.append(plan.provider || 'Kendi teklifin')
+    if (plan.type) {
+      const badge = document.createElement('small')
+      badge.textContent = plan.type
+      title.append(badge)
+    }
+    const campaign = document.createElement('p')
+    campaign.className = 'campaign'
+    campaign.textContent = plan.name
     const term = plan.term === 'unknown' ? 'Taahhüt belirsiz' : plan.months ?
       plan.months + ' ay taahhüt' : plan.term === 'free' ? 'Taahhütsüz' : ''
     const specs = document.createElement('p')
-    specs.textContent = [plan.speed && plan.speed + ' Mbps',plan.type,term,
+    specs.textContent = [plan.speed && plan.speed + ' Mbps',term,
       plan.individual === false && 'Kurumsal',plan.gift && 'Modem hediyeli'].filter(Boolean).join(' · ')
     const price = document.createElement('strong')
     price.textContent = money(total/12).replace(/,00$/, '')
@@ -143,7 +157,7 @@ function showOffers(compare) {
       'İlk yıl ' + money(total).replace(/,00$/, '')].filter(Boolean).join(' · ')
     if (compare) payment.textContent += total === bill ? ' · Aynı maliyet' :
       ' · ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet')
-    card.append(title,price,specs,payment)
+    card.append(title,campaign,price,specs,payment)
     list.append(card)
   }
 }
