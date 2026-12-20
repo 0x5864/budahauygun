@@ -44,7 +44,7 @@ for (const row of catalog) {
   if (!row.until || row.until >= today) catalogPlan(row)
 }
 
-let activeSpeed = 100
+const activeSpeeds = new Set([100])
 const gauges = byId('gauges')
 for (const [index,speed] of speeds.entries()) {
   const button = document.createElement('button')
@@ -60,7 +60,8 @@ for (const [index,speed] of speeds.entries()) {
     <circle cx="32" cy="31" r="3.5" fill="${color}"/>
   </svg><b>${speed === 1000 ? '1.000+' : speed}</b><span>${speed === 35 ? 'Mbps’ye kadar' : 'Mbps'}</span>`
   button.onclick = () => {
-    activeSpeed = activeSpeed === speed ? null : speed
+    if (activeSpeeds.has(speed)) activeSpeeds.delete(speed)
+    else activeSpeeds.add(speed)
     button.scrollIntoView({block:'nearest',inline:'nearest'})
     refresh()
   }
@@ -79,33 +80,30 @@ for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => 
 }
 
 function showOffers(compare) {
-  const speed = activeSpeed
+  const selectedSpeeds = speeds.filter(speed => activeSpeeds.has(speed))
   for (const button of gauges.children) {
-    button.setAttribute('aria-pressed',String(Number(button.value) === speed))
+    button.setAttribute('aria-pressed',String(activeSpeeds.has(Number(button.value))))
   }
-  const providers = [...document.querySelectorAll('#provider :checked')].map(input => input.value)
-  const type = byId('type').value
-  const audience = byId('audience').value
-  const gift = byId('gift').value
-  const restricted = providers.length || type || audience || gift
+  const selections = Object.fromEntries(['provider','type','term','audience','gift'].map(id => [id,
+    [...byId(id).querySelectorAll(':checked')].map(input => input.value)]))
+  const restricted = Object.values(selections).some(values => values.length)
+  const matches = (key,value) => !selections[key].length || selections[key].includes(String(value))
   const budget = byId('budget')
   const sort = byId('sort').value
-  const term = byId('term').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
   const offers = plans.filter(plan =>
-    (!speed || speedTier(plan.speed) === speed) &&
-    (!providers.length || providers.includes(plan.provider)) &&
-    (!type || type === plan.type) && (!gift || gift === String(plan.gift)) &&
-    (!audience || audience === String(plan.individual ?? true)) && (!term || term === plan.term))
-  if (!restricted && !term && byId('custom').validity.valid && cents('custom')) {
-    offers.push({speed, name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
+    (!activeSpeeds.size || activeSpeeds.has(speedTier(plan.speed))) &&
+    matches('provider',plan.provider) && matches('type',plan.type) && matches('term',plan.term) &&
+    matches('audience',plan.individual ?? true) && matches('gift',plan.gift))
+  if (!restricted && byId('custom').validity.valid && cents('custom')) {
+    offers.push({speed:selectedSpeeds.length === 1 ? selectedSpeeds[0] : null, name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
   }
   const limit = budget.value ? cents('budget') : Infinity
   const visible = offers.filter(plan => Math.round((plan.total + exit)/12) <= limit)
   visible.sort((a,b) => a.total - b.total)
   const result = byId('result')
   result.textContent = ''
-  byId('heading').textContent = (speed ? speedLabel(speed) : 'Tüm hızlar') + ' · ' + visible.length + ' teklif'
+  byId('heading').textContent = (selectedSpeeds.length ? selectedSpeeds.map(speedLabel).join(', ') : 'Tüm hızlar') + ' · ' + visible.length + ' teklif'
   const list = byId('offers')
   list.replaceChildren()
   if (!budget.validity.valid) {
@@ -113,7 +111,7 @@ function showOffers(compare) {
     return
   }
   if (!visible.length) {
-    list.textContent = term || restricted || budget.value ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
+    list.textContent = restricted || budget.value ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
     return
   }
   const bill = cents('bill') * 12
@@ -191,30 +189,18 @@ form.oninput = refresh
 const filters = document.querySelector('.filters')
 filters.oninput = refresh
 byId('provider').oninput = refresh
-function clearProviders() {
-  for (const field of byId('provider').querySelectorAll('input:checked')) field.checked = false
+function clearOptions() {
+  for (const field of document.querySelectorAll('#provider :checked,.filters :checked')) field.checked = false
 }
 byId('sort').onchange = refresh
-const desktop = matchMedia('(min-width:801px)')
-function setPanel() {
-  byId('panel').open = desktop.matches
-}
-desktop.onchange = setPanel
-setPanel()
 byId('clear').onclick = () => {
-  clearProviders()
-  for (const field of filters.querySelectorAll('select,input')) {
-    if (field.type === 'checkbox') field.checked = false
-    else field.value = ''
-  }
+  clearOptions()
+  activeSpeeds.clear()
+  byId('budget').value = ''
   byId('sort').value = ''
   refresh()
 }
-byId('custom').oninput = () => {
-  byId('term').value = ''
-  clearProviders()
-  for (const field of filters.querySelectorAll('select')) field.value = ''
-}
+byId('custom').oninput = clearOptions
 form.onsubmit = event => {
   event.preventDefault()
   submitted = true
@@ -224,7 +210,7 @@ form.onsubmit = event => {
 const operator = new URLSearchParams(location.search).get('operator')
 const selected = plans.find(plan => plan.logo === operator)
 if (selected) {
-  activeSpeed = null
+  activeSpeeds.clear()
   for (const field of byId('provider').querySelectorAll('input')) {
     field.checked = field.value === selected.provider
   }

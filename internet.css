@@ -31,16 +31,19 @@ details p{margin-top:12px}
 #clear{width:auto;padding:6px 0;background:none;color:#145784;text-decoration:underline;font-size:14px}
 main{max-width:1120px}
 .notice{font-size:14px;margin:24px 0 16px}
-.listing{display:grid;grid-template-columns:255px minmax(0,1fr);gap:30px;align-items:start}
-aside{padding:20px;background:#fffaf4;border:1px solid #ded6cc;border-radius:20px}
-aside summary{font-size:20px}
-.filters{display:grid;gap:16px;margin-top:12px}
-.filters label,legend{font-size:14px;font-weight:650}
-.filters select,.filters input[type=number],.tools select{display:block;width:100%;padding:9px;height:42px;margin-top:6px;background:white;color:#102d49;font-weight:500}
+.filter-row,.limits,.limits label{display:flex;align-items:center;gap:10px}
+.filter-row strong{flex:0 0 125px;font-size:14px}
+.boxes{display:flex;gap:8px;overflow-x:auto;padding:4px;scroll-snap-type:x proximity}
+.boxes label{flex:0 0 124px}
+.limits{justify-content:space-between;flex-wrap:wrap;margin:10px 0 18px}
+.limits label{flex-wrap:wrap}
+.limits #budget{width:140px;margin:0}
+@media(max-width:700px){.filter-row{display:block;margin-bottom:8px}.boxes label{flex-basis:115px}.boxes{margin:0 -4px}}
+.filters input[type=number],.tools select{display:block;width:100%;padding:9px;height:42px;margin-top:6px;background:white;color:#102d49;font-weight:500}
 .tools,.tools h2{margin:0 0 12px}
 .tools label{font-size:13px}
 article a{display:inline-block;margin:6px 16px 0 0}
-@media(max-width:800px){.listing{grid-template-columns:minmax(0,1fr);gap:18px}aside{padding:14px}.tools h2{font-size:20px}.tools label{flex:auto}}
+@media(max-width:800px){.tools h2{font-size:20px}.tools label{flex:auto}}
 article{display:grid;grid-template-columns:minmax(175px,2fr) repeat(3,minmax(72px,1fr)) minmax(135px,1.3fr);align-items:center;gap:16px 10px;background:white;border:1px solid #e4ded6;border-radius:16px;padding:20px;box-shadow:0 3px 8px #5337110a}
 .identity{display:flex;align-items:center;gap:10px;font-weight:750;overflow-wrap:anywhere}
 .identity img{width:70px;height:40px;object-fit:contain}
@@ -77,10 +80,10 @@ article>a{font-size:13px;padding:10px 4px}
 #gauges button:focus-visible{outline:2px solid #145784;outline-offset:1px}
 #provider{margin:0 -3px 12px}
 #gauges,#provider{display:grid;grid-template-columns:repeat(7,minmax(148px,1fr));gap:8px;overflow-x:auto;padding:4px 3px 10px;scroll-snap-type:x proximity}
-#provider label{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:1.2}
-#gauges button,#provider label{border-radius:13px;background:white;border:1px solid #d8e0e5;padding:10px 6px;min-height:64px;cursor:pointer;scroll-snap-align:start}
+:is(#provider,.boxes) label{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:1.2}
+#gauges button,:is(#provider,.boxes) label{border-radius:13px;background:white;border:1px solid #d8e0e5;padding:10px 6px;min-height:64px;cursor:pointer;scroll-snap-align:start}
 #provider img{width:52px;height:34px;object-fit:contain}
-#provider input{position:absolute;width:1px;height:1px;opacity:0;margin:0;padding:0}
-#provider label:hover{border-color:#5286ae}
-#provider label:has(:checked){background:#e8f4ff;color:#11416c;border-color:#145784;box-shadow:inset 0 0 0 1px #145784}
-#provider label:has(:focus-visible){outline:2px solid #145784;outline-offset:1px}
+:is(#provider,.boxes) input{position:absolute;width:1px;height:1px;opacity:0;margin:0;padding:0}
+:is(#provider,.boxes) label:hover{border-color:#5286ae}
+:is(#provider,.boxes) label:has(:checked){background:#e8f4ff;color:#11416c;border-color:#145784;box-shadow:inset 0 0 0 1px #145784}
+:is(#provider,.boxes) label:has(:focus-visible){outline:2px solid #145784;outline-offset:1px}

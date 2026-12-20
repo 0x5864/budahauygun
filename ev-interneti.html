@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f4efe9">
 <title>Ev interneti karşılaştırma · BuDahaUygun</title>
 <link rel="stylesheet" href="home.min.css">
-<link rel="stylesheet" href="internet.min.css?v=equal-cards-1">
+<link rel="stylesheet" href="internet.min.css?v=multi-1">
 <script defer src="internet-catalog.js?v=prices-3"></script>
-<script defer src="internet.js?v=providers-1"></script>
+<script defer src="internet.js?v=multi-1"></script>
 <link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
@@ -20,6 +20,14 @@
 <h1>Aynı hız için fazla mı ödüyorum?</h1>
 <div id="gauges" role="group" aria-label="Paket hızı"></div>
 <div id="provider" role="group" aria-label="Servis sağlayıcıları"></div>
+<div class="filters">
+<div class="filter-row"><strong id="type-title">Bağlantı türü</strong><div class="boxes" role="group" id="type" aria-labelledby="type-title"><label><input type="checkbox" value="Fiber">Fiber</label><label><input type="checkbox" value="VDSL">VDSL</label><label><input type="checkbox" value="ADSL">ADSL</label></div></div>
+<div class="filter-row"><strong id="term-title">Taahhüt</strong><div class="boxes" role="group" id="term" aria-labelledby="term-title"><label><input type="checkbox" value="free">Taahhütsüz</label><label><input type="checkbox" value="year">12 ay taahhüt</label><label><input type="checkbox" value="14">14 ay</label><label><input type="checkbox" value="15">15 ay</label><label><input type="checkbox" value="18">18 ay</label><label><input type="checkbox" value="24">24 ay</label><label><input type="checkbox" value="unknown">Belirsiz</label></div></div>
+<div class="filter-row"><strong id="audience-title">Paket türü</strong><div class="boxes" role="group" id="audience" aria-labelledby="audience-title"><label><input type="checkbox" value="true">Bireysel</label><label><input type="checkbox" value="false">Kurumsal</label></div></div>
+<div class="filter-row"><strong id="gift-title">Modem hediyesi</strong><div class="boxes" role="group" id="gift" aria-labelledby="gift-title"><label><input type="checkbox" value="true">Var</label><label><input type="checkbox" value="false">Yok</label></div></div>
+<div class="limits"><label>Aylık üst sınır (TL)<input id="budget" type="number" min="0" step="any" placeholder="Sınırsız"></label>
+<button id="clear" type="button">Filtreleri temizle</button></div>
+</div>
 <p><a href="altyapi-sorgulama.html" target="_blank" rel="noopener">Adresimde hangi altyapı var? ↗</a></p>
 <form>
 <label>Aylık internet bedelin (TL)<input id="bill" type="number" step=".01" min=".01" max="999999" required placeholder="Örn. 850"></label>
@@ -30,20 +38,11 @@
 </form>
 <section aria-live="polite" id="result"></section>
 <p class="notice">İlk yıl tahminlerine yalnızca belirtilen ek ücretler dahildir. Kurumsal teklifler de listelenir. 12 ayı aşan taahhütlerde sonraki aylar toplama dahil değildir.</p>
-<div class="listing">
-<aside><details id="panel" open><summary>Filtrele</summary>
-<button id="clear" type="button">Filtreleri temizle</button>
-<div class="filters">
-<label>Aylık üst sınır (TL)<input id="budget" type="number" min="0" step="any" placeholder="Sınırsız"></label>
-<label>Bağlantı türü<select id="type"><option value="">Tümü</option><option>Fiber</option><option>VDSL</option><option>ADSL</option></select></label>
-<label>Taahhüt<select id="term" aria-label="Taahhüt süresi"><option value="">Tüm teklifler</option><option value="free">Taahhütsüz</option><option value="year">12 ay taahhüt</option><option value="14">14 ay</option><option value="15">15 ay</option><option value="18">18 ay</option><option value="24">24 ay</option><option value="unknown">Belirsiz</option></select></label>
-<label>Paket türü<select id="audience"><option value="">Tümü</option><option value="true">Bireysel</option><option value="false">Kurumsal</option></select></label>
-<label>Modem hediyesi<select id="gift"><option value="">Tümü</option><option value="true">Var</option><option value="false">Yok</option></select></label>
-</div></details></aside>
+
 <section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
 <label>Sıralama<select id="sort"><option value="">En düşük fiyat</option><option value="high">En yüksek fiyat</option><option value="fast">En hızlı</option><option value="slow">En yavaş</option></select></label>
 </div>
-<div id="offers"></div></section></div>
+<div id="offers"></div></section>
 <p><span id="checked"></span> · Kaynaklar <a href="https://www.enuygunfinans.com/internet-baglantilari/tarife-karsilastir/">Enuygun Finans</a>, Netspeed ve <a href="https://hangi.net/tarifeler/">Hangi.net</a>. Fiyatlar günlük kontrol edilir. Hızlar ilan edilen üst sınırlardır. Adres uygunluğunu ve ek ücretleri sağlayıcıdan doğrula.</p>
-<details><summary>Yıllık fark nasıl hesaplanıyor?</summary><p>Mevcut faturanı 12 ile çarpıp teklifin ilk yıl maliyetini çıkarıyoruz. Dönemsel fiyatlar, belirtilen ek ücretler ve girdiğin cayma bedeli hesaba katılır. Mevcut faturan ve taahhütsüz fiyatlar için belirtilen dönemler dışında zam varsaymıyoruz. Kendi teklifine tüm ek giderleri dahil et. Bu teklif yalnızca “Tüm teklifler” seçiliyken görünür.</p></details>
+<details><summary>Yıllık fark nasıl hesaplanıyor?</summary><p>Mevcut faturanı 12 ile çarpıp teklifin ilk yıl maliyetini çıkarıyoruz. Dönemsel fiyatlar, belirtilen ek ücretler ve girdiğin cayma bedeli hesaba katılır. Mevcut faturan ve taahhütsüz fiyatlar için belirtilen dönemler dışında zam varsaymıyoruz. Kendi teklifine tüm ek giderleri dahil et. Kendi teklifini girdiğinde firma, bağlantı, taahhüt, paket ve modem filtreleri temizlenir.</p></details>
 </main></body></html>
