@@ -41,3 +41,19 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#catalog .inspect:hover{translate:0 -2px}}
 @media(max-width:1050px){#catalog.cardsMode{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:695px){#catalog.cardsMode{grid-template-columns:1fr}}
+#plans #finder{padding:0;border:0;background:none;box-shadow:none}
+#finder .filters[hidden]{display:none}
+.filter-line,.filter-options,.max-cost label{display:flex;align-items:center;gap:8px;min-width:0}
+.filter-line>b{flex:0 0 125px;font-size:14px}
+.filter-options{flex:1;overflow-x:auto;padding:4px}
+.filter-options.network{margin:0 -4px}
+#finder .filter-options button,#finder #clear,.tools .switch button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:32px;margin:0;background:white;color:#155784;border:1px solid #d8e0e5;box-shadow:none;border-radius:8px;font-size:13px;font-weight:600;padding:0 12px;white-space:nowrap;line-height:1.15}
+#finder .network button{flex:1 0 auto}
+.filter-options img{width:34px;height:20px;object-fit:contain}
+#finder .filter-options button[aria-pressed=true],.tools .switch button[aria-pressed=true]{border-color:#155784;box-shadow:inset 0 0 0 1px #155784}
+.filter-options.sort button:after{content:attr(data-arrow)}
+#finder .max-cost{margin:6px 0;flex-wrap:wrap}
+#finder .max-cost label{display:flex;flex-direction:row;color:var(--ink);font-weight:650;font-size:14px;margin:0;gap:16px}
+#finder #custom{margin:0;background:white;color:#155784;border:1px solid #155784;border-radius:8px;height:32px;padding:0 9px;font-size:16px;width:128px;box-shadow:none}
+#finder #advanced{margin:12px 0}
+@media(max-width:700px){.filter-line:not(.max-cost){display:block;margin-top:6px}.filter-options{margin:0 -4px}}

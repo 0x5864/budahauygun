@@ -140,7 +140,7 @@ button:disabled{opacity:.55;cursor:default}
 #packageList details{border-top:1px solid var(--line);padding:6px 0}
 #packageList a{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
 #packageList b{color:var(--blue);text-align:right;flex:0 0 30%}
-</style><link rel="stylesheet" href="guide.min.css?v=mobile-cards-1"><link rel="stylesheet" href="motion.min.css">
+</style><link rel="stylesheet" href="guide.min.css?v=filter-boxes-1"><link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
 <body class="mobile-plans" id="top">
@@ -154,7 +154,7 @@ button:disabled{opacity:.55;cursor:default}
 <section id="plans" aria-label="Tüm tarifeler"><h2>Tüm tarifeler</h2>
 <form id="finder">
 <div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
-<label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 ay taahhüt</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">En çok GB</option><option value="per">En düşük TL/GB</option><option value="price">En düşük ücret</option><option value="minutes">En çok dakika</option></select></label></div>
+<label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 ay taahhüt</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">İnternet</option><option value="per">TL/GB</option><option value="price">Fiyat</option><option value="minutes">Dakika</option></select></label></div>
 <details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcının yaşı<select id="ageBand"><option value="">Belirtmedim</option><option value="0">0–6</option><option value="7">7–15</option><option value="16">16</option><option value="17">17–28</option><option value="29">29–64</option><option value="65">65+</option></select></label><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Paket süresi<select id="duration"><option value="">Tümü</option><option value="ay">Aylık</option><option>28 gün</option><option>30 gün</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>En az SMS<select id="sms"><option value="">Fark etmez</option><option value="100">100 SMS</option><option value="250">250 SMS</option><option value="500">500 SMS</option><option value="1000">1000 SMS</option><option value="Infinity">Sınırsız</option></select></label><label>Başvuru kanalı<select id="channel"><option value="">Tümü</option><option value="online">Online teklifler</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Şu anki operatörün, numara taşıma ve mevcut hat seçimlerinde dikkate alınır. SMS miktarı bilinmeyen paketler SMS filtresinde gösterilmez.</small></details>
 <small>Bütçe, yıllık tahminin aylık ortalamasına uygulanır. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
@@ -292,7 +292,8 @@ function saving(t){
   const delta=currentBill()-yearly(t)
   return delta===0?'Eşit':'<b class="'+(delta>0?'less':'higher')+'">'+money(Math.abs(delta))+(delta>0?' daha az':' daha fazla')+'</b>'
 }
-const readFilter=id=>el(id).value
+const readFilter=id=>id==='network'?'':el(id).value
+const selectedNetworks=()=>Array.from(el('network').selectedOptions,o=>o.value).filter(Boolean)
 const matches=t=>fits(t,readFilter)
 const ageRanges={'7–15 yaş':[7,15],'7–16 yaş':[7,16],'7–28 yaş':[7,28],'65 yaş ve üzeri':[65,Infinity]}
 function fits(t,get){
@@ -318,7 +319,8 @@ const columns=[
 ]
 function sorted(){
   const get=columns.find(c=>c[0]===order)[2]
-  return offers.filter(matches).sort((a,b)=>{
+  const ops=selectedNetworks()
+  return offers.filter(t=>(!ops.length||ops.includes(String(t.op)))&&matches(t)).sort((a,b)=>{
     const x=get(a),y=get(b)
     return direction*(typeof x==='string'?x.localeCompare(y,'tr'):x-y)||yearly(a)-yearly(b)
   })
@@ -338,13 +340,13 @@ function sync(){
   }
 }
 function showPackages(){
-  const network=el('network').value
+  const ops=selectedNetworks()
   const query=el('packageSearch').value.trim().toLocaleLowerCase('tr-TR')
   const box=el('packageList')
   box.replaceChildren()
   let total=0
   for(const group of packageGroups){
-    if(network!==''&&+network!==group.op)continue
+    if(ops.length&&!ops.includes(String(group.op)))continue
     const title=networks[group.op]+' · '+group.title
     const matches=group.items.filter(([name,price])=>(title+' '+name+' '+price).toLocaleLowerCase('tr-TR').includes(query))
     if(!matches.length)continue
@@ -372,13 +374,15 @@ function showPackages(){
     box.append(section)
   }
   el('packageCount').textContent=total?total+' kayıt':'Eşleşen paket yok'
-  el('packages').hidden=network==='3'
+  el('packages').hidden=ops.length===1&&ops[0]==='3'
 }
 el('packageSearch').oninput=showPackages
 
 function catalog(){
+  syncFilters()
+  const ops=selectedNetworks()
   showPackages()
-  el('bimExtras').hidden=!!el('network').value&&el('network').value!=='3'&&operator!==3&&selected?.op!==3
+  el('bimExtras').hidden=ops.length>0&&!ops.includes('3')&&operator!==3&&selected?.op!==3
   const list=el('catalog')
   const table=view==='table'
   for(const key of ['table','card'])el(key+'View').setAttribute('aria-pressed',String(table===(key==='table')))
@@ -465,6 +469,68 @@ el('finder').oninput=e=>{
 el('finder').onsubmit=e=>{e.preventDefault();catalog();el('results').scrollIntoView()}
 el('clear').onclick=()=>{el('finder').reset();order='cost';direction=1;catalog()}
 for(const g of [...new Set(offers.map(t=>t.g))].sort((a,b)=>a-b))el('minGB').add(new Option(g+' GB',String(g)))
+const mobileFilters = document.createElement('div')
+mobileFilters.className='mobile-filters'
+const originalFilters=el('finder').querySelector('.filters')
+originalFilters.hidden=true
+originalFilters.before(mobileFilters)
+el('network').multiple=true
+el('network').selectedIndex=-1
+function addFilterRow(id,title){
+  const select=el(id)
+  const row=document.createElement('div')
+  row.className='filter-line'
+  const heading=document.createElement('b')
+  heading.textContent=title
+  const options=document.createElement('div')
+  options.setAttribute('role','group')
+  options.setAttribute('aria-label',title)
+  options.className='filter-options '+id
+  if(id!=='network')row.append(heading)
+  row.append(options)
+  mobileFilters.append(row)
+  for(const option of select.options){
+    if(option.disabled||option.value===''||option.value==='all'||(id==='minGB'&&option.value==='0'))continue
+    const button=document.createElement('button')
+    button.type='button'
+    button.dataset.filter=id
+    button.value=option.value
+    if(id==='network'){
+      const logo=new Image()
+      logo.alt=''
+      logo.src='logos/'+slugs[option.value]+'.png'
+      button.append(logo)
+    }
+    button.append(option.text)
+    button.onclick=()=>{
+      if(id==='network')option.selected=!option.selected
+      else if(id==='sort'){
+        direction=order===option.value?-direction:['data','minutes'].includes(option.value)?-1:1
+        order=select.value=option.value
+      }else select.value=option.selected?({kind:'all',minGB:'0'}[id]||''):option.value
+      catalog()
+    }
+    options.append(button)
+  }
+}
+function syncFilters(){
+  for(const button of mobileFilters.querySelectorAll('button[data-filter]')){
+    const id=button.dataset.filter
+    const active=Array.from(el(id).selectedOptions).some(o=>o.value===button.value)
+    button.setAttribute('aria-pressed',String(active))
+    if(id==='sort')button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕'
+  }
+}
+for(const [id,title] of Object.entries({network:'Operatör',minGB:'En az internet',type:'Hat tipi',kind:'Hat işlemi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
+const limitRow=document.createElement('div')
+limitRow.className='filter-line max-cost'
+const capLabel=el('custom').parentElement
+capLabel.firstChild.textContent='Max. Aylık Bedel'
+el('custom').placeholder='TL'
+el('clear').type='button'
+limitRow.append(capLabel,el('clear'))
+mobileFilters.append(limitRow)
+addFilterRow('sort','Sıralama')
 profile()
 catalog()
 function planLabel(index){
