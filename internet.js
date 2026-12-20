@@ -5,7 +5,6 @@ const cents = id => Math.round(byId(id).valueAsNumber * 100) || 0
 const plans = []
 
 const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})
-byId('checked').textContent = 'Son fiyat kontrolü ' + checkedOn.split('-').reverse().join('.')
 
 // Only link to reviewed operator domains. Enuygun IDs and Hangi.net slugs are stable across refreshes.
 function operatorPage({logo,id,speed}) {
