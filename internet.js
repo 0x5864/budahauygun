@@ -35,10 +35,11 @@ function catalogPlan(row) {
 const coverageOperators = new Set([
   'turk-telekom','superonline','turknet','vodafone','digiturk','turksat-kablonet','millenicom'
 ])
-const speeds = [35,50,100,200,500]
-const speedLabel = speed => speed === 35 ? '35 Mbps’ye kadar' : speed + ' Mbps'
+const speeds = [35,50,100,200,500,1000]
+const speedTier = speed => Math.min(1000,Math.max(35,speed))
+const speedLabel = speed => speed === 35 ? '35 Mbps’ye kadar' : speed === 1000 ? '1000+ Mbps' : speed + ' Mbps'
 for (const row of catalog) {
-  if (row.speed > 35 && !speeds.includes(row.speed)) continue
+  if (!speeds.includes(speedTier(row.speed))) continue
   if (!coverageOperators.has(row.logo)) continue
   if (!row.until || row.until >= today) catalogPlan(row)
 }
@@ -70,7 +71,7 @@ function showOffers(compare) {
   const term = byId('term').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
   const offers = plans.filter(plan => byId('speed').validity.valid &&
-    (all || (faster ? plan.speed >= speed : Math.max(35,plan.speed) === speed)) &&
+    (all || (faster ? plan.speed >= speed : speedTier(plan.speed) === speed)) &&
     (!providers.length || providers.includes(plan.provider)) &&
     (!type || type === plan.type) && (!gift || gift === String(plan.gift)) &&
     (!audience || audience === String(plan.individual ?? true)) && (!term || term === plan.term))
