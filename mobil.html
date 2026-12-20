@@ -140,7 +140,7 @@ button:disabled{opacity:.55;cursor:default}
 #packageList details{border-top:1px solid var(--line);padding:6px 0}
 #packageList a{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
 #packageList b{color:var(--blue);text-align:right;flex:0 0 30%}
-</style><link rel="stylesheet" href="guide.min.css"><link rel="stylesheet" href="motion.min.css">
+</style><link rel="stylesheet" href="guide.min.css?v=mobile-cards-1"><link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
 <body class="mobile-plans" id="top">
@@ -380,7 +380,7 @@ function catalog(){
   showPackages()
   el('bimExtras').hidden=!!el('network').value&&el('network').value!=='3'&&operator!==3&&selected?.op!==3
   const list=el('catalog')
-  const table=(view|| (mobile.matches?'card':'table'))==='table'
+  const table=view==='table'
   for(const key of ['table','card'])el(key+'View').setAttribute('aria-pressed',String(table===(key==='table')))
   const rows=sorted(),show=currentBill()!==null
   const valid=el('finder').checkValidity()&&el('bill').checkValidity()
@@ -397,7 +397,15 @@ function catalog(){
     const price='<b>'+t.p+' TL</b><small>/ '+period(t)+'</small>'
     const total='<b>'+money(yearly(t))+'</b><small>'+money(yearly(t)/12)+' / ay</small>'
     if(table)return '<tr data-id="'+t.id+'"><td>'+check+'</td><td>'+op+'</td><td>'+name+'</td><td><b>'+t.g+' GB</b></td><td>'+t.minutes+'</td><td>'+price+'</td><td>'+total+'</td><td>'+money(unitPrice(t))+'</td>'+(show?'<td>'+saving(t)+'</td>':'')+'</tr>'
-    return '<div class="offer" data-id="'+t.id+'"><div class="row"><b>'+op+'</b>'+check+'</div><div>'+name+'</div><div class="row"><b>'+t.g+' GB</b><span>'+t.minutes+' dk'+(t.sms?' · '+t.sms+' SMS':'')+'</span></div><div class="row"><div>'+price+'</div><div>'+total+'</div></div>'+(show?saving(t):'')+'<div class="row"><small>'+access(t)+'</small><a href="'+href(t)+'">Detaylar ↗</a></div></div>'
+    return `<article class="offer" data-id="${t.id}">
+      <div class="mobile-brand">${op}<small>${typeOf(t)}</small>${check}</div>
+      <a class="campaign" href="${href(t)}">${t.name}</a>
+      <strong>${t.p} TL<small>/${period(t)}</small></strong>
+      <div class="allowance">${t.g} GB · ${t.minutes} dk${t.sms?' · '+t.sms+' SMS':''}</div>
+      <div class="conditions">${termOf(t)} · ${access(t)}${t.eligibility?' · '+t.eligibility:''}</div>
+      <div class="estimate">Aylık ort. ${money(yearly(t)/12)}${show?' · '+saving(t):''}</div>
+      <a class="inspect" href="${href(t)}">İncele ↗</a>
+    </article>`
   }).join('')
   list.innerHTML=table?'<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Seç</th>'+heads+'</tr></thead><tbody>'+content+'</tbody></table></div>':content
   sync()
