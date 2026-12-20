@@ -142,6 +142,7 @@ function showOffers(compare) {
     const term = plan.term === 'unknown' ? 'Taahhüt belirsiz' : plan.months ?
       plan.months + ' ay taahhüt' : plan.term === 'free' ? 'Taahhütsüz' : ''
     const specs = document.createElement('p')
+    if (plan.speed) specs.className = "has-speed"
     specs.textContent = [plan.speed && plan.speed + ' Mbps',term,
       plan.individual === false && 'Kurumsal',plan.gift && 'Modem hediyeli'].filter(Boolean).join(' · ')
     const price = document.createElement('strong')
