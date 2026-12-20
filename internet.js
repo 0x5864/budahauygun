@@ -30,7 +30,7 @@ function catalogPlan(row) {
     total += Math.round(row.extra * 100)
     note += ' İlk yıl ek ücretleri dahil (' + money(row.extra * 100) + ').'
   }
-  plans.push({...row,term,total,note:note + warning})
+  plans.push({...row,term,total,disputed:Boolean(warning || mismatch),note:note + warning})
 }
 const coverageOperators = new Set([
   'turk-telekom','superonline','turknet','vodafone','digiturk','turksat-kablonet','millenicom'
@@ -123,51 +123,27 @@ function showOffers(compare) {
   for (const plan of visible) {
     const card = document.createElement('article')
     const total = plan.total + exit
-    const identity = document.createElement('div')
-    identity.className = 'identity'
-    if (plan.logo) {
-      const image = new Image()
-      image.alt = ''
-      image.className = plan.logo
-      image.onerror = () => image.remove()
-      image.src = 'logos/internet/' + plan.logo + '.png'
-      identity.append(image)
-    }
-    identity.append(plan.provider || plan.name)
-    const termText = plan.term === 'year' ? '12 ay' : plan.term === 'unknown' ? 'Belirsiz' :
-      plan.term === 'free' ? 'Yok' : plan.term ? plan.term + ' ay' : '—'
-    if (plan.type) {
-      const type = document.createElement('small')
-      type.textContent = plan.type
-      identity.append(type)
-    }
-    const name = document.createElement('h3')
-    name.textContent = plan.provider ? plan.name : 'Kendi teklifin'
-    card.append(identity,name)
-    for (const [title,value] of [['Hız',plan.speed ? plan.speed + ' Mbps' : '—'],
-      ['Taahhüt',termText],['Aylık ortalama',money(total/12)]]) {
-      const cell = document.createElement('div')
-      const caption = document.createElement('small')
-      caption.textContent = title
-      const amount = document.createElement('b')
-      amount.textContent = value
-      cell.append(caption,amount)
-      card.append(cell)
-    }
-    const details = document.createElement('div')
-    details.className = 'payment'
-    const title = document.createElement('strong')
-    title.textContent = 'Ödeme planı'
-    const note = document.createElement('p')
-    note.textContent = [plan.gift && 'Modem hediyeli',
-      plan.note,exit && 'Cayma bedeli ' + money(exit) + ' dahil.'].filter(Boolean).join(' · ')
-    details.append(title,note)
-    if (plan.individual === false) name.textContent += ' · Kurumsal'
-    const annual = document.createElement('p')
-    annual.textContent = 'İlk yıl toplamı ' + money(total)
-    if (compare) annual.textContent += total === bill ? ' · Aynı maliyet' :
+    const title = document.createElement('h3')
+    title.textContent = [plan.provider,plan.name].filter(Boolean).join(' · ')
+    const term = plan.term === 'unknown' ? 'Taahhüt belirsiz' : plan.months ?
+      plan.months + ' ay taahhüt' : plan.term === 'free' ? 'Taahhütsüz' : ''
+    const specs = document.createElement('p')
+    specs.textContent = [plan.speed && plan.speed + ' Mbps',plan.type,term,
+      plan.individual === false && 'Kurumsal',plan.gift && 'Modem hediyeli'].filter(Boolean).join(' · ')
+    const price = document.createElement('strong')
+    price.textContent = money(total/12).replace(/,00$/, '')
+    const unit = document.createElement('small')
+    unit.textContent = '/ay'
+    price.append(unit)
+    price.title = 'Aylık ortalama'
+    const payment = document.createElement('p')
+    payment.className = 'payment'
+    const schedule = plan.periods?.length > 1 || plan.extra || plan.disputed ? plan.note : ''
+    payment.textContent = [schedule,exit && 'Cayma bedeli ' + money(exit) + ' dahil.',
+      'İlk yıl ' + money(total).replace(/,00$/, '')].filter(Boolean).join(' · ')
+    if (compare) payment.textContent += total === bill ? ' · Aynı maliyet' :
       ' · ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet')
-    card.append(annual,details)
+    card.append(title,price,specs,payment)
     list.append(card)
   }
 }
