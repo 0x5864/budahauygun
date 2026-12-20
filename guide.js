@@ -46,7 +46,6 @@ function count(){
  el('liveCount').textContent=n+' uygun tarife'+(all.length&&!n?' · En düşük ortalama '+money(Math.ceil(cost(all[0])/12)):'')
 }
 function draw(){
- root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
  if(step===5)return results()
  panel.innerHTML=`<b>Adım ${step+1} / 5</b><progress aria-label="İlerleme" value="${step+1}" max="5"></progress><h2>${questions[step]}</h2>${form()}<div class="foot"><button data-action="back">${step?'← Geri':'Sıfırla'}</button><span role="status" id="liveCount"></span><button class="primary" data-action="next">${step===4?'Önerileri gör':'Devam'} →</button></div>`
  count()
@@ -101,7 +100,6 @@ root.onclick=async e=>{
   try{await navigator.clipboard.writeText(status.dataset.link);status.textContent='Bağlantı kopyalandı. Fatura bilgilerin paylaşılmadı.'}catch{status.textContent=status.dataset.link}
   return
  }
- if(b.dataset.mode){mode=b.dataset.mode;step=0;state=defaults()}
  if(key){
   if(Array.isArray(state[key]))state[key]=state[key].includes(value)?state[key].filter(x=>x!==value):[...state[key],value]
   else state[key]=value
@@ -131,7 +129,6 @@ root.onclick=async e=>{
 }
 if(shared.length){
  state.kind=Object.hasOwn(kinds,params.get('hat'))?params.get('hat'):'all'
- el('modes').hidden=true
  panel.innerHTML='<h2>Paylaşılan tarifeler</h2><div class="picks">'+shared.map(t=>card(t,'Tarife detayı')).join('')+'</div><a href="./">Kendi tarifeni bul →</a>'
  }else{
  draw()
