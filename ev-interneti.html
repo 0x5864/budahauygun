@@ -6,37 +6,29 @@
 <meta name="theme-color" content="#f4efe9">
 <title>Ev interneti karşılaştırma · BuDahaUygun</title>
 <link rel="stylesheet" href="home.min.css">
-<link rel="stylesheet" href="internet.min.css?v=inspect-1">
+<link rel="stylesheet" href="internet.min.css?v=compact-tools-1">
 <script defer src="internet-catalog.js?v=prices-3"></script>
-<script defer src="internet.js?v=inspect-1"></script>
+<script defer src="internet.js?v=compact-tools-1"></script>
 <link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
 <body class="broadband">
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
-<a href="./">← Ana sayfa</a></header>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#155784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
+</header>
 <main>
-<div class="speed-entry"><small>Ev interneti</small><a href="hiz-testi.html">⚡ İnternet hız testi →</a></div>
+<small>Ev interneti</small>
 <h1>Aynı hız için fazla mı ödüyorum?</h1>
 <div id="provider" role="group" aria-label="Servis sağlayıcıları"></div>
 <div class="filter-row"><strong id="speed-title">Hız</strong><div id="gauges" role="group" aria-labelledby="speed-title"></div></div>
 <div class="filters">
 <div class="filter-row"><strong id="type-title">Bağlantı türü</strong><div class="boxes" role="group" id="type" aria-labelledby="type-title"><label><input type="checkbox" value="Fiber">Fiber</label><label><input type="checkbox" value="VDSL">VDSL</label><label><input type="checkbox" value="ADSL">ADSL</label></div></div>
 <div class="filter-row"><strong id="term-title">Taahhüt</strong><div class="boxes" role="group" id="term" aria-labelledby="term-title"><label><input type="checkbox" value="committed">Taahhütlü</label><label><input type="checkbox" value="free">Taahhütsüz</label></div></div>
+<div class="budget"><label for="bill">Max. Aylık Bedel</label><input id="bill" type="number" inputmode="decimal" min="0" step=".01" placeholder="TL"><button id="clear" type="button">Filtreleri temizle</button></div>
 </div>
-<form>
-<div class="limits">
-<label>Aylık internet bedelin (TL)<input id="bill" type="number" step=".01" min=".01" max="999999" required placeholder="Örn. 850"></label>
-<label><input id="limit" type="checkbox">Bu tutarı aşanları gizle</label>
-<button>Karşılaştır →</button>
-<button id="clear" type="button">Filtreleri temizle</button>
-</div>
-<details><summary>Cayma bedeli veya kendi teklifini ekle</summary>
-<label>Geçişte ödeyeceğin tek seferlik cayma bedeli (TL)<input id="exit" type="number" min="0" max="999999" step=".01" placeholder="0"></label>
-<label>Aynı hızdaki teklifin aylık ortalaması (TL)<input id="custom" type="number" min=".01" max="999999" step=".01" placeholder="İsteğe bağlı"></label></details>
-</form>
-<p><a href="altyapi-sorgulama.html" target="_blank" rel="noopener">Adresimde hangi altyapı var? ↗</a></p>
-<section aria-live="polite" id="result"></section>
+<nav class="speed-entry" aria-label="İnternet araçları">
+<a href="altyapi-sorgulama.html" target="_blank" rel="noopener">Adresimde hangi altyapı var? ↗</a>
+<a href="hiz-testi.html">İnternet hız testi →</a>
+</nav>
 <p class="notice">Kartlardaki aylık fiyat ilk yılın ortalamasıdır. İlk yıl tahminlerine yalnızca belirtilen ek ücretler dahildir. Kurumsal teklifler de listelenir. 12 ayı aşan taahhütlerde sonraki aylar toplama dahil değildir.</p>
 
 <section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
@@ -47,5 +39,5 @@
 </div>
 <div id="offers"></div></section>
 <p><span id="checked"></span> · Kaynaklar <a href="https://www.enuygunfinans.com/internet-baglantilari/tarife-karsilastir/">Enuygun Finans</a>, Netspeed ve <a href="https://hangi.net/tarifeler/">Hangi.net</a>. Fiyatlar günlük kontrol edilir. Hızlar ilan edilen üst sınırlardır. Adres uygunluğunu ve ek ücretleri sağlayıcıdan doğrula.</p>
-<details><summary>Yıllık fark nasıl hesaplanıyor?</summary><p>Mevcut faturanı 12 ile çarpıp teklifin ilk yıl maliyetini çıkarıyoruz. Dönemsel fiyatlar, belirtilen ek ücretler ve girdiğin cayma bedeli hesaba katılır. Mevcut faturan ve taahhütsüz fiyatlar için belirtilen dönemler dışında zam varsaymıyoruz. Kendi teklifine tüm ek giderleri dahil et. Kendi teklifini girdiğinde firma, bağlantı, taahhüt, paket ve modem filtreleri temizlenir.</p></details>
+<details><summary>Aylık ortalama nasıl hesaplanıyor?</summary><p>İlk 12 ayın ücretlerini ve belirtilen ek masrafları toplayıp 12’ye bölüyoruz. Aylık bedel filtresi bu ortalamayı kullanır.</p></details>
 </main></body></html>

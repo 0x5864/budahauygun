@@ -1,5 +1,4 @@
 const byId = id => document.getElementById(id)
-const form = document.querySelector('form')
 const currency = new Intl.NumberFormat('tr-TR', {style:'currency', currency:'TRY'})
 const money = cents => currency.format(cents / 100)
 const cents = id => Math.round(byId(id).valueAsNumber * 100) || 0
@@ -104,9 +103,9 @@ for (const [index,speed] of speeds.entries()) {
   button.value = speed
   button.setAttribute('aria-label',speedLabel(speed))
   const angle = [10,25,55,90,130,165][index]
-  const color = ['#342154','#51317f','#673995','#943baa','#c33785','#dc3057'][index]
+  const color = '#ffffff'
   button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 64 36" fill="none" stroke-linecap="round">
-    <path id="arc-${speed}" d="M5 31 A27 27 0 0 1 59 31" stroke="var(--arc,#dfe7ed)" stroke-width="4" pathLength="180"/>
+    <path id="arc-${speed}" d="M5 31 A27 27 0 0 1 59 31" stroke="var(--arc,#77a6c5)" stroke-width="4" pathLength="180"/>
     <use href="#arc-${speed}" stroke-dasharray="${angle} 180" style="--arc:${color}"/>
     <path d="M32 31H6" transform="rotate(${angle} 32 31)" stroke="${color}" stroke-width="3"/>
     <circle cx="32" cy="31" r="3.5" fill="${color}"/>
@@ -131,41 +130,28 @@ for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => 
   byId('provider').append(label)
 }
 
-function showOffers(compare) {
+function refresh() {
   const selectedSpeeds = speeds.filter(speed => activeSpeeds.has(speed))
   for (const button of gauges.children) {
     button.setAttribute('aria-pressed',String(activeSpeeds.has(Number(button.value))))
   }
   const selections = Object.fromEntries(['provider','type','term'].map(id => [id,
     [...byId(id).querySelectorAll(':checked')].map(input => input.value)]))
-  const restricted = Object.values(selections).some(values => values.length)
   const matches = (key,value) => !selections[key].length || selections[key].includes(String(value))
-  const capped = byId('limit').checked && byId('bill').validity.valid
-  const exit = byId('exit').validity.valid ? cents('exit') : 0
+  const bill = byId('bill')
+  const capped = bill.value !== ''
   const offers = plans.filter(plan =>
     (!activeSpeeds.size || activeSpeeds.has(speedTier(plan.speed))) &&
     matches('provider',plan.provider) && matches('type',plan.type) && matches('term',plan.term === 'unknown' ? 'unknown' : plan.months ? 'committed' : 'free'))
-  if (!restricted && byId('custom').validity.valid && cents('custom')) {
-    offers.push({speed:selectedSpeeds.length === 1 ? selectedSpeeds[0] : null, name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
-  }
   const limit = capped ? cents('bill') : Infinity
-  const visible = offers.filter(plan => Math.round((plan.total + exit)/12) <= limit)
+  const visible = offers.filter(plan => bill.validity.valid && Math.round(plan.total/12) <= limit)
   visible.sort((a,b) => a.total - b.total)
-  const result = byId('result')
-  result.textContent = ''
   byId('heading').textContent = (selectedSpeeds.length ? selectedSpeeds.map(speedLabel).join(', ') : 'Tüm hızlar') + ' · ' + visible.length + ' teklif'
   const list = byId('offers')
   list.replaceChildren()
   if (!visible.length) {
-    list.textContent = restricted || capped ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
+    list.textContent = bill.validity.valid ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Sıfır veya daha büyük bir TL tutarı gir.'
     return
-  }
-  const bill = cents('bill') * 12
-  if (compare) {
-    const diff = bill - visible[0].total - exit
-    result.textContent = diff === 0 ? 'En ucuz teklifle ilk yıl maliyetin aynı.' :
-      (diff > 0 ? 'En ucuz teklifle' : 'Mevcut paketinde') + ' ilk yıl ' + money(Math.abs(diff)) +
-      ' daha az ödersin. Aylık ortalama fark ' + money(Math.abs(diff)/12) + '.'
   }
   if (sortKey === 'price' && descending) visible.reverse()
   if (sortKey === 'speed') visible.sort((a,b) => {
@@ -174,7 +160,7 @@ function showOffers(compare) {
   })
   for (const plan of visible) {
     const card = document.createElement('article')
-    const total = plan.total + exit
+    const total = plan.total
     const title = document.createElement('h3')
     if (plan.logo) {
       const logo = new Image()
@@ -206,9 +192,7 @@ function showOffers(compare) {
     const payment = document.createElement('p')
     payment.className = 'payment'
     const schedule = plan.periods?.length > 1 || plan.extra || plan.disputed ? plan.note : ''
-    const notes = [schedule,exit && 'Cayma bedeli ' + money(exit) + ' dahil.']
-    if (compare) notes.push(total === bill ? 'Aynı maliyet' :
-      'İlk yıl ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet'))
+    const notes = [schedule]
     const detail = operatorPage(plan)
     const url = detail || providerLists[plan.logo]
     if (url && !detail) notes.push('Operatörün paket listesi')
@@ -226,11 +210,6 @@ function showOffers(compare) {
     list.append(card)
   }
 }
-let submitted = false
-function refresh() {
-  showOffers(submitted && form.matches(':valid'))
-}
-form.oninput = refresh
 const filters = document.querySelector('.filters')
 filters.oninput = event => {
   const group = event.target.closest('#type, #term')
@@ -268,18 +247,11 @@ updateSort()
 byId('clear').onclick = () => {
   clearOptions()
   activeSpeeds.clear()
-  byId('limit').checked = false
+  byId('bill').value = ''
   sortKey = 'price'
   descending = false
   updateSort()
   refresh()
-}
-byId('custom').oninput = clearOptions
-form.onsubmit = event => {
-  event.preventDefault()
-  submitted = true
-  refresh()
-  if (matchMedia('(max-width:700px)').matches) byId('heading').scrollIntoView({block:'nearest'})
 }
 const operator = new URLSearchParams(location.search).get('operator')
 const selected = plans.find(plan => plan.logo === operator)
