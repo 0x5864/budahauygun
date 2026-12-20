@@ -44,9 +44,27 @@ for (const row of catalog) {
   if (!row.until || row.until >= today) catalogPlan(row)
 }
 
-for (const speed of speeds) {
-  byId('speed').add(new Option(speedLabel(speed),speed,false,speed === 100))
-  byId('scope').add(new Option(speedLabel(speed),String(speed)))
+let activeSpeed = 100
+const gauges = byId('gauges')
+for (const [index,speed] of speeds.entries()) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.value = speed
+  button.setAttribute('aria-label',speedLabel(speed))
+  const angle = [10,25,55,90,130,165][index]
+  const color = ['#342154','#51317f','#673995','#943baa','#c33785','#dc3057'][index]
+  button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 64 36" fill="none" stroke-linecap="round">
+    <path id="arc-${speed}" d="M5 31 A27 27 0 0 1 59 31" stroke="var(--arc,#dfe7ed)" stroke-width="4" pathLength="180"/>
+    <use href="#arc-${speed}" stroke-dasharray="${angle} 180" style="--arc:${color}"/>
+    <path d="M32 31H6" transform="rotate(${angle} 32 31)" stroke="${color}" stroke-width="3"/>
+    <circle cx="32" cy="31" r="3.5" fill="${color}"/>
+  </svg><b>${speed === 1000 ? '1.000+' : speed}</b><span>${speed === 35 ? 'Mbps’ye kadar' : 'Mbps'}</span>`
+  button.onclick = () => {
+    activeSpeed = activeSpeed === speed ? null : speed
+    button.scrollIntoView({block:'nearest',inline:'nearest'})
+    refresh()
+  }
+  gauges.append(button)
 }
 for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => a.localeCompare(b,'tr'))) {
   const label = document.createElement('label')
@@ -58,8 +76,10 @@ for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => 
 }
 
 function showOffers(compare) {
-  const all = byId('scope').value === 'all'
-  const faster = byId('scope').value === 'up'
+  const speed = activeSpeed
+  for (const button of gauges.children) {
+    button.setAttribute('aria-pressed',String(Number(button.value) === speed))
+  }
   const providers = [...document.querySelectorAll('#provider :checked')].map(input => input.value)
   const type = byId('type').value
   const audience = byId('audience').value
@@ -67,15 +87,14 @@ function showOffers(compare) {
   const restricted = providers.length || type || audience || gift
   const budget = byId('budget')
   const sort = byId('sort').value
-  const speed = Number(byId('speed').value)
   const term = byId('term').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
-  const offers = plans.filter(plan => byId('speed').validity.valid &&
-    (all || (faster ? plan.speed >= speed : speedTier(plan.speed) === speed)) &&
+  const offers = plans.filter(plan =>
+    (!speed || speedTier(plan.speed) === speed) &&
     (!providers.length || providers.includes(plan.provider)) &&
     (!type || type === plan.type) && (!gift || gift === String(plan.gift)) &&
     (!audience || audience === String(plan.individual ?? true)) && (!term || term === plan.term))
-  if (!restricted && !term && byId('custom').validity.valid && cents('custom') && byId('speed').validity.valid) {
+  if (!restricted && !term && byId('custom').validity.valid && cents('custom')) {
     offers.push({speed, name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
   }
   const limit = budget.value ? cents('budget') : Infinity
@@ -83,7 +102,7 @@ function showOffers(compare) {
   visible.sort((a,b) => a.total - b.total)
   const result = byId('result')
   result.textContent = ''
-  byId('heading').textContent = byId('speed').validity.valid ? (all ? 'Tüm hızlar · ' : (faster ? speed + ' Mbps ve üstü' : speedLabel(speed)) + ' · ') + visible.length + ' teklif' : 'Paket hızını gir'
+  byId('heading').textContent = (speed ? speedLabel(speed) : 'Tüm hızlar') + ' · ' + visible.length + ' teklif'
   const list = byId('offers')
   list.replaceChildren()
   if (!budget.validity.valid) {
@@ -121,7 +140,7 @@ function showOffers(compare) {
     const termText = plan.term === 'year' ? '12 ay' : plan.term === 'unknown' ? 'Belirsiz' :
       plan.term === 'free' ? 'Yok' : plan.term ? plan.term + ' ay' : '—'
     card.append(identity)
-    for (const [title,value] of [['Hız',plan.speed + ' Mbps'],['Limit',plan.limit || '—'],
+    for (const [title,value] of [['Hız',plan.speed ? plan.speed + ' Mbps' : '—'],['Limit',plan.limit || '—'],
       ['Taahhüt',termText],['Aylık ortalama',money(total/12)]]) {
       const cell = document.createElement('div')
       const caption = document.createElement('small')
@@ -165,13 +184,7 @@ let submitted = false
 function refresh() {
   showOffers(submitted && form.matches(':valid'))
 }
-form.oninput = event => {
-  if (event.target.id === 'speed') byId('scope').value = ''
-  refresh()
-}
-byId('scope').oninput = event => {
-  if (Number(event.target.value)) byId('speed').value = event.target.value
-}
+form.oninput = refresh
 const filters = document.querySelector('.filters')
 filters.oninput = refresh
 byId('sort').onchange = refresh
@@ -203,7 +216,7 @@ form.onsubmit = event => {
 const operator = new URLSearchParams(location.search).get('operator')
 const selected = plans.find(plan => plan.logo === operator)
 if (selected) {
-  byId('scope').value = 'all'
+  activeSpeed = null
   for (const field of byId('provider').querySelectorAll('input')) {
     field.checked = field.value === selected.provider
   }

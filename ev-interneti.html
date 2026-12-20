@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f4efe9">
 <title>Ev interneti karşılaştırma · BuDahaUygun</title>
 <link rel="stylesheet" href="home.min.css">
-<link rel="stylesheet" href="internet.min.css?v=prices-3">
+<link rel="stylesheet" href="internet.min.css?v=gauges-1">
 <script defer src="internet-catalog.js?v=prices-3"></script>
-<script defer src="internet.js?v=speed-6"></script>
+<script defer src="internet.js?v=gauges-1"></script>
 <link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
@@ -18,10 +18,9 @@
 <main>
 <small>Ev interneti</small>
 <h1>Aynı hız için fazla mı ödüyorum?</h1>
-<p>Paket hızını seç, teklifleri gör. Faturanı girerek yıllık farkı hesapla.</p>
+<div id="gauges" role="group" aria-label="Paket hızı"></div>
 <p><a href="altyapi-sorgulama.html" target="_blank" rel="noopener">Adresimde hangi altyapı var? ↗</a></p>
 <form>
-<label>Paket hızı<select id="speed" required></select></label>
 <label>Aylık internet bedelin (TL)<input id="bill" type="number" step=".01" min=".01" max="999999" required placeholder="Örn. 850"></label>
 <button>Karşılaştır →</button>
 <details><summary>Cayma bedeli veya kendi teklifini ekle</summary>
@@ -35,7 +34,6 @@
 <button id="clear" type="button">Filtreleri temizle</button>
 <div class="filters">
 <label>Aylık üst sınır (TL)<input id="budget" type="number" min="0" step="any" placeholder="Sınırsız"></label>
-<label>Hız<select id="scope"><option value="">Paket hızım</option><option value="up">Bu hız ve üstü</option><option value="all">Tüm hızlar</option></select></label>
 <label>Bağlantı türü<select id="type"><option value="">Tümü</option><option>Fiber</option><option>VDSL</option><option>ADSL</option></select></label>
 <fieldset id="provider"><legend>Sağlayıcı</legend></fieldset>
 <label>Taahhüt<select id="term" aria-label="Taahhüt süresi"><option value="">Tüm teklifler</option><option value="free">Taahhütsüz</option><option value="year">12 ay taahhüt</option><option value="14">14 ay</option><option value="15">15 ay</option><option value="18">18 ay</option><option value="24">24 ay</option><option value="unknown">Belirsiz</option></select></label>
