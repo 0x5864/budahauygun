@@ -1,0 +1,29 @@
+body{background:#f7f9fb;color:#14213a}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+a{color:#007885;font-weight:700}
+main{max-width:740px;padding:38px 0 72px}
+.bolt{width:52px;height:52px;padding:12px;border-radius:16px;background:#dbf7fa;color:#0095a6}
+h1{font-size:clamp(24px,4vw,30px);margin:10px auto}
+p,li{max-width:none;font-size:16px;line-height:1.6;color:#506077;text-wrap:pretty;margin:6px 0 14px}
+section{margin:26px auto 32px;padding:30px;background:white;border-radius:18px;border:1px solid #e2e7ed;box-shadow:0 3px 8px #1624440c}
+#dial{width:min(100%,316px);display:block;margin:auto;overflow:visible}
+#dial text{text-anchor:middle;font-size:12px;fill:#61728b;font-variant-numeric:tabular-nums}
+#dial #value{font-size:36px;fill:#14213a;font-weight:800;letter-spacing:-1px}
+#needle{transform-origin:170px 170px;transition:transform .25s}
+#arc{stroke-dasharray:0 100;transition:stroke-dasharray .25s}
+#status{font-size:15px;font-weight:600;margin:12px 0;min-height:22px}
+button{display:block;width:100%;border:0;border-radius:12px;padding:16px;color:white;background:#008c9d;cursor:pointer;font-family:inherit;font-size:17px;font-weight:700}
+button:hover{background:#006f80}
+button:disabled{opacity:.7}
+small{display:block;margin-top:13px;color:#56647a}
+#results:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:18px;color:#53647b;font-size:14px}
+output{display:block;color:#14213a;font-weight:750;font-size:clamp(14px,3vw,20px)}
+article{text-align:left}
+h2{font-size:18px;margin:24px 0 6px;letter-spacing:-.02em}
+ul{padding-left:20px}
+li{margin-bottom:6px}
+details{border-bottom:1px solid #dce3eb;padding:14px 0}
+summary{font-weight:650;cursor:pointer}
+@media(max-width:540px){main{padding-top:22px}section{padding:20px 12px}.brand{font-size:17px}.brand svg{width:28px}header{font-size:13px}h1{text-align:center}p,li{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#arc,#needle{transition:none}}
+article b{font-size:inherit}

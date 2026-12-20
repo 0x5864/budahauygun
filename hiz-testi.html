@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head><style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İnternet hız testi · BuDahaUygun</title>
+<link rel="stylesheet" href="home.min.css">
+<link rel="stylesheet" href="hiz-testi.min.css">
+<script defer src="hiz-testi.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
+<a href="ev-interneti.html?v=test-1">← Ev interneti</a></header>
+<main>
+<svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 3 14h8l-1 8 11-13h-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+<h1>Ücretsiz internet hız testi</h1>
+<p>İndirme ve yükleme hızını, bağlantının ne kadar sürede yanıt verdiğini tarayıcından ölç.</p>
+<section aria-label="Hız ölçer">
+<svg id="dial" viewBox="0 0 340 188" aria-hidden="true">
+<path d="M18 170a152 152 0 0 1 304 0" stroke="#e5e9ef" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path id="arc" d="M18 170a152 152 0 0 1 304 0" stroke="#009bac" stroke-width="16" fill="none" stroke-linecap="round" pathLength="100"/>
+<g id="ticks"></g>
+<g id="needle"><path d="M170 170H54" stroke="#273c89" stroke-width="5" stroke-linecap="round"/></g>
+<circle cx="170" cy="170" r="9" fill="#273c89"/>
+<rect x="101" y="82" width="138" height="65" rx="26" fill="white"/>
+<text id="value" x="170" y="119">0,0</text><text id="unit" x="170" y="139">Mbps</text>
+</svg>
+<div id="status" role="status"></div>
+<div id="results" hidden>
+<div>İndirme<output id="down">—</output></div>
+<div>Yükleme<output id="up">—</output></div>
+<div>Ping<output id="ping">—</output></div>
+</div>
+<button id="start" type="button">Testi başlat</button>
+<small>Test Cloudflare üzerinden çalışır. 64 MB’a kadar test verisi aktarılır. Mobil kotandan düşebilir.</small>
+</section>
+<article>
+<h2>Hızını nasıl ölçüyoruz?</h2>
+<p>Önce kısa isteklerle yanıt süresini ölçüyoruz. Ardından dört paralel bağlantıda test verisi indirip yüklüyoruz. İlk küçük aktarım bağlantıyı hazırlıyor. Sonraki turlarda aktarılan veri miktarını geçen süreye bölüyoruz. Cihazındaki dosyalara erişmiyoruz.</p>
+<h2>Sonuçlar ne anlama geliyor?</h2>
+<ul><li><b>İndirme</b> video izlerken veya dosya indirirken cihazına gelen verinin hızıdır.</li>
+<li><b>Yükleme</b> görüntülü görüşmede veya dosya gönderirken dışarıya aktardığın verinin hızıdır.</li>
+<li><b>Ping</b> bir isteğin sunucuya gidip yanıtının dönmesi için geçen süredir. Düşük değer daha hızlı yanıt demektir.</li></ul>
+<h2>Hızın beklediğinden düşük mü?</h2>
+<p>İndirmeleri duraklatıp modeme yakın bir yerde tekrar dene. Mümkünse Ethernet kablosuyla da ölç. Sonuç, bu cihaz ile test sunucusu arasındaki anlık bağlantıyı gösterir. Özellikle çok hızlı hatlarda kısa testler paket hızının altında kalabilir.</p>
+<a href="ev-interneti.html?v=test-1">Ev interneti tarifelerini karşılaştır →</a>
+<h2>Sık sorulan sorular</h2>
+<details><summary>Testi hangi koşullarda tekrarlamalıyım?</summary><p>Aynı cihazı kullanarak günün farklı saatlerinde ölçüm yap. Test sırasında bu sekmeyi açık tut ve ağı kullanan diğer uygulamaları kapat.</p></details>
+<details><summary>Ping neden değişiyor?</summary><p>Sunucu uzaklığı, kablosuz sinyal ve ağ yoğunluğu yanıt süresini etkiler. Burada tarayıcı üzerinden ölçülen HTTP yanıt süresini görürsün. Oyun sunucusundaki değer farklı olabilir.</p></details>
+<details><summary>Paket hızına ulaşamıyorsam ne yapmalıyım?</summary><p>Kablolu bağlantıda da sonuç sürekli düşükse ölçüm saatlerini ve değerleri kaydedip sağlayıcından hat kontrolü iste.</p></details>
+<details><summary>Mbps ile MB/s arasındaki fark nedir?</summary><p>Bir bayt sekiz bittir. 80 Mbps bağlantı, aktarım kayıpları hesaba katılmadığında saniyede 10 MB veri taşır.</p></details>
+</article>
+</main></body></html>
