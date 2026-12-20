@@ -88,7 +88,7 @@ function showOffers(compare) {
     [...byId(id).querySelectorAll(':checked')].map(input => input.value)]))
   const restricted = Object.values(selections).some(values => values.length)
   const matches = (key,value) => !selections[key].length || selections[key].includes(String(value))
-  const budget = byId('budget')
+  const capped = byId('limit').checked && byId('bill').validity.valid
   const sort = byId('sort').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
   const offers = plans.filter(plan =>
@@ -98,7 +98,7 @@ function showOffers(compare) {
   if (!restricted && byId('custom').validity.valid && cents('custom')) {
     offers.push({speed:selectedSpeeds.length === 1 ? selectedSpeeds[0] : null, name:'Eklediğin teklif', total:cents('custom') * 12, note:'Girdiğin aylık ortalamaya göre.'})
   }
-  const limit = budget.value ? cents('budget') : Infinity
+  const limit = capped ? cents('bill') : Infinity
   const visible = offers.filter(plan => Math.round((plan.total + exit)/12) <= limit)
   visible.sort((a,b) => a.total - b.total)
   const result = byId('result')
@@ -106,12 +106,8 @@ function showOffers(compare) {
   byId('heading').textContent = (selectedSpeeds.length ? selectedSpeeds.map(speedLabel).join(', ') : 'Tüm hızlar') + ' · ' + visible.length + ' teklif'
   const list = byId('offers')
   list.replaceChildren()
-  if (!budget.validity.valid) {
-    list.textContent = 'Aylık üst sınır için sıfır veya pozitif bir tutar gir.'
-    return
-  }
   if (!visible.length) {
-    list.textContent = restricted || budget.value ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
+    list.textContent = restricted || capped ? 'Bu filtrelere uygun teklif yok. Filtreleri temizleyerek tekrar dene.' : 'Bu hızda kayıtlı teklif yok. Yukarıdan kendi teklifini ekleyebilirsin.'
     return
   }
   const bill = cents('bill') * 12
@@ -196,7 +192,7 @@ byId('sort').onchange = refresh
 byId('clear').onclick = () => {
   clearOptions()
   activeSpeeds.clear()
-  byId('budget').value = ''
+  byId('limit').checked = false
   byId('sort').value = ''
   refresh()
 }

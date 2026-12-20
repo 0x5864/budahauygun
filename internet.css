@@ -4,7 +4,7 @@ small,summary,article a{color:#145784;font-weight:700}
 h1{max-width:none;margin:6px 0 12px}
 p{margin:0 0 20px;max-width:none;font-size:16px}
 form,article{padding:24px;background:#f8f4ee;border-radius:22px;box-shadow:-4px -4px 9px #fffdf5cc,5px 6px 12px #80664138}
-form{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+form{display:grid;grid-template-columns:1fr;gap:16px;align-items:end}
 label{font-size:15px;font-weight:600}
 input,button{font:inherit;color:inherit;border:1px solid #dcd8d1;border-radius:13px;padding:13px;width:100%;margin-top:6px}
 button{background:linear-gradient(160deg,#327eb6,#11416c);color:white;font-weight:bold;border:none}
@@ -35,9 +35,9 @@ main{max-width:1120px}
 .filter-row strong{flex:0 0 125px;font-size:14px}
 .boxes{display:flex;gap:8px;overflow-x:auto;padding:4px;scroll-snap-type:x proximity}
 .boxes label{flex:0 0 124px}
-.limits{justify-content:space-between;flex-wrap:wrap;margin:10px 0 18px}
+.limits{justify-content:space-between;flex-wrap:wrap;margin:0}
 .limits label{flex-wrap:wrap}
-.limits #budget{width:140px;margin:0}
+.limits #bill{width:140px;margin:0}
 @media(max-width:700px){.filter-row{display:block;margin-bottom:8px}.boxes label{flex-basis:115px}.boxes{margin:0 -4px}}
 .filters input[type=number],.tools select{display:block;width:100%;padding:9px;height:42px;margin-top:6px;background:white;color:#102d49;font-weight:500}
 .tools,.tools h2{margin:0 0 12px}
@@ -81,9 +81,14 @@ article>a{font-size:13px;padding:10px 4px}
 #provider{margin:0 -3px 12px}
 #gauges,#provider{display:grid;grid-template-columns:repeat(7,minmax(148px,1fr));gap:8px;overflow-x:auto;padding:4px 3px 10px;scroll-snap-type:x proximity}
 :is(#provider,.boxes) label{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:1.2}
-#gauges button,:is(#provider,.boxes) label{border-radius:13px;background:white;border:1px solid #d8e0e5;padding:10px 6px;min-height:64px;cursor:pointer;scroll-snap-align:start}
+#gauges button,:is(#provider,.boxes) label{border-radius:13px;background:white;border:1px solid #d8e0e5;padding:10px 6px;height:64px;cursor:pointer;scroll-snap-align:start}
 #provider img{width:52px;height:34px;object-fit:contain}
 :is(#provider,.boxes) input{position:absolute;width:1px;height:1px;opacity:0;margin:0;padding:0}
 :is(#provider,.boxes) label:hover{border-color:#5286ae}
 :is(#provider,.boxes) label:has(:checked){background:#e8f4ff;color:#11416c;border-color:#145784;box-shadow:inset 0 0 0 1px #145784}
 :is(#provider,.boxes) label:has(:focus-visible){outline:2px solid #145784;outline-offset:1px}
+.broadband form{margin:16px 0}
+.limits button,.limits input{width:auto;margin:0}
+.limits input[type=checkbox]{width:18px;height:18px;accent-color:#145784}
+.limits #bill{background:white}
+@media(max-width:700px){.limits label{width:100%}.limits #bill{flex:1;min-width:100px}}
