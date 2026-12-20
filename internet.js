@@ -8,6 +8,58 @@ const plans = []
 const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'})
 byId('checked').textContent = 'Son fiyat kontrolü ' + checkedOn.split('-').reverse().join('.')
 
+// Only link to reviewed operator domains. Enuygun IDs and Hangi.net slugs are stable across refreshes.
+function operatorPage({logo,id,speed}) {
+  const tt = 'https://bireysel.turktelekom.com.tr/evde-internet/yeni-musteri-kampanyalari/'
+  const so = 'https://www.superonline.net/ev-interneti/'
+  const cable = 'https://www.turksatkablo.com.tr/tumkampanyalar-detay.aspx?q='
+  switch (logo) {
+    case 'turk-telekom':
+      if (id >= 110 && id <= 116) return tt + 'onlinea-ozel-efsane-indirim-kampanyasi-' + speed + 'mbps'
+      if (id >= 235 && id <= 241) return tt + 'onlineda-12-ay-avantaj-kampanyasi-' + speed + '-mbps'
+      if (id >= 132 && id <= 138) return 'https://kurumsal.turktelekom.com.tr/iste-internet/yeni-musteri-kampanyalari/tekno-is-yerim-kampanyasi-' + speed + (speed === 500 ? 'mbps' : '-mbps')
+      break
+    case 'millenicom': {
+      const slug = {130:'tek-fiyat-100',189:'fibermill-200',245:'fibermill-1000',246:'tek-fiyat-taahhutlu-100'}[id] ||
+        (/^ml-tek-fiyat-(taahhutlu-)?(16|35)$/.test(id) && id.slice(3))
+      if (slug) return 'https://www.milleni.com.tr/eviniz-icin/basvuru/internet/' + slug
+      break
+    }
+    case 'superonline':
+      if ([14,158,20,22,23,200].includes(id)) return so + 'adsl-vdsl-internet/taahhutsuz-yalin-' +
+        (speed <= 16 ? 'adsl' : 'vdsl') + '-hiz-keyfi/' + speed + '-mbps-ye-kadar'
+      if ([242,243].includes(id)) return so + 'fiber-internet/onlinea-ozel-fiber-hizlari-kampanyasi'
+      if (id === 244) return so + 'fiber-internet/2-ay-ucretsiz-fiber-1000-mbps-hiz-firsati-kampanyasi/1000-mbps'
+      if (id === 'so-kablo-100') return so + 'kablo-internet/taahhutsuz-kablo-internet-hiz-keyfi/100-mbps-ye-kadar'
+      if (String(id).startsWith('so-taahhutsuz-')) return so + 'fiber-internet/taahhutsuz-fiberde-super-teklif/' + speed + '-mbps-ye-kadar'
+      if (String(id).startsWith('so-ultrafiber-')) return 'https://www.superonline.net/kampanya/ultrafiber/'
+      break
+    case 'turksat-kablonet':
+      if (id === 'kn-fiber-net-35') return 'https://www.turksatkablo.com.tr/TK-Detay%2C1077%2Ckampanyadetayi'
+      if (id === 109) return cable + 'aWQ9MTk2NCZiaW5hX2lkPSZkYWlyZV9ubz0mQkJLPSZzZWJla2VUdXJ1SWQ9JmFkcmVzPQ%3D%3D-HuLqErarwOs%3D'
+      if (id === 201) return cable + 'aWQ9MTk2NyZiaW5hX2lkPSZkYWlyZV9ubz0mQkJLPSZzZWJla2VUdXJ1SWQ9JmFkcmVzPQ%3D%3D-qjO3uuhxRzo%3D'
+      if (id >= 206 && id <= 213) return cable + 'aWQ9MTk1NiZiaW5hX2lkPSZkYWlyZV9ubz0mQkJLPSZzZWJla2VUdXJ1SWQ9JmFkcmVzPQ%3D%3D-wad%2F31jS21I%3D'
+      break
+    case 'turknet':
+      if ([88,247].includes(id)) return 'https://www.turk.net/gigafiber'
+      break
+    case 'digiturk':
+      if (id === 214) return 'https://www.digiturk.com.tr/paket-detayi/kutusuz-tv-ve-internet-paketleri/internetli-eglencenin-ve-avrupanin-yildizi-paketi-kutusuz-faturali-taahhutlu'
+      if (id === 222) return 'https://www.digiturk.com.tr/paket-detayi/tv-ve-internet-paketleri/internetli-eglencenin-ve-avrupanin-yildizi-paketi-faturali-taahhutlu'
+      break
+  }
+}
+
+const providerLists = {
+  'turk-telekom':'https://bireysel.turktelekom.com.tr/evde-internet/yeni-musteri-kampanyalari/tum-yeni-musteri-kampanyalari',
+  'turksat-kablonet':'https://www.turksatkablo.com.tr/tumkampanyalar.aspx',
+  superonline:'https://www.superonline.net/ev-interneti/tum-kampanyalar',
+  millenicom:'https://www.milleni.com.tr/eviniz-icin',
+  vodafone:'https://www.vodafone.com.tr/net/fiber-internet',
+  turknet:'https://www.turk.net/tarifelerimiz',
+  digiturk:'https://www.digiturk.com.tr/tv-ve-internet-paketleri'
+}
+
 function catalogPlan(row) {
   const conflict = row.months && row.name.includes('Taahhütsüz')
   const term = conflict ? 'unknown' : row.months === 12 ? 'year' : String(row.months || 'free')
@@ -154,11 +206,23 @@ function showOffers(compare) {
     const payment = document.createElement('p')
     payment.className = 'payment'
     const schedule = plan.periods?.length > 1 || plan.extra || plan.disputed ? plan.note : ''
-    payment.textContent = [schedule,exit && 'Cayma bedeli ' + money(exit) + ' dahil.',
-      'İlk yıl ' + money(total).replace(/,00$/, '')].filter(Boolean).join(' · ')
-    if (compare) payment.textContent += total === bill ? ' · Aynı maliyet' :
-      ' · ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet')
+    const notes = [schedule,exit && 'Cayma bedeli ' + money(exit) + ' dahil.']
+    if (compare) notes.push(total === bill ? 'Aynı maliyet' :
+      'İlk yıl ' + money(Math.abs(total-bill)) + (total < bill ? ' tasarruf' : ' ek maliyet'))
+    const detail = operatorPage(plan)
+    const url = detail || providerLists[plan.logo]
+    if (url && !detail) notes.push('Operatörün paket listesi')
+    payment.textContent = notes.filter(Boolean).join(' · ')
     card.append(title,campaign,price,specs,payment)
+    if (url) {
+      const link = document.createElement('a')
+      link.href = url
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.textContent = 'İncele ↗'
+      link.setAttribute('aria-label',plan.provider + ' ' + (detail ? plan.name : 'paketleri') + ' incele')
+      card.append(link)
+    }
     list.append(card)
   }
 }
