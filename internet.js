@@ -35,15 +35,17 @@ function catalogPlan(row) {
 const coverageOperators = new Set([
   'turk-telekom','superonline','turknet','vodafone','digiturk','turksat-kablonet','millenicom'
 ])
+const speeds = [35,50,100,200,500]
+const speedLabel = speed => speed === 35 ? '35 Mbps’ye kadar' : speed + ' Mbps'
 for (const row of catalog) {
+  if (row.speed > 35 && !speeds.includes(row.speed)) continue
   if (!coverageOperators.has(row.logo)) continue
   if (!row.until || row.until >= today) catalogPlan(row)
 }
 
-const speeds = [...new Set(plans.map(plan => plan.speed))].sort((a,b) => a-b)
 for (const speed of speeds) {
-  byId('speed').add(new Option(speed + ' Mbps',speed,false,speed === 100))
-  byId('scope').add(new Option(speed + ' Mbps',String(speed)))
+  byId('speed').add(new Option(speedLabel(speed),speed,false,speed === 100))
+  byId('scope').add(new Option(speedLabel(speed),String(speed)))
 }
 for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => a.localeCompare(b,'tr'))) {
   const label = document.createElement('label')
@@ -68,7 +70,7 @@ function showOffers(compare) {
   const term = byId('term').value
   const exit = byId('exit').validity.valid ? cents('exit') : 0
   const offers = plans.filter(plan => byId('speed').validity.valid &&
-    (all || (faster ? plan.speed >= speed : plan.speed === speed)) &&
+    (all || (faster ? plan.speed >= speed : Math.max(35,plan.speed) === speed)) &&
     (!providers.length || providers.includes(plan.provider)) &&
     (!type || type === plan.type) && (!gift || gift === String(plan.gift)) &&
     (!audience || audience === String(plan.individual ?? true)) && (!term || term === plan.term))
@@ -80,7 +82,7 @@ function showOffers(compare) {
   visible.sort((a,b) => a.total - b.total)
   const result = byId('result')
   result.textContent = ''
-  byId('heading').textContent = byId('speed').validity.valid ? (all ? 'Tüm hızlar · ' : speed + (faster ? ' Mbps ve üstü · ' : ' Mbps · ')) + visible.length + ' teklif' : 'Paket hızını gir'
+  byId('heading').textContent = byId('speed').validity.valid ? (all ? 'Tüm hızlar · ' : (faster ? speed + ' Mbps ve üstü' : speedLabel(speed)) + ' · ') + visible.length + ' teklif' : 'Paket hızını gir'
   const list = byId('offers')
   list.replaceChildren()
   if (!budget.validity.valid) {
