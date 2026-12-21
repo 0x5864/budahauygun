@@ -234,7 +234,7 @@ function profile(){
     const t=selected
     const kind=t.existing?'stay':params.get('islem')==='new'?'new':'port'
     el('kind').value=kind
-    el('minGB').value=t.g
+    el('minGB').value=hiddenGB.has(+t.g)?'0':t.g
     html+='<p>'+typeOf(t)+' · '+termOf(t)+' · '+t.minutes+' dk'+(t.sms?' · '+t.sms+' SMS':'')+'</p><p>'+t.condition+'</p><strong>'+t.p+' TL / '+period(t)+'</strong><p>'+ (t.pre?payments(t)+' paket':'12 ay')+' + '+money(charge(kind))+' ek ücret = '+money(yearly(t))+' yıllık tahmin ('+(kind==='new'?'yeni hat':t.existing?'mevcut hat':'numara taşıma')+', 2026 ücretleri sabit).</p><p>Son kontrol '+t.date+' · '+sourceLink(t.source)+' · <a href="?operator='+slugs[i]+'">'+name+' sayfası</a></p><h3>Fiyat geçmişi</h3><p>'+(t.history||[t]).map(h=>h.date+' · '+h.p+' TL / '+period(t)).join('<br>')+'</p><button id="compareDetail">Hesaplayıcıya ekle ↓</button>'
   }else{
     el('kind').value='all'
@@ -423,6 +423,8 @@ originalFilters.hidden=true
 originalFilters.before(mobileFilters)
 el('network').multiple=true
 el('network').selectedIndex=-1
+const hiddenGB=new Set([2,3,4,6,9,12,15,18,24,25,60,80,90])
+const hiddenMinutes=new Set([500,1250,1500,3000])
 function addFilterRow(id,title,container=mobileFilters){
   const select=el(id)
   const row=document.createElement('div')
@@ -437,6 +439,8 @@ function addFilterRow(id,title,container=mobileFilters){
   row.append(options)
   container.append(row)
   for(const option of select.options){
+    if(id==='minGB'&&hiddenGB.has(+option.value))continue
+    if(id==='mins'&&hiddenMinutes.has(+option.value))continue
     if(option.disabled||option.value===''||option.value==='all'||(id==='minGB'&&option.value==='0'))continue
     const button=document.createElement('button')
     button.type='button'
