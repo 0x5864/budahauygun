@@ -148,6 +148,9 @@ button:disabled{opacity:.55;cursor:default}
 #savings .savingFields,#savings ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;padding:0;margin:16px 0;list-style:none}
 #savings label{display:grid;gap:6px;font-weight:600;font-size:14px}
 #savings input{box-sizing:border-box;width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid #85999e;background:white;font-size:16px;color:#102d49}
+#timingResult:not(:empty){background:#e3eff6;color:#103c5b;border-radius:14px;padding:18px;margin:16px 0;line-height:1.5}
+#timingResult strong{font-size:20px}
+#savings h3{font-size:17px;margin:18px 0 0}
 #savingResults{margin:14px 0;font-weight:650}
 #savings li{padding:16px;background:#f1f5f6;border-radius:14px;font-size:14px;overflow-wrap:anywhere}
 #savings li:first-child{background:#e3eff6}
@@ -169,7 +172,7 @@ header{gap:6px}
 <body class="mobile-plans" id="top">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
 <details id="mobileTools"><summary>Araçlar <span aria-hidden="true">⌄</span></summary>
-<div><a href="cayma-bedeli-hesaplama.html">Cayma bedeli hesapla</a><a href="#savings">Tasarruf hesapla</a></div></details>
+<div><a href="cayma-bedeli-hesaplama.html?v=timing-1">Cayma bedeli hesapla</a><a href="#savings">Tasarruf hesapla</a></div></details>
 <script>
 {
  const toolsMenu=document.getElementById('mobileTools')
@@ -196,13 +199,17 @@ header{gap:6px}
 <small>Yıllık tahmine telsiz kullanım ücreti dahildir. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
 <section id="savings" aria-labelledby="savingTitle">
-<h2 id="savingTitle">Yılda ne kadar tasarruf edebilirsin?</h2>
+<h2 id="savingTitle">Şimdi mi geçmeli, beklemeli mi?</h2>
 <p>Yukarıdan hat işlemini ve ihtiyacın olan en az internet ve konuşma miktarını seç. Yıllık giderini azaltabilecek en fazla üç seçeneği karşılaştır.</p>
 <div class="savingFields">
 <label>Şu an ayda ödediğin (TL)<input id="currentBill" type="number" min="0.01" max="99999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Örn. 750"></label>
-<label>Tek seferlik geçiş gideri (TL)<input id="switchFee" type="number" min="0" max="999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Yoksa 0"></label>
+<label>Taahhüdün bitmesine kalan ay<input id="monthsLeft" type="number" min="0" max="120" step="1" inputmode="numeric" autocomplete="off" placeholder="Örn. 4"></label>
+<label>Bugünkü cayma bedeli (TL)<input id="switchFee" type="number" min="0" max="999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Yoksa 0"></label>
+<label>Diğer geçiş giderleri (TL)<input id="commonFee" type="number" min="0" max="999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Yoksa 0"></label>
 </div>
-<p>Telsiz kullanım ücreti dahil, cihaz taksiti hariç aylık ortalamanı gir. Geçiş giderine varsa cayma bedelini ekle. Boş bırakırsan 0 TL kabul edilir. <a href="cayma-bedeli-hesaplama.html">Cayma bedelini hesapla</a></p>
+<p>Telsiz kullanım ücreti dahil, cihaz taksiti hariç aylık ortalamanı gir. Kalan ayı girersen bugün geçmeyi taahhüt sonunda geçmekle karşılaştırırız. Cayma bedeli yalnızca bugün, diğer geçiş giderleri iki durumda da sayılır. Boş giderler 0 TL kabul edilir. <a href="cayma-bedeli-hesaplama.html?v=timing-1">Cayma bedelini hesapla</a></p>
+<div id="timingResult" aria-live="polite"></div>
+<h3>Bugün geçersen ilk yıl</h3>
 <div id="savingResults" aria-live="polite" aria-atomic="true"></div>
 <small>Bugünkü tutarların 12 ay değişmediğini ve eski hattın giderinin sona erdiğini varsayıyoruz. Yeni hat ücretleri otomatik eklenir. Haklar paket dönemi içindir. <a href="hakkimizda.html">Hesaplama yöntemi</a></small>
 </section>
@@ -381,19 +388,57 @@ function showPackages(){
 }
 el('packageSearch').oninput=showPackages
 
+function timingFor(t,kind,monthly,months,exit,common){
+  const count=t.pre?Math.ceil(365*months/(12*(t.days||30))):months
+  const shared=common+(kind==='new'?fees.newLine:0)
+  const now=count*Math.round(t.p*100)+Math.round(fees.annual*months/12)+exit+shared
+  const wait=monthly*months+shared
+  return {t,count,now,wait,difference:wait-now}
+}
+function canRecommend(t){
+  return !t.closed&&!/^ptt-(parlayan|sade)-/.test(t.id)
+}
+function renderTiming(rows,kind,monthly,months,exit,common){
+  const box=el('timingResult')
+  if(!months){
+    box.textContent='Taahhüdün bitmişse bekleme süresi yok. Yıllık karşılaştırmayı aşağıda görebilirsin.'
+    return
+  }
+  const choices=rows.filter(canRecommend).map(t=>timingFor(t,kind,monthly,months,exit,common))
+    .sort((a,b)=>a.now-b.now||b.t.g-a.t.g)
+  if(!choices.length)return
+  const {t,count,now,wait,difference}=choices[0]
+  const title=document.createElement('strong')
+  title.textContent=difference===0?'İki seçenek eşit':(difference>0?'Şimdi geçmek':'Beklemek')+' '+money(Math.abs(difference))+' daha ucuz'
+  const info=document.createElement('p')
+  info.textContent=company(t)+' · '+t.name+' · '+t.g+' GB · '+months+' aylık karşılaştırma'
+  const costs=document.createElement('div')
+  costs.textContent='Şimdi geçersen '+money(now)+' · Beklersen '+money(wait)
+  const note=document.createElement('p')
+  note.textContent=(el('switchFee').value===''?'Cayma bedeli girilmedi, 0 TL varsayıldı. ':'')+'En düşük dönem maliyeti için '+count+' × '+money(t.p*100)+' ve döneme düşen telsiz ücreti hesaba katıldı. '+(t.pre?'365 günlük yıl üzerinden tam paket alımları sayıldı. Son paket dönem sonunu aşabilir. ':'')+'Her iki seçenekte de aynı tarifeye geçeceğini varsayıyoruz. Teklifin o tarihte süreceği garanti değil.'
+  const link=document.createElement('a')
+  link.href=externalHref(t)
+  link.target='_blank'
+  link.rel='noopener noreferrer'
+  link.textContent='Teklifi kontrol et ↗'
+  box.append(title,info,costs,note,link)
+}
 function savingsFor(rows,kind,bill,extra){
   const annual=bill*12
-  return rows.filter(t=>!t.closed&&!/^ptt-(parlayan|sade)-/.test(t.id))
+  return rows.filter(canRecommend)
     .map(t=>({t,total:annualCost(t,kind)+extra}))
     .filter(item=>item.total<annual)
     .sort((a,b)=>a.total-b.total||b.t.g-a.t.g)
     .slice(0,3)
 }
 function showSavings(rows){
+  el('timingResult').replaceChildren()
+  const left=el('monthsLeft'),common=el('commonFee')
   const output=el('savingResults'),bill=el('currentBill'),fee=el('switchFee')
   const kind=el('kind').value
   const message=text=>{output.textContent=text}
-  if(!bill.validity.valid||!fee.validity.valid)return message('Aylık tutar pozitif, geçiş gideri sıfır veya üzerinde olmalı. En fazla iki ondalık basamak kullan.')
+  if(!left.validity.valid)return message('Kalan ayı 0 ile 120 arasında tam sayı olarak gir.')
+  if(!common.validity.valid||!bill.validity.valid||!fee.validity.valid)return message('Aylık tutar pozitif, geçiş gideri sıfır veya üzerinde olmalı. En fazla iki ondalık basamak kullan.')
   if(!bill.value)return message('Aylık tutarını girdiğinde hesaplama otomatik başlar.')
   if(!el('finder').checkValidity())return message('Önce bütçe filtresini kontrol et.')
   if(kind==='all')return message('Yukarıdan numara taşıma, yeni hat veya mevcut hat seç.')
@@ -401,7 +446,11 @@ function showSavings(rows){
   if(kind==='stay'&&!el('currentLine').value)return message('Şu anki hat türünü seç.')
   if(!+el('minGB').value&&!+el('mins').value)return message('En az internet veya konuşma ihtiyacını seç.')
   const monthly=Math.round(bill.valueAsNumber*100)
-  const extra=fee.value?Math.round(fee.valueAsNumber*100):0
+  const exit=fee.value?Math.round(fee.valueAsNumber*100):0
+  const shared=common.value?Math.round(common.valueAsNumber*100):0
+  if(left.value==='0'&&exit)return message('Taahhüt bittiyse cayma bedelini sıfırla veya kalan ayı düzelt.')
+  const extra=exit+shared
+  if(left.value!=='')renderTiming(rows,kind,monthly,left.valueAsNumber,exit,shared)
   const best=savingsFor(rows,kind,monthly,extra)
   if(!best.length)return message(rows.length?'Bu seçimlerle daha düşük maliyetli bir öneri bulunamadı.':'Filtrelere uyan tarife bulunamadı.')
   message('Mevcut yıllık giderin '+money(monthly*12)+' · Geçiş giderin '+money(extra))
@@ -424,7 +473,7 @@ function showSavings(rows){
   }
   output.append(list)
 }
-for(const id of ['currentBill','switchFee'])el(id).oninput=()=>showSavings(sorted())
+for(const id of ['currentBill','switchFee','commonFee','monthsLeft'])el(id).oninput=()=>showSavings(sorted())
 function catalog(){
   syncFilters()
   showPackages()
@@ -506,7 +555,7 @@ el('finder').oninput=e=>{
   catalog()
 }
 el('finder').onsubmit=e=>{e.preventDefault();catalog();el('results').scrollIntoView()}
-el('clear').onclick=()=>{el('finder').reset();el('currentBill').value=el('switchFee').value='';order='price';direction=1;catalog()}
+el('clear').onclick=()=>{el('finder').reset();el('currentBill').value=el('switchFee').value=el('commonFee').value=el('monthsLeft').value='';order='price';direction=1;catalog()}
 for(const g of [...new Set(offers.map(t=>t.g))].sort((a,b)=>a-b))el('minGB').add(new Option(g+' GB',String(g)))
 const mobileFilters = document.createElement('div')
 mobileFilters.className='mobile-filters'
@@ -608,9 +657,12 @@ if(!selected&&operator<0&&params.has('liste')){
 if(location.hash==='#savings'){
   try{
     const amount=sessionStorage.getItem('bdu:exitFee')
+    const remaining=sessionStorage.getItem('bdu:monthsLeft')
+    sessionStorage.removeItem('bdu:monthsLeft')
     sessionStorage.removeItem('bdu:exitFee')
     if(amount!==null && /^\d{1,6}\.\d{2}$/.test(amount)){
       el('switchFee').value=amount
+      if(remaining!==null&&/^\d{1,3}$/.test(remaining)&&Number(remaining)<=120)el('monthsLeft').value=remaining
       showSavings(sorted())
     }
   }catch{}
