@@ -27,7 +27,7 @@
 <div class="row"><span>Kullanılan indirim ve faydalar</span><b id="benefits">—</b></div>
 <div class="row"><span>Kalan ödemeler</span><b id="balance">—</b></div>
 <p id="detail">Tutarlar cihazında hesaplanır.</p>
-<button id="apply" hidden>Tasarruf hesabına aktar →</button></aside></div>
+<button id="apply" hidden>Bedeli ve kalan ayı aktar →</button></aside></div>
 <footer><h2>Hesap nasıl yapılıyor?</h2>
 <p>Aylık fiyat farkını kullandığın ay sayısıyla çarpıp varsa ek faydaları ekliyoruz. Ardından kalan ayların indirimli ücretleriyle karşılaştırıyoruz. Örneğin 800 TL yerine 500 TL ödediğin 12 aylık tarifede 8 ay sonunda indirim 2.400 TL, kalan ödeme 2.000 TL olur. Tahmini üst sınır 2.000 TL’dir.</p>
 <p>Taahhütnamendeki aynı döneme ait vergiler dahil fiyatları kullan. Bu tahmin sabit ücretli, tam aylık tarifeler içindir. Kısmi aylar, değişken fiyatlar ve özel fesih koşulları sonucu değiştirebilir. Son fatura ve ayrı cihaz borçları dahil değildir. Kesin tutarı operatöründen öğren.</p>
@@ -73,8 +73,9 @@ form.onsubmit=e=>{
 id('apply').onclick=()=>{
   if(current===null)return
   try{
+    sessionStorage.setItem('bdu:monthsLeft',String(Number(form.elements.term.value)-Number(form.elements.used.value)))
     sessionStorage.setItem('bdu:exitFee',(current/100).toFixed(2))
-    location.href='mobil.html?v=exit-1#savings'
+    location.href='mobil.html?v=timing-1#savings'
   }catch{id('detail').textContent='Otomatik aktarım kapalı. Tutarı mobil sayfasındaki geçiş giderine yazabilirsin.'}
 }
 </script></body></html>
