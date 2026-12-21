@@ -1,4 +1,4 @@
-const checkedOn = "2026-12-20"
+const checkedOn = "2026-12-21"
 const catalog = [
   {"id":88,"provider":"TurkNet","logo":"turknet","name":"1.000 Mbps İnternet GigaFiber","speed":1000,"type":"Fiber","months":null,"individual":true,"gift":false,"price":949.9,"periods":[],"url":"https://www.enuygunfinans.com/internet-baglantilari/turknet/1-000-mbps-internet-turknet-gigafiber/","until":"2027-03-31","limit":"Limitsiz"},
   {"id":110,"provider":"Türk Telekom","logo":"turk-telekom","name":"Online’a Özel Efsane İndirim Kampanyası 16 Mbps","speed":16,"type":"Fiber","months":18,"individual":true,"gift":false,"price":640,"periods":[[6,640],[12,1280]],"url":"https://www.enuygunfinans.com/internet-baglantilari/turk-telekom/online-ozel-efsane-indirim-kampanyasi-16-mbps/","until":"2026-12-31","limit":"Limitsiz"},
