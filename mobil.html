@@ -161,6 +161,7 @@ button:disabled{opacity:.55;cursor:default}
 <option value="29">29–64</option>
 <option value="65">65+</option>
 </select></label>
+<label>Şu anki hat türün<select id="currentLine"><option value="">Belirtmedim</option><option value="post">Faturalı</option><option value="pre">Faturasız</option><option value="rahat">Turkcell Rahat</option></select></label>
 <label>Mevcut operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Yıllık tahmine telsiz kullanım ücreti dahildir. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
@@ -193,7 +194,16 @@ const termOf=t=>t.months?'Taahhütlü':'Taahhütsüz'
 const period=t=>t.pre?(t.days||30)+' gün':'ay'
 const payments=t=>t.pre?Math.ceil(365/(t.days||30)):12
 const qty=v=>v==='Sınırsız'?Infinity:v
-const access=t=>t.existing?'Mevcut hat':'Yeni hat / taşıma'
+function requiredLine(t){
+  if(!t.existing)return ''
+  if(t.op===0&&!t.pre)return 'rahat'
+  return t.pre?'pre':'post'
+}
+function access(t){
+  if(/^ptt-(parlayan|sade)-/.test(t.id))return 'Mevcut Pttcell faturasız · Paket geçişini doğrula'
+  if(t.existing)return {pre:'Mevcut faturasız hat',post:'Mevcut faturalı hat',rahat:'Mevcut Turkcell Rahat'}[requiredLine(t)]
+  return t.id.startsWith('tt-essiz-')?'Yeni hat / taşıma · İlk 90 gün':'Yeni hat / taşıma'
+}
 const sourceLink=url=>'<a href="'+url+'" target="_blank" rel="noopener">Bilgi kaynağı ↗</a>'
 const charge=kind=>fees.annual+(kind==='new'?fees.newLine:0)
 const annualCost=(t,kind)=>t.p*100*payments(t)+charge(t.existing?'stay':kind)
@@ -253,6 +263,8 @@ function matchesAge(rule,band){
 function fits(t,get){
   if(!matchesAge(t.eligibility,get('ageBand')))return false
   const kind=get('kind'),cur=get('current')
+  if(kind==='port'&&cur==='')return false
+  if(kind==='stay'&&(cur===''||get('currentLine')!==requiredLine(t)))return false
   if(kind!=='all'&&t.existing!==(kind==='stay'))return false
   if(cur!==''&&((kind==='port'&&t.op===+cur)||(kind==='stay'&&t.op!==+cur)))return false
   const cap=get('custom')||get('budget')
@@ -334,7 +346,13 @@ function catalog(){
   const valid=el('finder').checkValidity()
   put('count',valid?'Karşılaştırmak için en fazla 4 tarife seç. (Toplam '+rows.length+' tarife)':'Tutarı kontrol et')
   put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'')
-  el('explain').hidden=valid&&rows.length>0
+  const kind=el('kind').value
+  const hint=kind==='stay'&&(!el('current').value||!el('currentLine').value)
+    ?'Mevcut hat teklifleri için operatörünü ve şu anki hat türünü seç.'
+    :kind==='port'&&!el('current').value?'Numara taşıma teklifleri için mevcut operatörünü seç.'
+    :kind==='all'?'Tüm işlemler gösteriliyor. Sana uygun teklifleri görmek için hat işlemini seç.':''
+  if(valid&&hint)put('explain',hint)
+  el('explain').hidden=valid&&rows.length>0&&!hint
   list.className='cardsMode'
   list.replaceChildren()
   if(!valid||!rows.length){sync();return}
@@ -452,6 +470,9 @@ function addFilterRow(id,title,container=mobileFilters){
 }
 function syncFilters(){
   const showCurrent=['port','stay'].includes(el('kind').value)
+  const staying=el('kind').value==='stay'
+  mobileFilters.querySelector('.currentLine').parentElement.hidden=!staying
+  if(!staying)el('currentLine').value=''
   currentOptions.parentElement.hidden=!showCurrent
   if(!showCurrent)el('current').value=''
   else currentOptions.scrollLeft=providerOptions.scrollLeft
@@ -462,7 +483,7 @@ function syncFilters(){
     if(id==='sort')button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕'
   }
 }
-for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',ageBand:'Hattı kullanacak kişinin yaşı',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
+for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',currentLine:'Şu anki hat türün',ageBand:'Hattı kullanacak kişinin yaşı',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
 const providerOptions=mobileFilters.querySelector('.network')
 const currentOptions=mobileFilters.querySelector('.current')
 for(const [source,target] of [[providerOptions,currentOptions],[currentOptions,providerOptions]]){
