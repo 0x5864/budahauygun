@@ -129,6 +129,81 @@ for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => 
   byId('provider').append(label)
 }
 
+
+const pickedPlans = new Set()
+const tray = byId('tray'), matrix = byId('matrix')
+function updatePicking(){
+  const count = pickedPlans.size
+  tray.hidden = !count
+  document.body.classList.toggle('picking',Boolean(count))
+  byId('chosen').textContent = count + ' / 4 tarife seçildi'
+  byId('compare').disabled = count < 2
+  const drop = byId('drop')
+  drop.replaceChildren(new Option('Seçilen tarifeyi çıkar',''))
+  for(const p of pickedPlans) drop.add(new Option(p.provider+' · '+p.name,String(plans.indexOf(p))))
+  for(const input of document.querySelectorAll('#offers .pick input')){
+    const selected = pickedPlans.has(plans[Number(input.value)])
+    input.checked = selected
+    input.disabled = !selected && count >= 4
+    input.closest('article').classList.toggle('picked',selected)
+  }
+}
+function togglePick(plan, checked){
+  if(checked && pickedPlans.size < 4) pickedPlans.add(plan)
+  else if(!checked) pickedPlans.delete(plan)
+  updatePicking()
+}
+byId('drop').onchange = e => {if(e.target.value !== '') togglePick(plans[Number(e.target.value)],false)}
+byId('empty').onclick = () => {pickedPlans.clear();updatePicking()}
+byId('dismiss').onclick = () => matrix.close()
+function renderMatrix(){
+  const selected = [...pickedPlans]
+  const table = document.createElement('table')
+  const head = table.createTHead().insertRow()
+  function cell(row, value, heading=false, best=false){
+    const el = document.createElement(heading?'th':'td')
+    el.textContent = value
+    if(heading) el.scope = row === head?'col':'row'
+    if(best) el.className = 'best'
+    row.append(el)
+    return el
+  }
+  cell(head,'Özellik',true)
+  for(const p of selected){
+    const th = cell(head,p.provider+' · '+p.name,true)
+    const remove = document.createElement('button')
+    remove.type='button';remove.textContent='Çıkar'
+    remove.setAttribute('aria-label',p.provider+' '+p.name+' tarifesini çıkar')
+    remove.onclick=()=>{togglePick(p,false);if(pickedPlans.size<2)matrix.close();else renderMatrix()}
+    th.append(document.createElement('br'),remove)
+  }
+  const body=table.createTBody()
+  const rows=[
+    ['Aylık ortalama',p=>money(p.total/12),p=>p.total,'min'],
+    ['İlk 12 ay toplamı',p=>money(p.total),p=>p.total,'min'],
+    ['İndirme hızı',p=>p.speed+' Mbps',p=>p.speed,'max'],
+    ['Bağlantı türü',p=>p.type||'Belirtilmemiş'],
+    ['Taahhüt',p=>p.term==='unknown'?'Belirsiz':p.months?p.months+' ay':'Taahhütsüz'],
+    ['Müşteri türü',p=>p.individual===false?'Kurumsal':'Bireysel'],
+    ['Belirtilen ek ücret',p=>p.extra?money(p.extra*100):'Belirtilmemiş'],
+    ['Modem hediyesi',p=>p.gift?'Var':'Belirtilmemiş'],
+    ['Ödeme planı',p=>p.note]
+  ]
+  for(const [label,format,metric,direction] of rows){
+    const row=body.insertRow();cell(row,label,true)
+    const best=metric?Math[direction](...selected.map(metric)):null
+    for(const p of selected) cell(row,format(p),false,Boolean(metric&&metric(p)===best))
+  }
+  const links=body.insertRow();cell(links,'Tarifeyi incele',true)
+  for(const p of selected){
+    const td=cell(links,'');const url=operatorPage(p)||providerLists[p.logo]
+    if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='İncele ↗';td.append(a)}
+    else td.textContent='—'
+  }
+  byId('grid').replaceChildren(table)
+}
+byId('compare').onclick=()=>{if(pickedPlans.size>=2){renderMatrix();matrix.showModal()}}
+
 function refresh() {
   const selectedSpeeds = speeds.filter(speed => activeSpeeds.has(speed))
   for (const button of gauges.children) {
@@ -206,8 +281,18 @@ function refresh() {
       link.setAttribute('aria-label',plan.provider + ' ' + (detail ? plan.name : 'paketleri') + ' incele')
       card.append(link)
     }
+    const pick = document.createElement("label")
+    pick.className = "pick"
+    const checkbox = document.createElement("input")
+    checkbox.type = "checkbox"
+    checkbox.value = String(plans.indexOf(plan))
+    checkbox.setAttribute("aria-label",plan.provider+" "+plan.name+" karşılaştırmak için seç")
+    checkbox.onchange = () => togglePick(plan,checkbox.checked)
+    pick.append(checkbox,"Karşılaştır")
+    card.append(pick)
     list.append(card)
   }
+  updatePicking()
 }
 const filters = document.querySelector('.filters')
 filters.oninput = event => {
