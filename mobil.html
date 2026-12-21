@@ -182,7 +182,9 @@ button:disabled{opacity:.55;cursor:default}
 <details><summary>12 aylık maliyet nasıl hesaplanıyor?</summary><p>Paket fiyatını yıldaki ödeme sayısıyla çarpıp telsiz kullanım ücretini ekliyoruz. Yeni hat seçiminde ek vergiler de dahildir.</p></details>
 <details><summary>GB başına maliyet ne anlama geliyor?</summary><p>Paket ücretini paketteki internet miktarına bölüyoruz. Hediye interneti hesaba katmıyoruz.</p></details>
 <details><summary>Bilgilerim kaydediliyor mu?</summary><p>Tarife seçimlerin ve karşılaştırma işlemleri tarayıcında kalır.</p></details></div></section>
-</main><footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js?v=five-20261219"></script><script>
+</main>
+<nav aria-label="BuDahaUygun hakkında" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin:28px auto 100px;color:#145784;font:600 14px/1.6 system-ui"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html">Hakkımızda ve hesaplama yöntemi</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html#bildir">Hatalı fiyat bildir</a></nav>
+<footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js?v=five-20261219"></script><script>
 const el=id=>document.getElementById(id)
 const money=n=>(n/100).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL'
 const put=(id,t)=>el(id).textContent=t
