@@ -1,5 +1,5 @@
 :root{--ease:cubic-bezier(.22,1,.36,1)}
-.landing{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#fffcf5,transparent 67%),#f4efe9}
+.landing{min-height:100vh}
 .landing h1{text-wrap:balance}
 .landing em{font-style:normal;color:#175d91}
 .landing .choices>*{--accent:#dfbe80;position:relative;isolation:isolate;background:#17354c;color:#fffaf1;border-color:#25465d;box-shadow:0 14px 32px #112e441c,0 3px 6px #112e4410}

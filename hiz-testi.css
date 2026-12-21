@@ -1,4 +1,4 @@
-body{background:#f7f9fb;color:#14213a}
+body{color:#14213a}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
 a{color:#007885;font-weight:700}
 main{max-width:740px;padding:38px 0 72px}
