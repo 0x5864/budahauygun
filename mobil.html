@@ -145,7 +145,7 @@ button:disabled{opacity:.55;cursor:default}
 <div id="intro"><h1>Sana uygun <em>mobil tarifeyi bul</em></h1><p>Tarifeleri filtrele, fiyatları ve kullanım haklarını karşılaştır.</p></div><div id="profile" hidden></div>
 <section id="plans" aria-label="Tüm tarifeler"><h2>Tüm tarifeler</h2>
 <form id="finder">
-<div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
+<div class="filters"><label>Hizmet Sağlayıcı<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
 <label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">Taahhütlü</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">İnternet</option><option value="per">TL/GB</option><option value="price">Fiyat</option><option value="minutes">Dakika</option></select></label></div>
 <details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Şu anki operatörün, numara taşıma ve mevcut hat seçimlerinde dikkate alınır.</small></details>
@@ -394,7 +394,7 @@ function addFilterRow(id,title,container=mobileFilters){
   options.setAttribute('role','group')
   options.setAttribute('aria-label',title)
   options.className='filter-options '+id
-  if(id!=='network')row.append(heading)
+  row.append(heading)
   row.append(options)
   container.append(row)
   for(const option of select.options){
@@ -431,7 +431,7 @@ function syncFilters(){
     if(id==='sort')button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕'
   }
 }
-for(const [id,title] of Object.entries({network:'Operatör',minGB:'En az internet',type:'Hat tipi',kind:'Hat işlemi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
+for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
 const limitRow=document.createElement('div')
 limitRow.className='filter-line max-cost'
 const capLabel=el('custom').parentElement
