@@ -58,6 +58,26 @@ const providerLists = {
   digiturk:'https://www.digiturk.com.tr/tv-ve-internet-paketleri'
 }
 
+// Kuruş cinsinden. Eksik dönemleri ve çelişkili fiyatları tahmin etme.
+function commitmentCost(row) {
+  if(!Number.isInteger(row.months)||row.months<=0||row.disputed)return null
+  const periods=row.periods.length?row.periods:[[row.months,row.price]]
+  let remaining=row.months
+  let cost=Math.round((row.extra??0)*100)
+  for(const [months,price] of periods){
+    if(!Number.isInteger(months)||months<=0||!Number.isFinite(price)||price<0)return null
+    const used=Math.min(remaining,months)
+    cost+=used*Math.round(price*100)
+    remaining-=used
+    if(!remaining)break
+  }
+  return remaining||!Number.isSafeInteger(cost)?null:cost
+}
+function commitmentLabel(plan){
+  const cost=commitmentCost(plan)
+  if(cost===null)return plan.months||plan.disputed?'Taahhüt toplamı doğrulanamadı':'Taahhüt yok'
+  return plan.months+' ay toplamı '+money(cost)
+}
 function catalogPlan(row) {
   const conflict = row.months && row.name.includes('Taahhütsüz')
   const term = conflict ? 'unknown' : row.months === 12 ? 'year' : String(row.months || 'free')
@@ -187,6 +207,7 @@ function renderMatrix(){
     ['Müşteri türü',p=>p.individual===false?'Kurumsal':'Bireysel'],
     ['Belirtilen ek ücret',p=>p.extra?money(p.extra*100):'Belirtilmemiş'],
     ['Modem hediyesi',p=>p.gift?'Var':'Belirtilmemiş'],
+    ['Taahhüt boyunca tahmini tutar',commitmentLabel],
     ['Ödeme planı',p=>p.note]
   ]
   for(const [label,format,metric,direction] of rows){
@@ -270,7 +291,7 @@ function refresh() {
     const payment = document.createElement('p')
     payment.className = 'payment'
     const schedule = plan.periods?.length > 1 || plan.extra || plan.disputed ? plan.note : ''
-    const notes = [schedule]
+    const notes = [plan.months ? commitmentLabel(plan) : '',schedule]
     const detail = operatorPage(plan)
     const url = detail || providerLists[plan.logo]
     if (url && !detail) notes.push('Operatörün paket listesi')
