@@ -17,7 +17,6 @@
 .pick{display:block;margin:12px 0;overflow-wrap:anywhere}
 .pick:first-child{background:#e1eff9}
 .pick strong{display:block;font-size:24px;margin:12px 0 0}
-#browse{display:block;text-align:center;font-weight:700;color:var(--blue);margin:24px auto}
 #plans>h2{margin:20px 0}
 @media(max-width:710px){#assistant .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#assistant .choices button{font-size:14px;padding:12px}#assistant .foot span{width:100%;order:-1}}
 #assistant[hidden],#assistant [hidden]{display:none}
@@ -47,10 +46,10 @@
 .filter-line>b{flex:0 0 125px;font-size:14px}
 .filter-options{flex:1;overflow-x:auto;padding:4px}
 .filter-options.network{margin:0 -4px}
-#finder .filter-options button,#finder #clear,.tools .switch button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:32px;margin:0;background:white;color:#155784;border:1px solid #d8e0e5;box-shadow:none;border-radius:8px;font-size:13px;font-weight:600;padding:0 12px;white-space:nowrap;line-height:1.15}
+#finder .filter-options button,#finder #clear{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:32px;margin:0;background:white;color:#155784;border:1px solid #d8e0e5;box-shadow:none;border-radius:8px;font-size:13px;font-weight:600;padding:0 12px;white-space:nowrap;line-height:1.15}
 #finder .network button{flex:1 0 auto}
 .filter-options img{width:34px;height:20px;object-fit:contain}
-#finder .filter-options button[aria-pressed=true],.tools .switch button[aria-pressed=true]{border-color:#155784;box-shadow:inset 0 0 0 1px #155784}
+#finder .filter-options button[aria-pressed=true]{border-color:#155784;box-shadow:inset 0 0 0 1px #155784}
 .filter-options.sort button:after{content:attr(data-arrow)}
 #finder .max-cost{margin:6px 0;flex-wrap:wrap}
 #finder .max-cost label{display:flex;flex-direction:row;color:var(--ink);font-weight:650;font-size:14px;margin:0;gap:16px}

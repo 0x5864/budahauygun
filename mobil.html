@@ -135,7 +135,7 @@ button:disabled{opacity:.55;cursor:default}
 #packageList details{border-top:1px solid var(--line);padding:6px 0}
 #packageList a{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
 #packageList b{color:var(--blue);text-align:right;flex:0 0 30%}
-</style><link rel="stylesheet" href="guide.min.css?v=filter-boxes-1"><link rel="stylesheet" href="motion.min.css">
+</style><link rel="stylesheet" href="guide.min.css?v=cards-only-1"><link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
 <body class="mobile-plans" id="top">
@@ -145,7 +145,6 @@ button:disabled{opacity:.55;cursor:default}
 <div id="intro"><h1>Sana uygun <em>mobil tarifeyi bul</em></h1><p>Beş adımda tarifeni bul, yıllık maliyetini gör.</p></div><div id="profile" hidden></div>
 <section id="assistant" hidden>
 <div id="journey" tabindex="-1"></div></section>
-<a id="browse" href="#plans">Tüm tarifeleri incele ↓</a>
 <section id="plans" aria-label="Tüm tarifeler"><h2>Tüm tarifeler</h2>
 <form id="finder">
 <div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
@@ -155,15 +154,12 @@ button:disabled{opacity:.55;cursor:default}
 <small>Bütçe, yıllık tahminin aylık ortalamasına uygulanır. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
 <a id="jumpFilters" href="#finder">☰ Filtrelere dön ↑</a><div id="results" tabindex="-1">
-<div class="row tools"><div class="row"><h2 id="count" role="status"></h2><button id="clear">Filtreleri temizle</button></div>
-<div class="row controls"><label class="bill">Aylık faturam <input type="number" min="0" max="99999" step=".01" id="bill" inputmode="decimal" placeholder="TL"></label>
-<div class="switch"><button id="tableView">☷ Tablo</button><button id="cardView">▦ Kart</button></div></div></div>
+<div class="row tools"><h2 id="count" role="status"></h2><button id="clear">Filtreleri temizle</button></div>
 <p id="explain"></p><div id="catalog"></div></div>
 <details id="packages"><summary>Operatör paketleri ve kampanyalar · <span id="packageCount"></span></summary>
 <p>19.12.2026 tarihinde kontrol edilen liste fiyatları. Bu bölümde yalnızca operatör filtresi ve aşağıdaki arama geçerlidir. Kampanya, hat ve yenileme koşullarını görmek için paket adına dokun.</p>
 <input type="search" id="packageSearch" aria-label="Paketlerde ara" placeholder="Paket adı, operatör veya fiyat ara">
 <div id="packageList"></div></details>
-<div id="brands"></div>
 <div id="tray" hidden><span id="chosen" role="status"></span><select aria-label="Seçilen tarifeyi çıkar" id="drop"></select><button id="empty">Temizle</button><button id="compare">Karşılaştır →</button></div>
 <dialog id="matrix" aria-labelledby="matrixTitle"><div class="row"><h2 id="matrixTitle">Tarife karşılaştırması</h2><button id="dismiss" aria-label="Kapat">✕</button></div><p id="basis"></p><div class="scroll" id="grid"></div><small>En düşük maliyet ve en yüksek kullanım hakları maviyle işaretlenir. Haklar paket dönemi içindir. Yılda 28 günlük paketler için 14, 30 günlükler için 13 alım varsayılır.</small></dialog>
 <details class="charges"><summary>Hesaplama ve ek ücretler</summary>
@@ -223,8 +219,6 @@ const href=t=>'?tarife='+t.id+'&islem='+el('kind').value
 
 networks.forEach((name,i)=>{
   for(const id of ['current','network'])el(id).add(new Option(name,String(i)))
-  const n=offers.filter(t=>t.op===i).length
-  el('brands').innerHTML+='<a href="?operator='+slugs[i]+'">'+name+'<small>'+(n?n+' tarife':'Kontrol bekliyor')+'</small></a>'
 })
 el('feeLink').href=fees.url
 function profile(){
@@ -262,17 +256,11 @@ function pick(i,t){
   el('calc').scrollIntoView()
   el('plan'+i).focus({preventScroll:true})
 }
-const mobile=matchMedia('(max-width: 760px)')
-let view=null, order='cost', direction=1
+let order='cost', direction=1
 const chosen=new Map()
 const company=t=>networks[t.op]
 const label=t=>company(t)+' '+t.name+' '+t.g+' GB · '+termOf(t)
 const unitPrice=t=>t.p*100/t.g
-const currentBill=()=>el('bill').value!==''&&el('bill').checkValidity()?cents('bill')*12:null
-function saving(t){
-  const delta=currentBill()-yearly(t)
-  return delta===0?'Eşit':'<b class="'+(delta>0?'less':'higher')+'">'+money(Math.abs(delta))+(delta>0?' daha az':' daha fazla')+'</b>'
-}
 const readFilter=id=>id==='network'?'':el(id).value
 const selectedNetworks=()=>Array.from(el('network').selectedOptions,o=>o.value).filter(Boolean)
 const matches=t=>fits(t,readFilter)
@@ -296,7 +284,7 @@ function fits(t,get){
 const columns=[
  ['operator','Operatör',company],['name','Tarife',t=>t.name],['data','İnternet',t=>t.g],
  ['minutes','Dakika',t=>qty(t.minutes)],['price','Paket ücreti',t=>t.p],
- ['cost','Yıllık tahmin',yearly],['per','TL / GB',unitPrice],['diff','Yıllık fark',t=>currentBill()-yearly(t)]
+ ['cost','Yıllık tahmin',yearly],['per','TL / GB',unitPrice]
 ]
 function sorted(){
   const get=columns.find(c=>c[0]===order)[2]
@@ -363,34 +351,27 @@ function catalog(){
   syncFilters()
   showPackages()
   const list=el('catalog')
-  const table=view==='table'
-  for(const key of ['table','card'])el(key+'View').setAttribute('aria-pressed',String(table===(key==='table')))
-  const rows=sorted(),show=currentBill()!==null
-  const valid=el('finder').checkValidity()&&el('bill').checkValidity()
+  const rows=sorted()
+  const valid=el('finder').checkValidity()
   put('count',valid?rows.length+' seçenek':'Tutarı kontrol et')
-  put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':show?'Fark, mevcut faturanın 12 katına göre tahmindir. Cayma bedeli ve aşım hariçtir.':'Yan yana incelemek için 2–4 tarife seç. Yıllık tahmine telsiz kullanım ücreti dahildir.')
-  list.className=table?'tableMode':'cardsMode'
+  put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'Yan yana incelemek için 2–4 tarife seç. Yıllık tahmine telsiz kullanım ücreti dahildir.')
+  list.className='cardsMode'
   list.replaceChildren()
   if(!valid||!rows.length){sync();return}
-  const heads=columns.filter(c=>show||c[0]!=='diff').map(([k,title])=>'<th scope="col" aria-sort="'+(k===order?direction===1?'ascending':'descending':'none')+'"><button data-order="'+k+'">'+title+(k===order?direction===1?' ↑':' ↓':' ↕')+'</button></th>').join('')
   const content=rows.map(t=>{
     const check='<input type="checkbox" aria-label="'+label(t)+' seç" value="'+t.id+'">'
     const op='<a href="?operator='+slugs[t.op]+'"><img class="operator-logo" src="logos/'+slugs[t.op]+'.png" alt="">'+company(t)+'</a>'
-    const name='<a href="'+href(t)+'">'+t.name+' ↗</a>'+(t.eligibility?'<small><b>'+t.eligibility+'</b></small>':'')+'<small>'+typeOf(t)+' · '+termOf(t)+'</small>'
-    const price='<b>'+t.p+' TL</b><small>/ '+period(t)+'</small>'
-    const total='<b>'+money(yearly(t))+'</b><small>'+money(yearly(t)/12)+' / ay</small>'
-    if(table)return '<tr data-id="'+t.id+'"><td>'+check+'</td><td>'+op+'</td><td>'+name+'</td><td><b>'+t.g+' GB</b></td><td>'+t.minutes+'</td><td>'+price+'</td><td>'+total+'</td><td>'+money(unitPrice(t))+'</td>'+(show?'<td>'+saving(t)+'</td>':'')+'</tr>'
     return `<article class="offer" data-id="${t.id}">
       <div class="mobile-brand">${op}<small>${typeOf(t)}</small>${check}</div>
       <a class="campaign" href="${href(t)}">${t.name}</a>
       <strong>${t.p} TL<small>/${period(t)}</small></strong>
       <div class="allowance">${t.g} GB · ${t.minutes} dk${t.sms?' · '+t.sms+' SMS':''}</div>
       <div class="conditions">${termOf(t)} · ${access(t)}${t.eligibility?' · '+t.eligibility:''}</div>
-      <div class="estimate">Aylık ort. ${money(yearly(t)/12)}${show?' · '+saving(t):''}</div>
+      <div class="estimate">Aylık ort. ${money(yearly(t)/12)}</div>
       <a class="inspect" href="${href(t)}">İncele ↗</a>
     </article>`
   }).join('')
-  list.innerHTML=table?'<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Seç</th>'+heads+'</tr></thead><tbody>'+content+'</tbody></table></div>':content
+  list.innerHTML=content
   sync()
 }
 el('catalog').onchange=e=>{
@@ -400,15 +381,6 @@ el('catalog').onchange=e=>{
   sync()
 }
 el('catalog').onclick=e=>{
-  const k=e.target.dataset.order
-  if(k){
-    direction=k===order?-direction:1
-    order=k
-    el('sort').value=''
-    catalog()
-    el('catalog').querySelector('[data-order="'+k+'"]').focus({preventScroll:true})
-    return
-  }
   const row=e.target.closest('[data-id]')
   if(row&&!e.target.closest('input,a,button')&&!window.getSelection().toString())location.href=href(offers.find(t=>t.id===row.dataset.id))
 }
@@ -424,7 +396,7 @@ function matrix(){
   el('grid').innerHTML='<table><thead><tr><th>Özellik</th>'+items.map(t=>'<th><a href="'+href(t)+'">'+label(t)+' ↗</a><br><button data-remove="'+t.id+'">Kaldır</button></th>').join('')+'</tr></thead><tbody>'+
     line('Hat tipi',typeOf)+line('Başvuru',access)+line('Paket ücreti',t=>t.p+' TL / '+period(t))+
     line('Ortalama / ay',t=>yearly(t)/12,Math.min,money)+line('Yıllık tahmin',yearly,Math.min,money)+
-    (currentBill()===null?'':line('Yıllık fark',saving))+line('İnternet',t=>t.g,Math.max,x=>x+' GB')+
+    line('İnternet',t=>t.g,Math.max,x=>x+' GB')+
     line('Dakika',t=>t.minutes,Math.max)+line('SMS',t=>t.sms,Math.max,x=>x??'Belirtilmemiş')+
     line('GB maliyeti',unitPrice,Math.min,money)+line('Taahhüt',termOf)+line('Koşullar',t=>t.condition)+
     line('Son kontrol',t=>t.date+' · '+sourceLink(t.source))+'</tbody></table>'
@@ -434,10 +406,6 @@ el('compare').onclick=()=>{matrix();el('matrix').showModal()}
 el('dismiss').onclick=()=>el('matrix').close()
 el('drop').onchange=()=>{chosen.delete(el('drop').value);sync()}
 el('empty').onclick=()=>{chosen.clear();sync()}
-el('tableView').onclick=()=>{view='table';catalog()}
-el('cardView').onclick=()=>{view='card';catalog()}
-mobile.addEventListener('change',()=>{if(!view)catalog()})
-el('bill').oninput=()=>{if(order==='diff'&&currentBill()===null){order='cost';direction=1}catalog()}
 el('finder').oninput=e=>{
 
   if(e.target.id==='budget')el('custom').value=''
@@ -455,7 +423,7 @@ originalFilters.hidden=true
 originalFilters.before(mobileFilters)
 el('network').multiple=true
 el('network').selectedIndex=-1
-function addFilterRow(id,title){
+function addFilterRow(id,title,container=mobileFilters){
   const select=el(id)
   const row=document.createElement('div')
   row.className='filter-line'
@@ -467,14 +435,14 @@ function addFilterRow(id,title){
   options.className='filter-options '+id
   if(id!=='network')row.append(heading)
   row.append(options)
-  mobileFilters.append(row)
+  container.append(row)
   for(const option of select.options){
     if(option.disabled||option.value===''||option.value==='all'||(id==='minGB'&&option.value==='0'))continue
     const button=document.createElement('button')
     button.type='button'
     button.dataset.filter=id
     button.value=option.value
-    if(id==='network'){
+    if(id==='network'||id==='current'){
       const logo=new Image()
       logo.alt=''
       logo.src='logos/'+slugs[option.value]+'.png'
@@ -493,7 +461,7 @@ function addFilterRow(id,title){
   }
 }
 function syncFilters(){
-  for(const button of mobileFilters.querySelectorAll('button[data-filter]')){
+  for(const button of el('finder').querySelectorAll('button[data-filter]')){
     const id=button.dataset.filter
     const active=Array.from(el(id).selectedOptions).some(o=>o.value===button.value)
     button.setAttribute('aria-pressed',String(active))
@@ -510,6 +478,13 @@ el('clear').type='button'
 limitRow.append(capLabel,el('clear'))
 mobileFilters.append(limitRow)
 addFilterRow('sort','Sıralama')
+const advancedFields=el('advanced').querySelector('.filters')
+advancedFields.hidden=true
+const advancedRows=document.createElement('div')
+advancedFields.after(advancedRows)
+for(const select of advancedFields.querySelectorAll('select')){
+  addFilterRow(select.id,select.parentElement.firstChild.textContent,advancedRows)
+}
 profile()
 catalog()
 function planLabel(index){
