@@ -1,0 +1,19 @@
+name: Katalog denetimi
+on:
+  pull_request:
+    paths: ['tarifeler.js', 'internet-catalog.js', 'scripts/catalog-*', '.github/workflows/catalog-audit.yml']
+  push:
+    branches: [main]
+    paths: ['tarifeler.js', 'internet-catalog.js', 'scripts/catalog-*', '.github/workflows/catalog-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test scripts/catalog-audit.test.cjs
+      - run: node scripts/catalog-audit.cjs
