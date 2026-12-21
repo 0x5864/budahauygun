@@ -1,0 +1,15 @@
+/* Shared box geometry. Preserve brand artwork, radio controls and tap effects. */
+:root { --bdu-radius: 4px; }
+:where(
+  article, aside, section, dialog, details, summary, form, fieldset,
+  button, select, textarea, input:not([type="radio"]):not([type="range"]),
+  [role="button"], .choices > *, .choices span, .choices img, .intro-photo,
+  .pill, .badge, .card, .cta, .tabs, .track, .track i, .switch, .scroll,
+  .charges, .offer, .query, .bolt, .inspect, .boxes label, .mobile-brand small,
+  #intro, #profile, #finder, #feeNote, #guide, #preview, #catalog, #packages,
+  #tray, #matrix, #grid, #timingResult, #savings li, #brands a, #bildir a,
+  #mobileTools div, #mobileTools a, #provider label, #provider img,
+  #offers article > a, #offers h3 small, .speed-entry a, header nav a
+), #guide summary::after {
+  border-radius: var(--bdu-radius) !important;
+}
