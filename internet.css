@@ -13,47 +13,59 @@
 #offers .has-speed::before{content:"";display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:-2px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155784' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 8Q12 -1 22 8M5.5 12Q12 6 18.5 12M9 16Q12 13 15 16'/%3E%3Ccircle cx='12' cy='20' r='1.5' fill='%23155784' stroke='none'/%3E%3C/svg%3E")}
 #offers article>a{grid-area:4/2;justify-self:end;align-self:end;margin-top:3px;text-decoration:none}
 #offers .payment:empty{display:none}
-header{display:flex;align-items:center}
-main{text-align:left;padding:28px 0}
-main>small,summary,main p a{color:#155784;font-weight:700}
-h1{max-width:none;margin:6px 0 16px}
+header,main{width:min(1240px,94%)}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 0}
+main{text-align:left;padding:0 0 28px}
+summary,main p a{color:#155784;font-weight:700}
+#intro{--panel:#f8f4ee;--lift:-4px -4px 9px #fffdf5cc,5px 6px 12px #80664138}
+#intro h1{font-size:clamp(29px,3.4vw,43px);margin:0 0 9px}
+#intro em{color:#145784;font-style:normal}
+#intro p{margin:0}
+main>h2{margin:20px 0}
+#intro{margin:22px 0;padding:clamp(28px,4vw,52px) 3%;border:2px solid #fffaf3;border-radius:32px;box-shadow:var(--lift);background:linear-gradient(90deg,var(--panel) 29%,#f8f4eef5 39%,#f8f4ee00 64%),url(bogaz.webp) right center/72% auto no-repeat var(--panel)}
+#intro h1,#intro p{max-width:49%;text-wrap:balance}
+#intro p{font-size:16px;max-width:min(44%,420px);color:#324d66}
+@media(max-width:900px){#intro{background-size:100% 100%,auto 100%;background-position:center,85% center;background-image:linear-gradient(90deg,var(--panel) 28%,#f8f4eef2 42%,#f8f4ee00 70%),url(bogaz.webp)}}
+@media(max-width:680px){#intro{margin:16px 0 22px;padding:20px 18px clamp(125px,31vw,175px);border-radius:24px;background:linear-gradient(0deg,transparent 0 calc(clamp(125px,31vw,175px) - 55px),var(--panel) clamp(125px,31vw,175px)),url(bogaz.webp) right bottom/max(100%,375px) clamp(125px,31vw,175px) no-repeat var(--panel)}#intro h1,#intro p{max-width:none}#intro p{font-size:14px}}
 p{max-width:none;margin:12px 0;font-size:14px}
 summary,button,label:has(input){cursor:pointer}
 button,input{font:inherit}
 button,.speed-entry a,#offers article>a,:is(#provider,.boxes) label{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 12px;background:#155784;border:0;border-radius:8px;color:white;font-size:13px;font-weight:600;line-height:1.15;white-space:nowrap}
-#provider,#gauges,.boxes{display:flex;align-items:center;overflow-x:auto;gap:7px;padding:4px;min-width:0;scroll-snap-type:x proximity}
-#provider{margin:0 -4px}
-#provider label,#gauges button{flex:1 0 auto;padding:0 8px;scroll-snap-align:start}
+#provider,#gauges,.boxes{display:flex;align-items:center;overflow-x:auto;gap:8px;padding:4px;min-width:0;scroll-snap-type:x proximity;scroll-padding-inline:4px}
+#provider{flex:1}
+#provider label,#gauges button{flex:1 0 144px;padding:0 5px;scroll-snap-align:start}
 #provider img{width:32px;height:20px;object-fit:contain;background:white;border-radius:4px;padding:1px}
 :is(#provider,.boxes) label{position:relative;scroll-snap-align:start}
 :is(#provider,.boxes) input{position:absolute;opacity:0;width:1px;height:1px}
 :is(#provider,.boxes) label:has(:focus-visible),button:focus-visible{outline:2px solid #155784;outline-offset:2px}
-.filter-row,.budget,.speed-entry,.tools,#sort{display:flex;align-items:center;gap:8px}
-.filter-row strong,.budget label{flex:0 0 125px;font-size:14px;font-weight:650}
+.filter-row,.budget,.speed-entry,#sort{display:flex;align-items:center;gap:8px}
+.filter-row strong{flex:0 0 125px}
+.filter-row strong,.budget label{font-size:14px;font-weight:650}
 #gauges{flex:1}
 #gauges svg{width:26px}
 #gauges b{font-size:14px}
 #gauges span,#sort span{display:inline;margin:0;padding:0;height:auto;background:none;color:white;font-size:12px}
-.budget{margin:5px 0;flex-wrap:wrap}
-#bill{margin-left:4px;border:1px solid #155784;color:#155784;background:white;height:32px;width:128px;padding:0 9px;border-radius:8px;font-size:16px}
-.speed-entry{margin:16px 0}
+#clear{margin:8px 0 4px 137px}
+.budget{margin:6px 0;gap:16px}
+#bill{margin-left:0;flex:none;border:1px solid #155784;color:#155784;background:white;height:32px;width:128px;padding:0 9px;border-radius:8px;font-size:16px}
+.speed-entry{margin:0}
 .notice{font-size:13px}
-.tools{justify-content:space-between;flex-wrap:wrap;margin:18px 0 12px}
-.tools h2{font-size:20px;margin:0}
+.tools{margin:24px 0 12px}
+.tools h2{font-size:16px;margin:0 0 8px;letter-spacing:normal}
 #sort{padding:4px}
 #sort span{font-size:16px}
 #sort [data-direction=up] span:last-child,#sort [data-direction=down] span:first-child{opacity:.45}
 @media(max-width:700px){
-main{padding:18px 0}
+#clear{margin-left:0}
 .brand{font-size:18px}
 .filter-row{display:block;margin-top:7px}
-.boxes,#gauges{margin:0 -4px}
+.boxes,#gauges,#provider,#sort{margin:0 -4px}
 .budget{gap:6px}
-#bill{margin:0;flex:1;min-width:100px}
+.speed-entry{width:100%}
 .speed-entry{gap:5px}
 .speed-entry a{font-size:clamp(10px,3.1vw,13px);padding:0 5px;flex:auto}
 }
-:is(#provider,.boxes) label,#gauges button,#clear,#sort button{background:white;color:#155784;border:1px solid #d8e0e5}
+:is(#provider,.boxes) label,#gauges button,#sort button{background:white;color:#155784;border:1px solid #d8e0e5}
 #gauges span,#sort span{color:inherit}
 #provider label:has(:checked),.boxes label:has(:checked),:is(#gauges,#sort) button[aria-pressed=true]{border-color:#155784;box-shadow:inset 0 0 0 1px #155784}
 .broadband .speed-entry a,.broadband #offers article>a{color:white;text-decoration:none}

@@ -125,7 +125,7 @@ for (const name of [...new Set(plans.map(plan => plan.provider))].sort((a,b) => 
   const logo = new Image()
   logo.src = 'logos/internet/' + plans.find(plan => plan.provider === name).logo + '.png'
   logo.alt = ''
-  label.append(input,logo,name)
+  label.append(input,logo,name === 'Turkcell Superonline' ? 'Superonline' : name)
   byId('provider').append(label)
 }
 
