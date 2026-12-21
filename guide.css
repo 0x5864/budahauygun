@@ -20,11 +20,13 @@
 .filter-line>b{flex:0 0 125px;font-size:14px}
 .filter-options{flex:1;overflow-x:auto;padding:4px}
 .filter-options.network{margin:0 -4px}
-#finder .filter-options button,#finder #clear{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:32px;margin:0;background:white;color:#155784;border:1px solid #d8e0e5;box-shadow:none;border-radius:8px;font-size:13px;font-weight:600;padding:0 12px;white-space:nowrap;line-height:1.15}
+#plans .filter-options button,#finder #clear{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:32px;margin:0;background:white;color:#155784;border:1px solid #d8e0e5;box-shadow:none;border-radius:8px;font-size:13px;font-weight:600;padding:0 12px;white-space:nowrap;line-height:1.15}
 #finder .network button{flex:1 0 auto}
 .filter-options img{width:34px;height:20px;object-fit:contain}
-#finder .filter-options button[aria-pressed=true]{border-color:#155784;box-shadow:inset 0 0 0 1px #155784}
+#plans .filter-options button[aria-pressed=true]{border-color:#155784;box-shadow:inset 0 0 0 1px #155784}
 .filter-options.sort button:after{content:attr(data-arrow)}
+#finder #clear{background:#155784;border-color:#155784;color:white;margin:8px 0 4px}
+#results .filter-line{margin-top:8px}
 #finder .max-cost{margin:6px 0;flex-wrap:wrap}
 #finder .max-cost label{display:flex;flex-direction:row;color:var(--ink);font-weight:650;font-size:14px;margin:0;gap:16px}
 #finder #custom{margin:0;background:white;color:#155784;border:1px solid #155784;border-radius:8px;height:32px;padding:0 9px;font-size:16px;width:128px;box-shadow:none}

@@ -135,7 +135,7 @@ button:disabled{opacity:.55;cursor:default}
 #packageList details{border-top:1px solid var(--line);padding:6px 0}
 #packageList a{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
 #packageList b{color:var(--blue);text-align:right;flex:0 0 30%}
-</style><link rel="stylesheet" href="guide.min.css?v=matrix-3"><link rel="stylesheet" href="motion.min.css">
+</style><link rel="stylesheet" href="guide.min.css?v=sort-4"><link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
 <body class="mobile-plans" id="top">
@@ -425,7 +425,7 @@ function addFilterRow(id,title,container=mobileFilters){
   }
 }
 function syncFilters(){
-  for(const button of el('finder').querySelectorAll('button[data-filter]')){
+  for(const button of el('plans').querySelectorAll('button[data-filter]')){
     const id=button.dataset.filter
     const active=Array.from(el(id).selectedOptions).some(o=>o.value===button.value)
     button.setAttribute('aria-pressed',String(active))
@@ -439,10 +439,10 @@ const capLabel=el('custom').parentElement
 capLabel.firstChild.textContent='Max. Aylık Bedel'
 el('custom').placeholder='TL'
 el('clear').type='button'
-limitRow.append(capLabel,el('clear'))
-mobileFilters.append(limitRow)
+limitRow.append(capLabel)
+mobileFilters.append(el('clear'),limitRow)
 const sortRow=document.createElement('div')
-el('advanced').after(sortRow)
+el('count').parentElement.after(sortRow)
 addFilterRow('sort','Sıralama',sortRow)
 const advancedFields=el('advanced').querySelector('.filters')
 advancedFields.hidden=true
