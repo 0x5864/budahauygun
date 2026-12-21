@@ -2,14 +2,14 @@
 .landing{min-height:100vh;background:radial-gradient(ellipse at 50% 0,#fffcf5,transparent 67%),#f4efe9}
 .landing h1{text-wrap:balance}
 .landing em{font-style:normal;color:#175d91}
-.landing .choices>*{--accent:#2073b1;--tint:#dceefa;position:relative;isolation:isolate;background:linear-gradient(170deg,var(--tint),#fffcf7 66%);box-shadow:0 14px 32px #45342112,0 3px 6px #4534210b,inset 0 1px white}
-.landing .choices>:nth-child(2){--accent:#087971;--tint:#d8f1e9}
-.landing .choices>article{--accent:#bd5842;--tint:#ffe6d5}
-.landing .choices a span{background:linear-gradient(135deg,var(--accent),#113a60);min-height:40px}
-.landing article span{color:#85432f;background:#ffeada}
+.landing .choices>*{--accent:#dfbe80;position:relative;isolation:isolate;background:#17354c;color:#fffaf1;border-color:#25465d;box-shadow:0 14px 32px #112e441c,0 3px 6px #112e4410}
+.landing .choices p{color:#d6e1e6}
+.landing .choices a span{background:var(--accent);color:#10293e;min-height:40px}
+.landing article span{color:#f1d6a3;background:transparent;border:1px solid #c4a775}
+.landing .choices img{outline:1px solid #f2d7a459;outline-offset:-1px}
 .landing .orbit{color:var(--accent);transform-origin:130px 95px}
 .landing .choices svg{overflow:visible}
-.landing .choices a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.landing .choices a:focus-visible{outline:3px solid #17354c;outline-offset:5px}
 @keyframes rise{from{opacity:0;translate:0 15px}}
 @keyframes depart{to{opacity:0;transform:translateY(-9px)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
@@ -29,7 +29,7 @@
  .landing .choices>:nth-child(2){animation-delay:.16s}
  .landing .choices>:nth-child(3){animation-delay:.24s}
  .landing .choices a:is(a,:hover,:focus-visible){transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
- .landing .choices a:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(270px circle at var(--x,50%) var(--y,20%),#ffffffbf,transparent);opacity:0;transition:opacity .32s}
+ .landing .choices a:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(270px circle at var(--x,50%) var(--y,20%),#ffefd217,transparent);opacity:0;transition:opacity .32s}
  .landing .choices a:is(:hover,:focus-visible):before{opacity:1}
  .landing .choices a:is(:hover,:focus-visible){border-color:var(--accent);box-shadow:0 21px 36px #15375322,0 5px 9px #1537530c}
  .landing .choices a:is(:hover,:focus-visible) svg{scale:1.065}
