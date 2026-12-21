@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobil cayma bedeli hesaplama · BuDahaUygun</title>
+<meta name="description" content="Mobil hattının taahhüdü bitmeden ayrılırsan ödeyebileceğin tahmini cayma bedelini hesapla. Kullanılan indirimleri kalan ödemelerle karşılaştır.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#102d49;font:16px/1.5 system-ui,sans-serif}header,main{width:min(980px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:68px;border-bottom:1px solid #d8d7d0}a{color:#145784;text-underline-offset:3px}header a{text-decoration:none;font-weight:650;font-size:14px}header a:first-child{font-size:clamp(17px,4vw,23px);letter-spacing:-.8px;color:#102d49}h1{margin:36px 0 4px;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.04em}h2{font-size:19px;margin:0}p{margin:8px 0 18px;color:#40596a}.layout,.fields{display:grid;gap:18px;grid-template-columns:1.15fr 1fr}.fields{grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}form,aside{padding:clamp(18px,3vw,28px);border-radius:22px;background:#fffdf8;border:1px solid #dedbd2}aside{background:#103c5b;color:white;display:flex;flex-direction:column;justify-content:center}aside p{color:#dfebf3;font-size:14px}label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-weight:600;font-size:14px}input,button{font:inherit;padding:12px;border-radius:12px}input{font-size:16px;min-width:0;width:100%;border:1px solid #9aabb3;color:#102d49;background:white}button{border:0;background:#145784;color:white;font-weight:650;cursor:pointer}button[type=reset]{background:transparent;color:#145784;padding:6px}button[type=submit]{width:100%;margin-top:18px}#apply{background:#fffdf8;color:#103c5b;width:100%}output{font-weight:750;font-size:clamp(28px,4vw,40px);overflow-wrap:anywhere}aside .row{padding:13px 0;border-top:1px solid #ffffff42;font-size:14px}aside b{text-align:right}details{margin:12px 0}summary{cursor:pointer;font-weight:600}details label{margin-top:12px}small{display:block;margin-top:6px;font-size:13px}#error{color:#9d331d;margin:0}footer{margin:28px 0 70px;font-size:15px}button:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #d58b29;outline-offset:3px}
+@media(max-width:740px){.layout{grid-template-columns:1fr}h1{margin-top:22px}}@media(max-width:400px){.fields{gap:10px}label{font-size:13px}header a{font-size:12px}}
+</style></head>
+<body><header><a href="./">BuDahaUygun</a><a href="mobil.html">← Mobil tarifeler</a></header>
+<main><h1>Cayma bedeli hesaplama</h1>
+<p>Mobil taahhüdünü bugün sonlandırırsan ödeyebileceğin tahmini üst sınırı gör.</p>
+<div class="layout"><form id="calc" autocomplete="off">
+<div class="row"><h2>Taahhüt bilgilerin</h2><button type="reset">Temizle</button></div>
+<div class="fields">
+<label>Taahhütsüz fiyat (TL/ay)<input name="regular" type="number" inputmode="decimal" required min="0" max="999999" step=".01" placeholder="Örn. 800"></label>
+<label>İndirimli fiyat (TL/ay)<input name="paid" type="number" inputmode="decimal" required min="0" max="999999" step=".01" placeholder="Örn. 500"></label>
+<label>Kullanılan tam ay<input name="used" type="number" inputmode="numeric" required min="0" max="120" placeholder="Örn. 8"></label>
+<label>Toplam taahhüt (ay)<input name="term" type="number" inputmode="numeric" required min="1" max="120" value="12"></label>
+</div>
+<details><summary>Diğer faydalar (isteğe bağlı)</summary>
+<label>Tahsil edilmemiş fayda tutarı (TL)<input name="extra" type="number" inputmode="decimal" min="0" max="999999" step=".01" placeholder="0"></label>
+<small>Yalnızca taahhüt kapsamında daha önce sağlanan, tarifedeki indirime dahil olmayan faydaları ekle. Ayrı cihaz borcunu ekleme.</small></details>
+<p id="error" role="alert"></p><button type="submit">Cayma bedelini hesapla</button></form>
+<aside aria-live="polite" tabindex="-1" id="result"><h2>Tahmini cayma bedeli</h2>
+<output id="amount">—</output><p id="why">İki tutarı karşılaştırıp düşük olanı göstereceğiz.</p>
+<div class="row"><span>Kullanılan indirim ve faydalar</span><b id="benefits">—</b></div>
+<div class="row"><span>Kalan ödemeler</span><b id="balance">—</b></div>
+<p id="detail">Tutarlar cihazında hesaplanır.</p>
+<button id="apply" hidden>Tasarruf hesabına aktar →</button></aside></div>
+<footer><h2>Hesap nasıl yapılıyor?</h2>
+<p>Aylık fiyat farkını kullandığın ay sayısıyla çarpıp varsa ek faydaları ekliyoruz. Ardından kalan ayların indirimli ücretleriyle karşılaştırıyoruz. Örneğin 800 TL yerine 500 TL ödediğin 12 aylık tarifede 8 ay sonunda indirim 2.400 TL, kalan ödeme 2.000 TL olur. Tahmini üst sınır 2.000 TL’dir.</p>
+<p>Taahhütnamendeki aynı döneme ait vergiler dahil fiyatları kullan. Bu tahmin sabit ücretli, tam aylık tarifeler içindir. Kısmi aylar, değişken fiyatlar ve özel fesih koşulları sonucu değiştirebilir. Son fatura ve ayrı cihaz borçları dahil değildir. Kesin tutarı operatöründen öğren.</p>
+<a href="https://tuketici.ticaret.gov.tr/data/5e819a8e13b876a1b04c7a4a/Abonelik%20S%C3%B6zle%C5%9Fmeleri%20Y%C3%B6netmeli%C4%9Fi.pdf#page=5" target="_blank" rel="noopener">Abonelik Sözleşmeleri Yönetmeliği · Madde 16 (PDF)</a> · <a href="https://tarifeavcisi.com/cayma-bedeli-hesaplama" target="_blank" rel="noopener noreferrer">Tarife Avcısı’ndaki hesaplayıcı ↗</a></footer></main>
+<script>
+function calculate(regular,paid,used,term,extra){
+  if(used>term)throw Error('Kullanılan ay toplam süreyi aşamaz.')
+  if(paid>regular)throw Error('İndirimli fiyat taahhütsüz fiyattan yüksek olamaz.')
+  const benefits=(regular-paid)*used+extra
+  const balance=(term-used)*paid
+  return {benefits,balance,fee:Math.min(benefits,balance)}
+}
+const id=k=>document.getElementById(k)
+const form=id('calc')
+const money=n=>(n/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL'
+const cents=k=>Math.round(Number(form.elements[k].value)*100)
+let current=null
+function clearResult(){
+  current=null
+  id('apply').hidden=true
+  for(const k of ['amount','benefits','balance'])id(k).textContent='—'
+  id('error').textContent=''
+  id('why').textContent='İki tutarı karşılaştırıp düşük olanı göstereceğiz.'
+  id('detail').textContent='Tutarlar cihazında hesaplanır.'
+}
+form.onreset=form.oninput=clearResult
+form.onsubmit=e=>{
+  e.preventDefault()
+  clearResult()
+  const used=Number(form.elements.used.value),term=Number(form.elements.term.value)
+  try{
+    const {benefits,balance,fee}=calculate(cents('regular'),cents('paid'),used,term,cents('extra'))
+    current=fee
+    id('amount').textContent=money(fee)
+    id('benefits').textContent=money(benefits)
+    id('balance').textContent=money(balance)
+    id('why').textContent=term===used?'Taahhüt süren dolmuş.':benefits===balance?'İki tutar eşit.':benefits<balance?'Kullanılan indirim ve faydalar daha düşük.':'Kalan ödemeler daha düşük.'
+    id('detail').textContent=used+' ay kullandın, '+(term-used)+' ay kaldı. Aylık indirim '+money(cents('regular')-cents('paid'))+'.'
+    id('apply').hidden=fee>99999900
+    id('result').focus()
+  }catch(err){id('error').textContent=err.message}
+}
+id('apply').onclick=()=>{
+  if(current===null)return
+  try{
+    sessionStorage.setItem('bdu:exitFee',(current/100).toFixed(2))
+    location.href='mobil.html?v=exit-1#savings'
+  }catch{id('detail').textContent='Otomatik aktarım kapalı. Tutarı mobil sayfasındaki geçiş giderine yazabilirsin.'}
+}
+</script></body></html>
