@@ -9,7 +9,7 @@
   #intro, #profile, #finder, #feeNote, #guide, #preview, #catalog, #packages,
   #tray, #matrix, #grid, #timingResult, #savings li, #brands a, #bildir a,
   #mobileTools div, #mobileTools a, #provider label, #provider img,
-  #offers article > a, #offers h3 small, .auxiliary a, header nav a
+  #offers article > a, #offers h3 small, .speed-entry a, header nav a
 ), #guide summary::after {
   border-radius: var(--bdu-radius) !important;
 }
