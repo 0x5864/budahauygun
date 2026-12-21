@@ -148,9 +148,9 @@ button:disabled{opacity:.55;cursor:default}
 <section id="plans" aria-label="Tüm tarifeler"><h2>Tüm tarifeler</h2>
 <form id="finder">
 <div class="filters"><label>Operatör<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
-<label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">12 ay taahhüt</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">İnternet</option><option value="per">TL/GB</option><option value="price">Fiyat</option><option value="minutes">Dakika</option></select></label></div>
-<details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcının yaşı<select id="ageBand"><option value="">Belirtmedim</option><option value="0">0–6</option><option value="7">7–15</option><option value="16">16</option><option value="17">17–28</option><option value="29">29–64</option><option value="65">65+</option></select></label><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Paket süresi<select id="duration"><option value="">Tümü</option><option value="ay">Aylık</option><option>28 gün</option><option>30 gün</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>En az SMS<select id="sms"><option value="">Fark etmez</option><option value="100">100 SMS</option><option value="250">250 SMS</option><option value="500">500 SMS</option><option value="1000">1000 SMS</option><option value="Infinity">Sınırsız</option></select></label><label>Başvuru kanalı<select id="channel"><option value="">Tümü</option><option value="online">Online teklifler</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
-<small>Şu anki operatörün, numara taşıma ve mevcut hat seçimlerinde dikkate alınır. SMS miktarı bilinmeyen paketler SMS filtresinde gösterilmez.</small></details>
+<label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">Taahhütlü</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">İnternet</option><option value="per">TL/GB</option><option value="price">Fiyat</option><option value="minutes">Dakika</option></select></label></div>
+<details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
+<small>Şu anki operatörün, numara taşıma ve mevcut hat seçimlerinde dikkate alınır.</small></details>
 <small>Bütçe, yıllık tahminin aylık ortalamasına uygulanır. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
 <a id="jumpFilters" href="#finder">☰ Filtrelere dön ↑</a><div id="results" tabindex="-1">
@@ -206,7 +206,7 @@ const params=new URLSearchParams(location.search)
 const selected=offers.find(t=>t.id===params.get('tarife'))
 const operator=slugs.indexOf(params.get('operator'))
 const typeOf=t=>t.pre?'Faturasız':'Faturalı'
-const termOf=t=>t.months?'12 ay taahhüt':'Taahhütsüz'
+const termOf=t=>t.months?'Taahhütlü':'Taahhütsüz'
 const period=t=>t.pre?(t.days||30)+' gün':'ay'
 const payments=t=>t.pre?Math.ceil(365/(t.days||30)):12
 const qty=v=>v==='Sınırsız'?Infinity:v
@@ -261,7 +261,7 @@ const chosen=new Map()
 const company=t=>networks[t.op]
 const label=t=>company(t)+' '+t.name+' '+t.g+' GB · '+termOf(t)
 const unitPrice=t=>t.p*100/t.g
-const readFilter=id=>id==='network'?'':el(id).value
+const readFilter=id=>id==='network'?'':el(id)?.value??''
 const selectedNetworks=()=>Array.from(el('network').selectedOptions,o=>o.value).filter(Boolean)
 const matches=t=>fits(t,readFilter)
 const ageRanges={'7–15 yaş':[7,15],'7–16 yaş':[7,16],'7–28 yaş':[7,28],'65 yaş ve üzeri':[65,Infinity]}
@@ -275,10 +275,9 @@ function fits(t,get){
   if(kind!=='all'&&t.existing!==(kind==='stay'))return false
   if(cur!==''&&((kind==='port'&&t.op===+cur)||(kind==='stay'&&t.op!==+cur)))return false
   const cap=get('custom')||get('budget')
-  return [['network',t.op],['type',typeOf(t)],['term',t.months],['audience',t.group||'Genel'],['duration',period(t)]].every(([id,v])=>!get(id)||get(id)===String(v))
+  return [['network',t.op],['type',typeOf(t)],['term',t.months],['audience',t.group||'Genel']].every(([id,v])=>!get(id)||get(id)===String(v))
     &&t.g>=+get('minGB')&&qty(t.minutes)>=+get('mins')
     &&(!get('sms')||qty(t.sms)>=+get('sms'))
-    &&(!get('channel')||(!t.existing&&!t.pre&&t.op<3))
     &&(!cap||annualCost(t,kind)<=Math.round(Number(cap)*100)*12)
 }
 const columns=[
@@ -354,7 +353,7 @@ function catalog(){
   const rows=sorted()
   const valid=el('finder').checkValidity()
   put('count',valid?rows.length+' seçenek':'Tutarı kontrol et')
-  put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'Yan yana incelemek için 2–4 tarife seç. Yıllık tahmine telsiz kullanım ücreti dahildir.')
+  put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'Karşılaştırmak için max. 4 tarife seç. Yıllık tahmine telsiz kullanım ücreti dahildir.')
   list.className='cardsMode'
   list.replaceChildren()
   if(!valid||!rows.length){sync();return}
@@ -481,7 +480,9 @@ el('custom').placeholder='TL'
 el('clear').type='button'
 limitRow.append(capLabel,el('clear'))
 mobileFilters.append(limitRow)
-addFilterRow('sort','Sıralama')
+const sortRow=document.createElement('div')
+el('advanced').after(sortRow)
+addFilterRow('sort','Sıralama',sortRow)
 const advancedFields=el('advanced').querySelector('.filters')
 advancedFields.hidden=true
 const advancedRows=document.createElement('div')
@@ -598,4 +599,4 @@ el('plan1').value='11'
 choose(0)
 choose(1)
 
-</script><script src="guide.js?v=direct1"></script></body></html>
+</script><script src="guide.js?v=direct2"></script></body></html>

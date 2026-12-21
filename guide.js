@@ -21,7 +21,7 @@ function form(){
  switch(step){
  case 0:return (mode==='find'?'':'<p>'+ (mode==='offer'?'Yenileme teklifini üçüncü adımda gireceksin. Önce hangi alternatifleri karşılaştıralım?':'Üçüncü adımda faturanı girerek yıllık farkı görebilirsin.')+'</p>')+options('kind',[['port',kinds.port,'Numaram aynı kalsın'],['new',kinds.new,'Yeni numara alacağım'],['stay',kinds.stay,'Mevcut hat teklifleri'],['all',kinds.all,'Tüm işlemleri göster']],true)+
  (state.kind==='new'?'':'<h3>Şu anki operatörün</h3>'+options('current',[['','Belirtmedim'],...operators]))+
- '<h3>Yaş aralığın</h3>'+options('ageBand',Array.from(el('ageBand').options,o=>[o.value,o.text]))+'<small>Yaşını seçmezsen yaş sınırı olan tarifeleri önermeyiz.</small>'
+ '<h3>Yaş aralığın</h3>'+options('ageBand',[["", "Belirtmedim"], ["0", "0–6"], ["7", "7–15"], ["16", "16"], ["17", "17–28"], ["29", "29–64"], ["65", "65+"]])+'<small>Yaşını seçmezsen yaş sınırı olan tarifeleri önermeyiz.</small>'
  case 1:return options('minGB',[5,10,20,30,50,80].map((v,i)=>[v,v+' GB',uses[i]]),true)+field('minGB','En az internet (GB)',false,9999)+'<small>Kullanım örnekleri yaklaşık değerlerdir. Boş bırakırsan kota sınırı uygulanmaz.</small>'
  case 2:return options('budget',[['','Sınır yok'],...[250,350,450,550,650,750,1000].map(v=>[v,v+' TL'])])+field('budget','Aylık üst sınır (TL)')+field('paid','Şu anki toplam aylık faturan (TL)',mode!=='find')+
  (mode==='offer'?field('quote','Yenileme teklifinin tüm ücretler dahil aylık tutarı (TL)',true)+field('quota','Teklifteki internet (GB)',true,9999):'')+'<small>Aylık üst sınırı yıllık maliyetin 12’ye bölünmüş haliyle karşılaştırıyoruz.</small>'
