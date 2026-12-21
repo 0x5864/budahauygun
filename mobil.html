@@ -153,12 +153,30 @@ button:disabled{opacity:.55;cursor:default}
 #savings li:first-child{background:#e3eff6}
 #savings li strong{display:block;font-size:19px;color:#145784;margin:6px 0}
 #savings li p{font-weight:400}
+header{gap:6px}
+#mobileTools{position:relative;margin-left:auto;z-index:50}
+#mobileTools summary{cursor:pointer;list-style:none;background:#145784;color:#fff;padding:10px 15px;border-radius:24px;font:650 15px system-ui;white-space:nowrap}
+#mobileTools summary::-webkit-details-marker{display:none}
+#mobileTools summary span{display:inline-block;margin-left:5px}
+#mobileTools[open] summary span{transform:rotate(180deg)}
+#mobileTools div{position:absolute;right:0;top:calc(100% + 8px);width:230px;background:#fffdf7;border:1px solid #d6d7ce;padding:6px;border-radius:16px;box-shadow:0 10px 28px #102d4924}
+#mobileTools a{display:block;padding:12px;color:#145784;font:600 15px system-ui;border-radius:10px}
+#mobileTools a:hover,#mobileTools a:focus{background:#e3eff6}
+@media(max-width:370px){header .brand{font-size:18px}header .brand svg{width:28px}#mobileTools summary{padding:9px 11px}}
 </style><link rel="stylesheet" href="guide.min.css?v=operators-6"><link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 </head>
 <body class="mobile-plans" id="top">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>BuDahaUygun</a>
-</header>
+<details id="mobileTools"><summary>Araçlar <span aria-hidden="true">⌄</span></summary>
+<div><a href="cayma-bedeli-hesaplama.html">Cayma bedeli hesapla</a><a href="#savings">Tasarruf hesapla</a></div></details>
+<script>
+{
+ const toolsMenu=document.getElementById('mobileTools')
+ document.addEventListener('click',e=>{if(!toolsMenu.contains(e.target)||e.target.closest('a'))toolsMenu.open=false})
+ toolsMenu.addEventListener('keydown',e=>{if(e.key==='Escape'){toolsMenu.open=false;toolsMenu.querySelector('summary').focus()}})
+}
+</script></header>
 <main>
 <div id="intro"><div class="intro-copy"><h1>Sana uygun <em>mobil tarifeyi bul</em></h1><p>İhtiyacına uygun seçenekleri filtrele, fiyatları ve kullanım haklarını karşılaştır.</p></div><img class="intro-photo" src="mobil-telefon.jpg" width="474" height="266" alt=""></div><div id="profile" hidden></div>
 <section id="plans" aria-label="Mobil tarife filtreleri">
@@ -184,7 +202,7 @@ button:disabled{opacity:.55;cursor:default}
 <label>Şu an ayda ödediğin (TL)<input id="currentBill" type="number" min="0.01" max="99999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Örn. 750"></label>
 <label>Tek seferlik geçiş gideri (TL)<input id="switchFee" type="number" min="0" max="999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Yoksa 0"></label>
 </div>
-<p>Telsiz kullanım ücreti dahil, cihaz taksiti hariç aylık ortalamanı gir. Geçiş giderine varsa cayma bedelini ekle. Boş bırakırsan 0 TL kabul edilir.</p>
+<p>Telsiz kullanım ücreti dahil, cihaz taksiti hariç aylık ortalamanı gir. Geçiş giderine varsa cayma bedelini ekle. Boş bırakırsan 0 TL kabul edilir. <a href="cayma-bedeli-hesaplama.html">Cayma bedelini hesapla</a></p>
 <div id="savingResults" aria-live="polite" aria-atomic="true"></div>
 <small>Bugünkü tutarların 12 ay değişmediğini ve eski hattın giderinin sona erdiğini varsayıyoruz. Yeni hat ücretleri otomatik eklenir. Haklar paket dönemi içindir. <a href="hakkimizda.html">Hesaplama yöntemi</a></small>
 </section>
@@ -586,5 +604,15 @@ if(!selected&&operator<0&&params.has('liste')){
   catalog()
   if(chosen.size>1)el('compare').click()
   else if(chosen.size===1)location.replace(href([...chosen.values()][0]))
+}
+if(location.hash==='#savings'){
+  try{
+    const amount=sessionStorage.getItem('bdu:exitFee')
+    sessionStorage.removeItem('bdu:exitFee')
+    if(amount!==null && /^\d{1,6}\.\d{2}$/.test(amount)){
+      el('switchFee').value=amount
+      showSavings(sorted())
+    }
+  }catch{}
 }
 </script></body></html>
