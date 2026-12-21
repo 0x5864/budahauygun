@@ -149,7 +149,7 @@ button:disabled{opacity:.55;cursor:default}
 <label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">Taahhütlü</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="cost" selected>Yıllık maliyet</option><option value="data">İnternet</option><option value="per">TL/GB</option><option value="price">Fiyat</option><option value="minutes">Dakika</option></select></label></div>
 <details id="advanced"><summary>Gelişmiş filtreler</summary><div class="filters"><label>Kullanıcı grubu<select id="audience"><option value="">Tümü</option><option>Genel</option><option>Genç</option><option>Çocuk</option><option>65+</option></select></label><label>Şu anki operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Şu anki operatörün, numara taşıma ve mevcut hat seçimlerinde dikkate alınır.</small></details>
-<small>Bütçe, yıllık tahminin aylık ortalamasına uygulanır. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
+<small>Yıllık tahmine telsiz kullanım ücreti dahildir. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
 <a id="jumpFilters" href="#finder">☰ Filtrelere dön ↑</a><div id="results" tabindex="-1">
 <div class="row tools"><h2 id="count" role="status"></h2><button id="clear">Filtreleri temizle</button></div>
@@ -161,7 +161,7 @@ button:disabled{opacity:.55;cursor:default}
 <div id="tray" hidden><span id="chosen" role="status"></span><select aria-label="Seçilen tarifeyi çıkar" id="drop"></select><button id="empty">Temizle</button><button id="compare">Karşılaştır →</button></div>
 <dialog id="matrix" aria-labelledby="matrixTitle"><div class="matrix-head"><div><h2 id="matrixTitle">Tarife karşılaştırması</h2><p id="basis"></p></div><button id="dismiss" aria-label="Kapat">✕</button></div><div class="scroll" tabindex="0" id="grid"></div><small>En düşük maliyet ve en yüksek kullanım hakları maviyle işaretlenir. Haklar paket dönemi içindir. Yılda 28 günlük paketler için 14, 30 günlükler için 13 alım varsayılır.</small></dialog>
 <details class="charges"><summary>Hesaplama ve ek ücretler</summary>
-<p><strong>Bilgi Teknolojileri ve İletişim Kurumu tarafından yayınlanan 2026 Yılı Telekomünikasyon Hizmetleri Ücret Tarifesi uyarınca; Faturalı ve Faturasız bütün aboneler için yıllık 323,84 TL Telsiz Kullanım Ücreti, Yeni Hat tesisinde de yıllık 700 TL Yeni Tesis Özel İletişim Vergisi ve yıllık 323,81 TL Telsiz Ruhsat Ücreti alınır.</strong></p><a id="feeLink" target="_blank" rel="noopener">Ücretlerin resmî kaynağı ↗</a></details>
+<p>Bilgi Teknolojileri ve İletişim Kurumu tarafından yayınlanan 2026 Yılı Telekomünikasyon Hizmetleri Ücret Tarifesi uyarınca; Faturalı ve Faturasız bütün aboneler için yıllık 323,84 TL Telsiz Kullanım Ücreti, Yeni Hat tesisinde de yıllık 700 TL Yeni Tesis Özel İletişim Vergisi ve yıllık 323,81 TL Telsiz Ruhsat Ücreti alınır.</p></details>
 </section>
 <section class="block faq" id="faq"><div><span class="tag">MERAK EDİLENLER</span><h2>Nasıl çalışır?</h2></div><div>
 <details open><summary>Fiyatlar gerçek kullanıcılardan mı geliyor?</summary><p>Hayır. Tarifeler operatörlerin kamuya açık tekliflerinden derlendi. Kişisel yenileme teklifleri farklı olabilir.</p></details>
@@ -181,7 +181,7 @@ const period=t=>t.pre?(t.days||30)+' gün':'ay'
 const payments=t=>t.pre?Math.ceil(365/(t.days||30)):12
 const qty=v=>v==='Sınırsız'?Infinity:v
 const access=t=>t.existing?'Mevcut hat':'Yeni hat / taşıma'
-const sourceLink=url=>'<a href="'+url+'" target="_blank" rel="noopener">Resmî kaynak ↗</a>'
+const sourceLink=url=>'<a href="'+url+'" target="_blank" rel="noopener">Bilgi kaynağı ↗</a>'
 const charge=kind=>fees.annual+(kind==='new'?fees.newLine:0)
 const annualCost=(t,kind)=>t.p*100*payments(t)+charge(t.existing?'stay':kind)
 const yearly=t=>annualCost(t,el('kind').value)
@@ -190,7 +190,6 @@ const href=t=>'?tarife='+t.id+'&islem='+el('kind').value
 networks.forEach((name,i)=>{
   for(const id of ['current','network'])el(id).add(new Option(name,String(i)))
 })
-el('feeLink').href=fees.url
 function profile(){
   if(!selected&&operator<0)return
   el('intro').hidden=true
@@ -309,7 +308,7 @@ function catalog(){
   const rows=sorted()
   const valid=el('finder').checkValidity()
   put('count',valid?rows.length+' seçenek':'Tutarı kontrol et')
-  put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'Karşılaştırmak için max. 4 tarife seç. Yıllık tahmine telsiz kullanım ücreti dahildir.')
+  put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'Karşılaştırmak için max. 4 tarife seç.')
   list.className='cardsMode'
   list.replaceChildren()
   if(!valid||!rows.length){sync();return}
