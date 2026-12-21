@@ -135,7 +135,7 @@ button:disabled{opacity:.55;cursor:default}
 #packageList details{border-top:1px solid var(--line);padding:6px 0}
 #packageList a{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font-size:14px;overflow-wrap:anywhere}
 #packageList b{color:var(--blue);text-align:right;flex:0 0 30%}
-</style><link rel="stylesheet" href="guide.min.css?v=sort-4"><link rel="stylesheet" href="motion.min.css">
+</style><link rel="stylesheet" href="guide.min.css?v=align-5"><link rel="stylesheet" href="motion.min.css">
 <script defer src="motion.js"></script>
 </head>
 <body class="mobile-plans" id="top">
@@ -143,7 +143,7 @@ button:disabled{opacity:.55;cursor:default}
 <nav><a href="#plans">Tüm tarifeler</a><a class="pill" href="#faq">Nasıl çalışır?</a></nav></header>
 <main>
 <div id="intro"><h1>Sana uygun <em>mobil tarifeyi bul</em></h1><p>Tarifeleri filtrele, fiyatları ve kullanım haklarını karşılaştır.</p></div><div id="profile" hidden></div>
-<section id="plans" aria-label="Tüm tarifeler"><h2>Tüm tarifeler</h2>
+<section id="plans" aria-labelledby="plans-title"><h2 id="plans-title">Sana uygun seçenekleri tıkla!</h2>
 <form id="finder">
 <div class="filters"><label>Hizmet Sağlayıcı<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
 <label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">Taahhütlü</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="data">İnternet</option><option value="per">TL/GB</option><option value="price" selected>Fiyat</option></select></label></div>
@@ -436,7 +436,7 @@ for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat 
 const limitRow=document.createElement('div')
 limitRow.className='filter-line max-cost'
 const capLabel=el('custom').parentElement
-capLabel.firstChild.textContent='Max. Aylık Bedel'
+capLabel.firstChild.textContent='Ödemek istediğin en yüksek aylık tutar'
 el('custom').placeholder='TL'
 el('clear').type='button'
 limitRow.append(capLabel)
