@@ -204,6 +204,9 @@ function renderMatrix(){
 }
 byId('compare').onclick=()=>{if(pickedPlans.size>=2){renderMatrix();matrix.showModal()}}
 
+function matchesCustomer(plan, customer) {
+  return customer === 'all' || (customer === 'business' ? plan.individual === false : plan.individual !== false)
+}
 function refresh() {
   const selectedSpeeds = speeds.filter(speed => activeSpeeds.has(speed))
   for (const button of gauges.children) {
@@ -215,6 +218,7 @@ function refresh() {
   const bill = byId('bill')
   const capped = bill.value !== ''
   const offers = plans.filter(plan =>
+    matchesCustomer(plan, byId('customer').value) &&
     (!activeSpeeds.size || activeSpeeds.has(speedTier(plan.speed))) &&
     matches('provider',plan.provider) && matches('type',plan.type) && matches('term',plan.term === 'unknown' ? 'unknown' : plan.months ? 'committed' : 'free'))
   const limit = capped ? cents('bill') : Infinity
@@ -305,7 +309,18 @@ filters.oninput = event => {
   refresh()
 }
 byId('provider').oninput = refresh
+function pruneCustomerSelection() {
+  for (const plan of pickedPlans) {
+    if (!matchesCustomer(plan, byId('customer').value)) pickedPlans.delete(plan)
+  }
+}
+byId('customer').onchange = () => {
+  pruneCustomerSelection()
+  refresh()
+}
 function clearOptions() {
+  byId('customer').value = 'personal'
+  pruneCustomerSelection()
   for (const field of document.querySelectorAll('#provider :checked,.filters :checked')) field.checked = false
 }
 let sortKey = 'price'
