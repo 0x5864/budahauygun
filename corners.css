@@ -1,5 +1,5 @@
 /* Shared box geometry. Preserve brand artwork, radio controls and tap effects. */
-:root { --bdu-radius: 4px; }
+:root { --bdu-radius: 8px; }
 :where(
   article, aside, section, dialog, details, summary, form, fieldset,
   button, select, textarea, input:not([type="radio"]):not([type="range"]),
