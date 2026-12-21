@@ -12,7 +12,7 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
   location.replace('mobil.html' + location.search + location.hash)
 }
 </script>
-<link rel="stylesheet" href="home.min.css?v=cream-1">
+<link rel="stylesheet" href="home.min.css?v=cards-2">
 <link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 </head>
@@ -24,15 +24,13 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 <div class="choices">
 <a href="mobil.html?v=matrix-3">
 <img src="mobil-telefon.jpg" width="474" height="266" alt="">
-<h2>Mobil telefon</h2><p>Benim tarifeme başkaları kaç para ödüyor?</p>
-<span>Karşılaştır <b>→</b></span>
+<h2>Mobil telefon</h2>
 </a>
 <a href="ev-interneti.html?v=hover-1">
 <img src="ev-interneti.jpg" width="474" height="307" alt="">
-<h2>Ev interneti</h2><p>Aynı hız için fazla mı ödüyorum?</p>
-<span>Karşılaştır <b>→</b></span>
+<h2>Ev interneti</h2>
 </a>
-<article>
+<article aria-label="Televizyon paketleri, yakında">
 <svg viewBox="0 0 260 190" aria-hidden="true">
 <defs><linearGradient id="sun" x2=".8" y2="1"><stop stop-color="#ebd29c"/><stop offset="1" stop-color="#7695a5"/></linearGradient></defs>
 <g class="orbit" fill="none" stroke="currentColor"><circle cx="130" cy="95" r="93" stroke-dasharray="76 28 22 166" opacity=".4"/><circle cx="37" cy="95" r="4" fill="currentColor"/><path d="M209 34v16m-8-8h16M60 151v12m-6-6h12" stroke-width="3"/></g><circle cx="130" cy="95" r="82" fill="#375a70"/>
@@ -43,8 +41,7 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 <path class="horizon" d="M40 115q47-35 92-10t88-15v39q0 7-7 7H47q-7 0-7-7" fill="#224866" opacity=".5"/>
 <g class="play"><circle cx="130" cy="90" r="28" fill="white"/><path d="M123 76v28l21-14Z" fill="#17354c"/></g>
 </svg>
-<h2>Televizyon paketleri</h2><p>Benim aboneliğim pahalı mı?</p>
-<span>Yakında</span>
+<h2>Televizyon paketleri</h2>
 </article>
 </div>
 </main>
