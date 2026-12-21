@@ -141,6 +141,18 @@ button:disabled{opacity:.55;cursor:default}
 #tray[hidden]{display:none!important}#tray{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;background:linear-gradient(145deg,#215f90,#103758);color:#fffbef;box-shadow:0 7px 16px #53412838;border-radius:17px;padding:12px 18px;display:flex;align-items:center;gap:14px;max-width:96%;font-size:14px;flex-wrap:wrap}#tray select{max-width:215px;height:36px;border-radius:8px;color:#123567;background:#fff;padding:5px}#tray #compare{background:#fff;color:#155784;height:36px}#tray button:disabled{opacity:.5;cursor:default}.picking{padding-bottom:110px}#matrix{width:min(1070px,96%);max-height:90vh;padding:22px;border-radius:20px;border:1px solid #fff9eb;background:#f8f4ee;color:#102d49;box-shadow:0 12px 40px #29261e55}#matrix::backdrop{background:#29261ec2}.matrix-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.matrix-head h2{margin:0}#grid{overflow:auto;max-height:60vh;margin-top:12px;border:1px solid #d8e0e5;border-radius:12px;background:white}#grid table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:left}#grid th,#grid td{padding:12px;min-width:154px;vertical-align:top;border-bottom:1px solid #e1e6e9}#grid th{background:#f0eee8}#grid th:first-child{position:sticky;left:0;z-index:1;min-width:106px}#grid thead th{position:sticky;top:0;z-index:2}#grid thead th:first-child{z-index:3}#grid .best{background:#e4f2ff;color:#155784;font-weight:750}#grid button{background:none;color:#155784;text-decoration:underline;padding:0;height:auto;margin-top:6px}#grid a{color:#155784}#matrix p,#matrix small{font-size:13px}@media(max-width:760px){#tray{width:96%;gap:8px;padding:11px;justify-content:space-between;font-size:12px}#tray select{order:4;width:100%;max-width:100%}.picking{padding-bottom:145px}#matrix{padding:12px}#grid td,#grid th{min-width:125px;padding:10px 8px;font-size:13px}#grid th:first-child{min-width:85px}}
 
 #catalog .offer .pick{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:13px;color:#155784;padding-top:7px;border-top:1px solid #e1e6e9}#catalog .offer .pick input{width:18px;height:18px;margin:0;accent-color:#155784}#catalog .offer.picked{border-color:#155784;background:#edf5ff}#matrix .matrix-brand img{width:28px;height:22px;object-fit:contain}#matrix .matrix-brand{display:flex;align-items:center;gap:6px}#tray #empty,#tray #compare,#dismiss{background:#155784;color:white;border-radius:8px;padding:8px 12px}#tray #compare{background:white;color:#155784}
+#savings{padding:clamp(16px,3vw,26px);margin:20px 0;background:#fffdf7;border:1px solid #d8d6cc;border-radius:20px;color:#102d49;text-align:left}
+#savings h2{font-size:clamp(20px,3vw,26px);margin:0;letter-spacing:-.03em}
+#savings p,#savings small{display:block;margin:8px 0;line-height:1.5;font-size:14px;color:#455b69}
+#savings a{color:#145784;text-decoration:underline;text-underline-offset:3px}
+#savings .savingFields,#savings ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;padding:0;margin:16px 0;list-style:none}
+#savings label{display:grid;gap:6px;font-weight:600;font-size:14px}
+#savings input{box-sizing:border-box;width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid #85999e;background:white;font-size:16px;color:#102d49}
+#savingResults{margin:14px 0;font-weight:650}
+#savings li{padding:16px;background:#f1f5f6;border-radius:14px;font-size:14px;overflow-wrap:anywhere}
+#savings li:first-child{background:#e3eff6}
+#savings li strong{display:block;font-size:19px;color:#145784;margin:6px 0}
+#savings li p{font-weight:400}
 </style><link rel="stylesheet" href="guide.min.css?v=operators-6"><link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 </head>
@@ -165,6 +177,17 @@ button:disabled{opacity:.55;cursor:default}
 <label>Mevcut operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Yıllık tahmine telsiz kullanım ücreti dahildir. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
+<section id="savings" aria-labelledby="savingTitle">
+<h2 id="savingTitle">Yılda ne kadar tasarruf edebilirsin?</h2>
+<p>Yukarıdan hat işlemini ve ihtiyacın olan en az internet ve konuşma miktarını seç. Yıllık giderini azaltabilecek en fazla üç seçeneği karşılaştır.</p>
+<div class="savingFields">
+<label>Şu an ayda ödediğin (TL)<input id="currentBill" type="number" min="0.01" max="99999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Örn. 750"></label>
+<label>Tek seferlik geçiş gideri (TL)<input id="switchFee" type="number" min="0" max="999999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Yoksa 0"></label>
+</div>
+<p>Telsiz kullanım ücreti dahil, cihaz taksiti hariç aylık ortalamanı gir. Geçiş giderine varsa cayma bedelini ekle. Boş bırakırsan 0 TL kabul edilir.</p>
+<div id="savingResults" aria-live="polite" aria-atomic="true"></div>
+<small>Bugünkü tutarların 12 ay değişmediğini ve eski hattın giderinin sona erdiğini varsayıyoruz. Yeni hat ücretleri otomatik eklenir. Haklar paket dönemi içindir. <a href="hakkimizda.html">Hesaplama yöntemi</a></small>
+</section>
 <a id="jumpFilters" href="#finder">☰ Filtrelere dön ↑</a><div id="results" tabindex="-1">
 <div class="row tools"><h2 id="count" role="status"></h2><button id="clear">Filtreleri temizle</button></div>
 <p id="explain"></p><div id="catalog"></div></div>
@@ -340,11 +363,56 @@ function showPackages(){
 }
 el('packageSearch').oninput=showPackages
 
+function savingsFor(rows,kind,bill,extra){
+  const annual=bill*12
+  return rows.filter(t=>!t.closed&&!/^ptt-(parlayan|sade)-/.test(t.id))
+    .map(t=>({t,total:annualCost(t,kind)+extra}))
+    .filter(item=>item.total<annual)
+    .sort((a,b)=>a.total-b.total||b.t.g-a.t.g)
+    .slice(0,3)
+}
+function showSavings(rows){
+  const output=el('savingResults'),bill=el('currentBill'),fee=el('switchFee')
+  const kind=el('kind').value
+  const message=text=>{output.textContent=text}
+  if(!bill.validity.valid||!fee.validity.valid)return message('Aylık tutar pozitif, geçiş gideri sıfır veya üzerinde olmalı. En fazla iki ondalık basamak kullan.')
+  if(!bill.value)return message('Aylık tutarını girdiğinde hesaplama otomatik başlar.')
+  if(!el('finder').checkValidity())return message('Önce bütçe filtresini kontrol et.')
+  if(kind==='all')return message('Yukarıdan numara taşıma, yeni hat veya mevcut hat seç.')
+  if(kind!=='new'&&!el('current').value)return message('Mevcut operatörünü seç.')
+  if(kind==='stay'&&!el('currentLine').value)return message('Şu anki hat türünü seç.')
+  if(!+el('minGB').value&&!+el('mins').value)return message('En az internet veya konuşma ihtiyacını seç.')
+  const monthly=Math.round(bill.valueAsNumber*100)
+  const extra=fee.value?Math.round(fee.valueAsNumber*100):0
+  const best=savingsFor(rows,kind,monthly,extra)
+  if(!best.length)return message(rows.length?'Bu seçimlerle daha düşük maliyetli bir öneri bulunamadı.':'Filtrelere uyan tarife bulunamadı.')
+  message('Mevcut yıllık giderin '+money(monthly*12)+' · Geçiş giderin '+money(extra))
+  const list=document.createElement('ol')
+  for(const {t,total} of best){
+    const item=document.createElement('li')
+    const saving=document.createElement('strong')
+    saving.textContent=money(monthly*12-total)+' yıllık tasarruf'
+    const details=document.createElement('p')
+    details.textContent=t.g+' GB · '+t.minutes+' dk · '+(t.months?t.months+' ay taahhüt':'Taahhütsüz')+' · '+payments(t)+' × '+money(t.p*100)+' + '+money(total-t.p*100*payments(t))+' ücret ve geçiş gideri'
+    const terms=document.createElement('p')
+    terms.textContent=t.condition
+    const link=document.createElement('a')
+    link.href=externalHref(t)
+    link.target='_blank'
+    link.rel='noopener noreferrer'
+    link.textContent='Operatörde kontrol et ↗'
+    item.append(company(t)+' · '+t.name,saving,'İlk yıl '+money(total),details,terms,link)
+    list.append(item)
+  }
+  output.append(list)
+}
+for(const id of ['currentBill','switchFee'])el(id).oninput=()=>showSavings(sorted())
 function catalog(){
   syncFilters()
   showPackages()
   const list=el('catalog')
   const rows=sorted()
+  showSavings(rows)
   const valid=el('finder').checkValidity()
   put('count',valid?'Karşılaştırmak için en fazla 4 tarife seç. (Toplam '+rows.length+' tarife)':'Tutarı kontrol et')
   put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'')
@@ -420,7 +488,7 @@ el('finder').oninput=e=>{
   catalog()
 }
 el('finder').onsubmit=e=>{e.preventDefault();catalog();el('results').scrollIntoView()}
-el('clear').onclick=()=>{el('finder').reset();order='price';direction=1;catalog()}
+el('clear').onclick=()=>{el('finder').reset();el('currentBill').value=el('switchFee').value='';order='price';direction=1;catalog()}
 for(const g of [...new Set(offers.map(t=>t.g))].sort((a,b)=>a-b))el('minGB').add(new Option(g+' GB',String(g)))
 const mobileFilters = document.createElement('div')
 mobileFilters.className='mobile-filters'
