@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#F7F3EA">
 <title>Ev interneti karşılaştırma · BuDahaUygun</title>
 <link rel="stylesheet" href="home.min.css?v=cream-1">
-<link rel="stylesheet" href="internet.min.css?v=compare-1">
+<link rel="stylesheet" href="internet.min.css?v=customer-1">
 <script defer src="internet-catalog.js?v=prices-3"></script>
-<script defer src="internet.js?v=compare-1"></script>
+<script defer src="internet.js?v=term-2"></script>
 <link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 </head>
@@ -23,6 +23,10 @@
 <div id="intro"><div class="intro-copy"><h1>Sana uygun <em>ev internetini bul</em></h1><p>İhtiyacına uygun seçenekleri filtrele, hızları ve fiyatları karşılaştır.</p></div><img class="intro-photo" src="ev-interneti.jpg" width="474" height="307" alt=""></div>
 <div class="filter-row"><strong id="provider-title">Hizmet Sağlayıcı</strong><div id="provider" role="group" aria-labelledby="provider-title"></div></div>
 <div class="filter-row"><strong id="speed-title">Hız</strong><div id="gauges" role="group" aria-labelledby="speed-title"></div></div>
+<div class="filter-row"><label for="customer"><strong>Müşteri türü</strong></label>
+<select id="customer" autocomplete="off" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;padding:8px 12px;max-width:100%">
+<option value="personal" selected>Bireysel</option><option value="business">Kurumsal</option><option value="all">Tümü</option>
+</select></div>
 <div class="filters">
 <div class="filter-row"><strong id="type-title">Bağlantı türü</strong><div class="boxes" role="group" id="type" aria-labelledby="type-title"><label><input type="checkbox" value="Fiber">Fiber</label><label><input type="checkbox" value="VDSL">VDSL</label><label><input type="checkbox" value="ADSL">ADSL</label></div></div>
 <div class="filter-row"><strong id="term-title">Taahhüt</strong><div class="boxes" role="group" id="term" aria-labelledby="term-title"><label><input type="checkbox" value="committed">Taahhütlü</label><label><input type="checkbox" value="free">Taahhütsüz</label></div></div>
@@ -30,7 +34,7 @@
 <div class="budget"><label for="bill">Ödemek istediğin en yüksek aylık tutar</label><input id="bill" type="number" inputmode="decimal" min="0" step=".01" placeholder="TL"></div>
 </div>
 
-<p class="notice">Kartlardaki aylık fiyat ilk yılın ortalamasıdır. İlk yıl tahminlerine yalnızca belirtilen ek ücretler dahildir. Kurumsal teklifler de listelenir. 12 ayı aşan taahhütlerde sonraki aylar toplama dahil değildir.</p>
+<p class="notice">Kartlardaki aylık fiyat ilk yılın ortalamasıdır. İlk yıl tahminlerine yalnızca belirtilen ek ücretler dahildir. Kurumsal teklifleri müşteri türünden seçebilirsin. Taahhüt toplamı, sözleşmenin tüm aylarını ve belirtilen ek ücretleri kapsar. Belirtilmeyen modem ve kurulum ücretleri hariçtir.</p>
 
 <section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
 <div class="filter-row"><strong>Sıralama</strong><div id="sort" role="group" aria-label="Teklifleri sırala">
