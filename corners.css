@@ -13,3 +13,9 @@
 ), #guide summary::after {
   border-radius: var(--bdu-radius) !important;
 }
+
+/* Site-wide header wordmark */
+body > header > a[href="./"]:first-child,
+body > main > nav:first-child > a[href="./"]:first-child {
+  color: #0C3038;
+}
