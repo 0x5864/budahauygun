@@ -3,7 +3,7 @@
 :where(
   article, aside, section, dialog, details, summary, form, fieldset,
   button, select, textarea, input:not([type="radio"]):not([type="range"]),
-  [role="button"], .choices > *, .choices span, .choices img, .intro-photo,
+  [role="button"], .choices > *, span, .choices img, .intro-photo,
   .pill, .badge, .card, .cta, .tabs, .track, .track i, .switch, .scroll,
   .charges, .offer, .query, .bolt, .inspect, .boxes label, .mobile-brand small,
   #intro, #profile, #finder, #feeNote, #guide, #preview, #catalog, #packages,
