@@ -153,6 +153,14 @@ button:disabled{opacity:.55;cursor:default}
 <form id="finder">
 <div class="filters"><label>Hizmet Sağlayıcı<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
 <label>Hat işlemi<select id="kind"><option value="port">Numara taşıma</option><option value="new">Yeni hat</option><option value="stay">Mevcut hat</option><option value="all" selected>Tüm işlemler</option></select></label><label>Taahhüt<select id="term"><option value="">Tümü</option><option value="0">Taahhütsüz</option><option value="12">Taahhütlü</option></select></label><label>En az konuşma<select id="mins"><option value="">Fark etmez</option><option value="500">500 dk</option><option value="1000">1000 dk</option><option value="1250">1250 dk</option><option value="1500">1500 dk</option><option value="2000">2000 dk</option><option value="3000">3000 dk</option><option value="5000">5000 dk</option><option value="Infinity">Sınırsız</option></select></label><label>Sıralama<select id="sort"><option hidden disabled value="">Sütun sırası</option><option value="data">İnternet</option><option value="per">TL/GB</option><option value="price" selected>Fiyat</option></select></label>
+<label>Hattı kullanacak kişinin yaşı<select id="ageBand">
+<option value="general">Yaşa özel hariç</option>
+<option value="7">7–15</option>
+<option value="16">16</option>
+<option value="17">17–28</option>
+<option value="29">29–64</option>
+<option value="65">65+</option>
+</select></label>
 <label>Mevcut operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Yıllık tahmine telsiz kullanım ücreti dahildir. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
@@ -231,7 +239,19 @@ const unitPrice=t=>t.p*100/t.g
 const readFilter=id=>id==='network'?'':el(id)?.value??''
 const selectedNetworks=()=>Array.from(el('network').selectedOptions,o=>o.value).filter(Boolean)
 const matches=t=>fits(t,readFilter)
+// Each band starts at a catalog eligibility boundary. Unknown rules need review.
+function matchesAge(rule,band){
+  if(!rule)return true
+  switch(rule){
+    case '7–15 yaş': return band==='7'
+    case '7–16 yaş': return band==='7'||band==='16'
+    case '7–28 yaş': return ['7','16','17'].includes(band)
+    case '65 yaş ve üzeri': return band==='65'
+    default: return false
+  }
+}
 function fits(t,get){
+  if(!matchesAge(t.eligibility,get('ageBand')))return false
   const kind=get('kind'),cur=get('current')
   if(kind!=='all'&&t.existing!==(kind==='stay'))return false
   if(cur!==''&&((kind==='port'&&t.op===+cur)||(kind==='stay'&&t.op!==+cur)))return false
@@ -424,7 +444,7 @@ function addFilterRow(id,title,container=mobileFilters){
       else if(id==='sort'){
         direction=order===option.value?-direction:option.value==='data'?-1:1
         order=select.value=option.value
-      }else select.value=option.selected?({kind:'all',minGB:'0'}[id]||''):option.value
+      }else select.value=option.selected?({kind:'all',minGB:'0',ageBand:'general'}[id]||''):option.value
       catalog()
     }
     options.append(button)
@@ -442,7 +462,7 @@ function syncFilters(){
     if(id==='sort')button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕'
   }
 }
-for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
+for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',ageBand:'Hattı kullanacak kişinin yaşı',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
 const providerOptions=mobileFilters.querySelector('.network')
 const currentOptions=mobileFilters.querySelector('.current')
 for(const [source,target] of [[providerOptions,currentOptions],[currentOptions,providerOptions]]){
