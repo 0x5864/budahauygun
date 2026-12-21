@@ -137,6 +137,10 @@ button:disabled{opacity:.55;cursor:default}
 #packageList b{color:var(--blue);text-align:right;flex:0 0 30%}
 
 .mobile-plans #intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:22px 0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}.mobile-plans #intro .intro-copy{flex:1;min-width:0}.mobile-plans #intro h1,.mobile-plans #intro p{max-width:none;text-wrap:initial}.mobile-plans #intro .intro-photo{display:block;width:min(32%,474px);height:auto;flex:none;object-fit:contain;border-radius:16px;margin-left:auto}@media(max-width:700px){.mobile-plans #intro{gap:12px;margin:16px 0 22px}.mobile-plans #intro .intro-photo{width:34%;border-radius:10px}.mobile-plans #intro h1{font-size:clamp(23px,5vw,29px)}}
+
+#tray[hidden]{display:none!important}#tray{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9;background:linear-gradient(145deg,#215f90,#103758);color:#fffbef;box-shadow:0 7px 16px #53412838;border-radius:17px;padding:12px 18px;display:flex;align-items:center;gap:14px;max-width:96%;font-size:14px;flex-wrap:wrap}#tray select{max-width:215px;height:36px;border-radius:8px;color:#123567;background:#fff;padding:5px}#tray #compare{background:#fff;color:#155784;height:36px}#tray button:disabled{opacity:.5;cursor:default}.picking{padding-bottom:110px}#matrix{width:min(1070px,96%);max-height:90vh;padding:22px;border-radius:20px;border:1px solid #fff9eb;background:#f8f4ee;color:#102d49;box-shadow:0 12px 40px #29261e55}#matrix::backdrop{background:#29261ec2}.matrix-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.matrix-head h2{margin:0}#grid{overflow:auto;max-height:60vh;margin-top:12px;border:1px solid #d8e0e5;border-radius:12px;background:white}#grid table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:left}#grid th,#grid td{padding:12px;min-width:154px;vertical-align:top;border-bottom:1px solid #e1e6e9}#grid th{background:#f0eee8}#grid th:first-child{position:sticky;left:0;z-index:1;min-width:106px}#grid thead th{position:sticky;top:0;z-index:2}#grid thead th:first-child{z-index:3}#grid .best{background:#e4f2ff;color:#155784;font-weight:750}#grid button{background:none;color:#155784;text-decoration:underline;padding:0;height:auto;margin-top:6px}#grid a{color:#155784}#matrix p,#matrix small{font-size:13px}@media(max-width:760px){#tray{width:96%;gap:8px;padding:11px;justify-content:space-between;font-size:12px}#tray select{order:4;width:100%;max-width:100%}.picking{padding-bottom:145px}#matrix{padding:12px}#grid td,#grid th{min-width:125px;padding:10px 8px;font-size:13px}#grid th:first-child{min-width:85px}}
+
+#catalog .offer .pick{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-size:13px;color:#155784;padding-top:7px;border-top:1px solid #e1e6e9}#catalog .offer .pick input{width:18px;height:18px;margin:0;accent-color:#155784}#catalog .offer.picked{border-color:#155784;background:#edf5ff}#matrix .matrix-brand img{width:28px;height:22px;object-fit:contain}#matrix .matrix-brand{display:flex;align-items:center;gap:6px}#tray #empty,#tray #compare,#dismiss{background:#155784;color:white;border-radius:8px;padding:8px 12px}#tray #compare{background:white;color:#155784}
 </style><link rel="stylesheet" href="guide.min.css?v=operators-6"><link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 </head>
@@ -186,6 +190,7 @@ const sourceLink=url=>'<a href="'+url+'" target="_blank" rel="noopener">Bilgi ka
 const charge=kind=>fees.annual+(kind==='new'?fees.newLine:0)
 const annualCost=(t,kind)=>t.p*100*payments(t)+charge(t.existing?'stay':kind)
 const yearly=t=>annualCost(t,el('kind').value)
+const externalHref=t=>t.source||sources[t.op]
 const href=t=>'?tarife='+t.id+'&islem='+el('kind').value
 
 networks.forEach((name,i)=>{
@@ -250,12 +255,12 @@ function sorted(){
 }
 function sync(){
   const n=chosen.size
-  el('drop').replaceChildren(new Option('Seçimden çıkar…',''))
+  el('drop').replaceChildren(new Option('Seçilen tarifeyi çıkar',''))
   chosen.forEach(t=>el('drop').add(new Option(label(t),t.id)))
   el('tray').hidden=!n
   document.body.classList.toggle('picking',n>0)
   el('compare').disabled=n<2
-  put('chosen',n+' / 4 seçildi'+(n===1?' · Bir tane daha seç':''))
+  put('chosen',n+' / 4 tarife seçildi')
   for(const box of el('catalog').querySelectorAll('input[type=checkbox]')){
     box.checked=chosen.has(box.value)
     box.disabled=!box.checked&&n>=4
@@ -317,13 +322,14 @@ function catalog(){
     const check='<input type="checkbox" aria-label="'+label(t)+' seç" value="'+t.id+'">'
     const op='<a href="?operator='+slugs[t.op]+'"><img class="operator-logo" src="logos/'+slugs[t.op]+'.png" alt="">'+company(t)+'</a>'
     return `<article class="offer" data-id="${t.id}">
-      <div class="mobile-brand">${op}<small>${typeOf(t)}</small>${check}</div>
-      <a class="campaign" href="${href(t)}">${t.name}</a>
+      <div class="mobile-brand">${op}<small>${typeOf(t)}</small></div>
+      <a class="campaign" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">${t.name}</a>
       <strong>${t.p} TL<small>/${period(t)}</small></strong>
       <div class="allowance">${t.g} GB · ${t.minutes} dk${t.sms?' · '+t.sms+' SMS':''}</div>
       <div class="conditions">${termOf(t)} · ${access(t)}${t.eligibility?' · '+t.eligibility:''}</div>
       <div class="estimate">Aylık ort. ${money(yearly(t)/12)}</div>
-      <a class="inspect" href="${href(t)}">İncele ↗</a>
+      <a class="inspect" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">İncele ↗</a>
+      <label class="pick">${check}Karşılaştır</label>
     </article>`
   }).join('')
   list.innerHTML=content
@@ -337,7 +343,7 @@ el('catalog').onchange=e=>{
 }
 el('catalog').onclick=e=>{
   const row=e.target.closest('[data-id]')
-  if(row&&!e.target.closest('input,a,button')&&!window.getSelection().toString())location.href=href(offers.find(t=>t.id===row.dataset.id))
+  if(row&&!e.target.closest('input,a,button,label')&&!window.getSelection().toString())window.open(externalHref(offers.find(t=>t.id===row.dataset.id)),'_blank','noopener,noreferrer')
 }
 function matrix(){
   const items=[...chosen.values()]
@@ -351,7 +357,7 @@ function matrix(){
   put('basis',items.length+' tarife · '+el('kind').selectedOptions[0].text+' · 2026 ücretleri sabit varsayılmıştır.')
   el('grid').innerHTML='<table><thead><tr><th>Tarife</th>'+items.map(t=>`<th scope="col">
       <div class="matrix-brand"><img src="logos/${slugs[t.op]}.png" alt="">${company(t)}</div>
-      <a href="${href(t)}">${t.name}</a>
+      <a href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">${t.name}</a>
       <button data-remove="${t.id}" aria-label="${company(t)} ${t.name} tarifesini kaldır">Kaldır</button>
     </th>`).join('')+'</tr></thead><tbody>'+
     line('Paket ücreti',t=>t.p*100,null,x=>money(x)) + line('Dönem',t=>t.pre?period(t):'Aylık')+
@@ -359,7 +365,7 @@ function matrix(){
     line('İnternet',t=>t.g,Math.max,x=>x+' GB')+
     line('Dakika',t=>t.minutes,Math.max)+line('SMS',t=>t.sms,Math.max,x=>x??'Belirtilmemiş')+
     line('GB maliyeti',unitPrice,Math.min,money)+line('Hat tipi',typeOf)+line('Başvuru',access)+line('Taahhüt',termOf)+line('Koşullar',t=>t.condition)+
-    line('Son kontrol',t=>t.date+' · '+sourceLink(t.source))+'</tbody></table>'
+    line('Son kontrol',t=>t.date)+line('Tarifeyi incele',t=>'<a href="'+externalHref(t)+'" target="_blank" rel="noopener noreferrer">İncele ↗</a>')+'</tbody></table>'
 }
 el('grid').onclick=e=>{if(e.target.dataset.remove){chosen.delete(e.target.dataset.remove);sync();matrix()}}
 el('compare').onclick=()=>{matrix();el('matrix').showModal();el('grid').scrollTo(0,0)}
