@@ -31,7 +31,8 @@
 @media(min-width:701px){#finder #clear{margin-left:calc(var(--label-width) + 12px)}}
 #finder .max-cost{margin:6px 0;flex-wrap:wrap}
 #finder .max-cost label{display:flex;flex-direction:row;color:var(--ink);font-weight:650;font-size:14px;margin:0;gap:16px}
-#finder #custom{flex:none;margin:0;background:white;color:#155784;border:1px solid #155784;border-radius:8px;height:32px;padding:0 9px;font-size:16px;width:128px;box-shadow:none}
+#finder #custom,#savings input{margin:0;height:32px;padding:0 9px;font-size:16px;width:128px}
+#finder #custom{flex:none;background:white;color:#155784;border:1px solid #155784;border-radius:8px;box-shadow:none}
 
 @media(max-width:700px){.filter-line:not(.max-cost){display:block;margin-top:6px}.filter-options{margin:0 -4px}}
 
