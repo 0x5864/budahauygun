@@ -7,7 +7,7 @@
 html body, html body.landing { background: var(--page-bg) }
 body.landing .choices > :is(a,article),
 body #profile, body #savings, body #packages, body .charges,
-body #offers article, body #catalog .offer, body.broadband main section > article,
+body #offers article, body.broadband main section > article,
 body main aside, body #bildir, body main .panel, body .watch, body .notice:not(p),
 body:not([class]) main form, body main section[aria-label="Hız ölçer"], body .pageMenus div,
 body #matrix, body #matrix[open], body #matrix #grid, body #grid table {
@@ -27,7 +27,15 @@ body main select:not(#drop), body #savings li, body #savings li:first-child {
   color: #103e60;
   border: 0;
 }
-body #catalog .offer.picked, body #offers article.picked,
+body #catalog .offer {
+  background: #fffbe6;
+  border: 0;
+  box-shadow: 0 2px 7px #5552;
+}
+body #catalog .offer.picked {
+  box-shadow: inset 0 0 0 2px #155784, 0 2px 7px #5552;
+}
+body #offers article.picked,
 body #plans .filter-options button[aria-pressed=true],
 body #provider label:has(:checked), body #type label:has(:checked), body #term label:has(:checked),
 body :is(#gauges,#sort) button[aria-pressed=true] {
