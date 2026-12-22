@@ -215,10 +215,14 @@ function renderMatrix(){
 }
 byId('compare').onclick=()=>{if(pickedPlans.size>=2){renderMatrix();matrix.showModal()}}
 
+function customerType() {
+  return byId('customer').querySelector('input:checked').value
+}
 function matchesCustomer(plan, customer) {
-  return customer === 'all' || (customer === 'business' ? plan.individual === false : plan.individual !== false)
+  return customer === 'business' ? plan.individual === false : plan.individual !== false
 }
 function refresh() {
+  const customer = customerType()
   const selectedSpeeds = speeds.filter(speed => activeSpeeds.has(speed))
   for (const button of gauges.children) {
     button.setAttribute('aria-pressed',String(activeSpeeds.has(Number(button.value))))
@@ -229,7 +233,7 @@ function refresh() {
   const bill = byId('bill')
   const capped = bill.value !== ''
   const offers = plans.filter(plan =>
-    matchesCustomer(plan, byId('customer').value) &&
+    matchesCustomer(plan, customer) &&
     (!activeSpeeds.size || activeSpeeds.has(speedTier(plan.speed))) &&
     matches('provider',plan.provider) && matches('type',plan.type) && matches('term',plan.term === 'unknown' ? 'unknown' : plan.months ? 'committed' : 'free'))
   const existing = byId('existingDsl')
@@ -327,8 +331,9 @@ filters.oninput = event => {
 byId('provider').oninput = refresh
 byId('existingDsl').onchange = refresh
 function pruneCustomerSelection() {
+  const customer = customerType()
   for (const plan of pickedPlans) {
-    if (!matchesCustomer(plan, byId('customer').value)) pickedPlans.delete(plan)
+    if (!matchesCustomer(plan, customer)) pickedPlans.delete(plan)
   }
 }
 byId('customer').onchange = () => {
@@ -336,7 +341,7 @@ byId('customer').onchange = () => {
   refresh()
 }
 function clearOptions() {
-  byId('customer').value = 'personal'
+  byId('customer').querySelector('[value="personal"]').checked = true
   byId('existingDsl').checked = false
   pruneCustomerSelection()
   for (const field of document.querySelectorAll('#provider :checked,.filters :checked')) field.checked = false
