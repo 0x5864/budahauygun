@@ -37,3 +37,16 @@ body #grid th, body #grid th:first-child, body #grid thead th { background: var(
 body #grid td.best { background:#155784; color:white }
 body #offers p, body #offers small, body #catalog .offer, body #matrix > small,
 body #basis, body main p.notice, body #intro p { color:#24455c }
+
+/* Keep filter choices separate from actions. */
+body header .pageMenus details summary,
+body #finder #clear, body #clear, body #catalog .offer .inspect,
+body #offers article > a, body #profile #compareDetail,
+body #tray :is(#compare,#empty), body #matrix #dismiss,
+body #start, body #bildir a, body.broadband article a.query,
+body main button[type=submit], body #apply, body #download,
+body main button.secondary {
+  background: #010101;
+  border-color: #010101;
+  color: #fff;
+}
