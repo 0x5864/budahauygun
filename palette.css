@@ -38,6 +38,14 @@ body #grid td.best { background:#155784; color:white }
 body #offers p, body #offers small, body #catalog .offer, body #matrix > small,
 body #basis, body main p.notice, body #intro p { color:#24455c }
 
+/* Unify text across the page-specific themes, including inline link colors. */
+body, body :where(a,article,aside,b,button,caption,code,dd,details,dialog,div,dt,em,fieldset,footer,form,h1,h2,h3,h4,h5,header,i,input,label,legend,li,main,nav,option,output,p,section,select,small,span,strong,summary,table,td,textarea,th,time) {
+  color: #010101 !important;
+}
+body #tray #chosen, body #grid td.best, body #grid td.best * {
+  color: white !important;
+}
+
 /* Keep filter choices separate from actions. */
 body header .pageMenus details summary,
 body #finder #clear, body #clear, body #catalog .offer .inspect,
@@ -48,5 +56,5 @@ body main button[type=submit], body #apply, body #download,
 body main button.secondary {
   background: #010101;
   border-color: #010101;
-  color: #fff;
+  color: #fff !important;
 }
