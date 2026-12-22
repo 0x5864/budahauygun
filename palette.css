@@ -1,6 +1,6 @@
 :root {
-  --page-bg: #A0C8DE;
-  --box-bg: #A4DEFC;
+  --page-bg: #F5F5F5;
+  --box-bg: #F9FAFC;
 }
 html body, html body.landing { background: var(--page-bg) }
 body.landing .choices > :is(a,article),
