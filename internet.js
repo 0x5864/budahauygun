@@ -58,49 +58,39 @@ const providerLists = {
   digiturk:'https://www.digiturk.com.tr/tv-ve-internet-paketleri'
 }
 
-// Kuruş cinsinden. Eksik dönemleri ve çelişkili fiyatları tahmin etme.
-function commitmentCost(row) {
-  if(!Number.isInteger(row.months)||row.months<=0||row.disputed)return null
-  const periods=row.periods.length?row.periods:[[row.months,row.price]]
-  let remaining=row.months
-  let cost=Math.round((row.extra??0)*100)
-  for(const [months,price] of periods){
-    if(!Number.isInteger(months)||months<=0||!Number.isFinite(price)||price<0)return null
-    const used=Math.min(remaining,months)
-    cost+=used*Math.round(price*100)
-    remaining-=used
-    if(!remaining)break
-  }
-  return remaining||!Number.isSafeInteger(cost)?null:cost
-}
 function commitmentLabel(plan){
-  const cost=commitmentCost(plan)
-  if(cost===null)return plan.months||plan.disputed?'Taahhüt toplamı doğrulanamadı':'Taahhüt yok'
-  return plan.months+' ay toplamı '+money(cost)
+  if(plan.commitment===null)return plan.months||plan.disputed?'Taahhüt toplamı doğrulanamadı':'Taahhüt yok'
+  return plan.months+' ay toplamı '+money(plan.commitment)
+}
+function pricePlan(plan, eligibleExisting) {
+  const fees = internetCosts(plan, eligibleExisting)
+  const periods = plan.periods.length ? plan.periods : [[12,plan.price]]
+  let note = periods.map(([months,price]) => (plan.periods.length ? months + ' ay ' : '') + money(price * 100) + '/ay').join(', sonra ') + '.'
+  if (fees.mismatch) note += ' Ödeme planı ilanla farklı. Hesapta ilan fiyatı ' + money(plan.price * 100) + '/ay kullanıldı.'
+  if (fees.conflict) note += ' İlan adı ve taahhüt bilgisi çelişiyor. Sağlayıcıdan doğrula.'
+  if (plan.existingExtra != null) {
+    note += fees.existing ? ' Mevcut müşteriye kurulum ve aktivasyon ücretsiz.' :
+      ' Yeni müşteri için toplam ' + money(fees.extra) + ' kurulum ve aktivasyon 12 taksitle dahil. Damga vergisi hariç.'
+    note += ' Modem dahil. Fiyat değişebilir.'
+  } else if (fees.extra) {
+    note += ' İlk yıl ek ücretleri dahil (' + money(fees.extra) + ').'
+  }
+  if (fees.modem) note += ' FTTH modem bedeli ' + money(fees.modem) + '/ay toplamlara dahil.'
+  if (plan.logo === 'turk-telekom' && plan.individual === false) {
+    note += ' Yeni kurumsal abone, yalın internet.'
+    if (!fees.modem) note += plan.speed === 100 ? ' İşyerine kadar fiberde 85 TL/ay modem ayrıca alınır.' : ' İsteğe bağlı modem hariç.'
+  }
+  plan.total = fees.total
+  plan.commitment = fees.commitment
+  plan.firstYearExtras = fees.extra + fees.modem * 12
+  plan.disputed = fees.conflict || fees.mismatch
+  plan.note = note
+  plan.term = fees.conflict ? 'unknown' : plan.months === 12 ? 'year' : String(plan.months || 'free')
 }
 function catalogPlan(row) {
-  const conflict = row.months && row.name.includes('Taahhütsüz')
-  const term = conflict ? 'unknown' : row.months === 12 ? 'year' : String(row.months || 'free')
-  const warning = conflict ? ' İlan adı ve taahhüt bilgisi çelişiyor. Sağlayıcıdan doğrula.' : ''
-  const periods = row.periods.length ? row.periods : [[12,row.price]]
-  const mismatch = periods[0][1] !== row.price && periods[0][1] !== 0
-  let remaining = 12
-  let total = 0
-  for (const [months,price] of periods) {
-    const count = Math.min(remaining,months)
-    total += count * Math.round(price * 100)
-    remaining -= count
-  }
-  let note = periods.map(([months,price]) => (row.periods.length ? months + ' ay ' : '') + money(price * 100) + '/ay').join(', sonra ') + '.'
-  if (mismatch) {
-    total = Math.round(row.price * 100) * 12
-    note += ' Ödeme planı ilanla farklı. Hesapta ilan fiyatı ' + money(row.price * 100) + '/ay kullanıldı.'
-  }
-  if (row.extra) {
-    total += Math.round(row.extra * 100)
-    note += ' İlk yıl ek ücretleri dahil (' + money(row.extra * 100) + ').'
-  }
-  plans.push({...row,term,total,disputed:Boolean(warning || mismatch),note:note + warning})
+  const plan = {...row}
+  pricePlan(plan, false)
+  if (plan.total !== null) plans.push(plan)
 }
 const coverageOperators = new Set([
   'turk-telekom','superonline','turknet','vodafone','digiturk','turksat-kablonet','millenicom'
@@ -205,7 +195,7 @@ function renderMatrix(){
     ['Bağlantı türü',p=>p.type||'Belirtilmemiş'],
     ['Taahhüt',p=>p.term==='unknown'?'Belirsiz':p.months?p.months+' ay':'Taahhütsüz'],
     ['Müşteri türü',p=>p.individual===false?'Kurumsal':'Bireysel'],
-    ['Belirtilen ek ücret',p=>p.extra?money(p.extra*100):'Belirtilmemiş'],
+    ['İlk yıl ek ücretleri',p=>p.firstYearExtras || p.existingExtra != null ? money(p.firstYearExtras) : 'Belirtilmemiş'],
     ['Modem hediyesi',p=>p.gift?'Var':'Belirtilmemiş'],
     ['Taahhüt boyunca tahmini tutar',commitmentLabel],
     ['Ödeme planı',p=>p.note]
@@ -242,6 +232,11 @@ function refresh() {
     matchesCustomer(plan, byId('customer').value) &&
     (!activeSpeeds.size || activeSpeeds.has(speedTier(plan.speed))) &&
     matches('provider',plan.provider) && matches('type',plan.type) && matches('term',plan.term === 'unknown' ? 'unknown' : plan.months ? 'committed' : 'free'))
+  const existing = byId('existingDsl')
+  byId('dslChoice').hidden = !offers.some(plan => plan.existingExtra != null)
+  for (const plan of plans) {
+    if (plan.existingExtra != null) pricePlan(plan, existing.checked)
+  }
   const limit = capped ? cents('bill') : Infinity
   const visible = offers.filter(plan => bill.validity.valid && Math.round(plan.total/12) <= limit)
   visible.sort((a,b) => a.total - b.total)
@@ -290,7 +285,7 @@ function refresh() {
     price.title = 'Aylık ortalama'
     const payment = document.createElement('p')
     payment.className = 'payment'
-    const schedule = plan.periods?.length > 1 || plan.extra || plan.disputed ? plan.note : ''
+    const schedule = plan.periods?.length > 1 || plan.firstYearExtras || plan.existingExtra != null || plan.individual === false || plan.disputed ? plan.note : ''
     const notes = [plan.months ? commitmentLabel(plan) : '',schedule]
     const detail = operatorPage(plan)
     const url = detail || providerLists[plan.logo]
@@ -330,6 +325,7 @@ filters.oninput = event => {
   refresh()
 }
 byId('provider').oninput = refresh
+byId('existingDsl').onchange = refresh
 function pruneCustomerSelection() {
   for (const plan of pickedPlans) {
     if (!matchesCustomer(plan, byId('customer').value)) pickedPlans.delete(plan)
@@ -341,6 +337,7 @@ byId('customer').onchange = () => {
 }
 function clearOptions() {
   byId('customer').value = 'personal'
+  byId('existingDsl').checked = false
   pruneCustomerSelection()
   for (const field of document.querySelectorAll('#provider :checked,.filters :checked')) field.checked = false
 }
