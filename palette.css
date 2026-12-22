@@ -28,6 +28,7 @@ body main select:not(#drop), body #savings li, body #savings li:first-child {
   border: 0;
 }
 body #catalog .mobile-brand small, body #offers h3 small {
+  --bdu-radius: 0;
   background: #fffbe6;
   box-shadow: 0 1px 4px #5553;
 }
