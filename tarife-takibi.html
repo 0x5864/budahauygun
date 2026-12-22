@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F3EA">
+<title>Fiyat takibi ve taahhüt hatırlatması · BuDahaUygun</title>
+<meta name="description" content="Mobil tarife hedef fiyatını kaydet, katalogdaki değişimleri takip et ve taahhüt bitişini takvimine ekle.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3ea;color:#0c3038;font:16px/1.55 system-ui,sans-serif}header,main,footer{width:min(1080px,92%);margin:auto}header{min-height:72px;border-bottom:1px solid #d9d9d0;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{text-decoration:none;font-weight:700}header a:first-child{font-size:clamp(18px,4vw,25px);letter-spacing:-.9px;color:#0c3038}a{color:#145784;text-underline-offset:3px}h1{font-size:clamp(29px,4vw,44px);line-height:1.16;letter-spacing:-.04em;margin:30px 0 8px}h2{font-size:21px;line-height:1.3;margin:0 0 8px}p{margin:8px 0 16px;color:#435c60}main>p{max-width:780px}.layout{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start;margin:24px 0}.panel{padding:clamp(16px,3vw,26px);background:#fffdf8;border:1px solid #dedbd2;border-radius:8px;min-width:0}label{display:grid;gap:5px;font-size:14px;font-weight:650;margin:12px 0}input,select,button{font:inherit;border-radius:8px;min-height:44px}input,select{background:white;width:100%;min-width:0;color:#0c3038;border:1px solid #99acb1;padding:10px}button{background:#145784;color:white;padding:10px 14px;border:0;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e4edf1;color:#145784}.remove{background:transparent;color:#145784;padding:4px 8px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}small,.hint{font-size:13px;color:#435c60}#selectionDetails{margin:3px 0 10px}.notice{background:#e9f2f4;border:1px solid #c3dbe3;border-radius:8px;padding:12px;font-size:14px;margin:12px 0}.list{display:grid;gap:10px}.watch{padding:13px;border:1px solid #d9e0df;border-radius:8px;background:white;overflow-wrap:anywhere}.watch p{font-size:14px;margin:6px 0}.watch strong{font-size:16px}.watch .status{font-weight:650;color:#145784}.watch .reached{color:#186439}.watch .unavailable{color:#9b441b}#reminderResult{font-size:14px;overflow-wrap:anywhere}footer{padding:0 0 36px;font-size:14px}:focus-visible{outline:3px solid #207bb6;outline-offset:3px}[hidden]{display:none!important}@media(max-width:760px){.layout{grid-template-columns:1fr}header a:last-child{font-size:13px}}
+</style>
+</head><body>
+<header><a href="./">Bu daha uygun</a><a href="mobil.html">← Mobil tarifeler</a></header>
+<main>
+<h1>Fiyat takibi ve taahhüt hatırlatması</h1>
+<p>Hedef fiyatını belirle. Bu sayfayı tekrar açtığında katalogdaki değişimleri gör. Taahhüdün bitmeden önce kontrol etmek için takvimine bir hatırlatma ekle.</p>
+<noscript><p class="notice">Bu araç için JavaScript açık olmalı.</p></noscript>
+<div class="layout">
+<section class="panel" aria-labelledby="priceTitle">
+<div class="row"><h2 id="priceTitle">Mobil fiyat takibi</h2><button id="refresh" class="secondary" type="button">Yeniden kontrol et</button></div>
+<p id="catalogStatus" class="hint" role="status">Katalog yükleniyor…</p>
+<form id="watchForm">
+<label>Operatör ve tarife<select id="plan" required disabled><option value="">Tarife seç</option></select></label>
+<p id="selectionDetails" class="hint"></p>
+<label>Hedef paket ücreti (TL)<input id="target" type="number" min="0.01" max="999999" step=".01" inputmode="decimal" required placeholder="Örn. 300"></label>
+<small id="periodHint">Hedef, seçilen paketin kendi ücret dönemi içindir. Ek ücretler dahil değildir.</small>
+<div class="actions"><button id="saveWatch" type="submit" disabled>Takibe al</button></div>
+</form>
+<p id="watchFeedback" role="status" class="hint"></p>
+<h2>Takip ettiklerim</h2>
+<div id="watches" class="list"></div>
+</section>
+<section class="panel" id="hatirlatma" aria-labelledby="reminderTitle">
+<h2 id="reminderTitle">Taahhüt hatırlatması</h2>
+<p>Mobil veya ev interneti taahhüdünün bitiş tarihini seç.</p>
+<form id="reminderForm">
+<label>Taahhüt bitiş tarihi<input id="endDate" type="date" required></label>
+<label>Ne kadar önce kontrol edelim?<select id="lead"><option value="7">7 gün önce</option><option value="14">14 gün önce</option><option value="30" selected>30 gün önce</option></select></label>
+<div class="actions"><button type="submit">Hatırlatmayı kaydet</button></div>
+</form>
+<div id="reminderResult" class="notice" role="status">Henüz hatırlatma eklemedin.</div>
+<div class="actions"><button id="download" type="button" disabled>Takvim dosyasını indir (.ics)</button><button id="removeReminder" class="secondary" type="button" hidden>Hatırlatmayı sil</button></div>
+<small>Dosyayı takvim uygulamana ekle ve bildirim ayarlarını kontrol et. Site kapalıyken kendi başına bildirim göndermez.</small>
+</section></div>
+<p class="notice" id="privacy">Kayıtlar yalnız bu tarayıcıda saklanır. Hesap, e-posta ve telefon numarası gerekmez. Tarayıcı verilerini silersen kayıtlar silinir. Fiyat takibi katalog verisiyle sınırlıdır; operatörden anlık fiyat veya kişisel uygunluk sorgulamaz. Başvurmadan önce resmî koşulları kontrol et.</p>
+</main><footer><a href="hakkimizda.html">Verileri nasıl değerlendiriyoruz?</a> · <a href="mobil.html">Mobil karşılaştırma</a> · <a href="ev-interneti.html">Ev interneti</a></footer>
+<script defer src="tarife-takibi.js?v=1"></script></body></html>
