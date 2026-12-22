@@ -1,10 +1,10 @@
 name: Katalog denetimi
 on:
   pull_request:
-    paths: ['tarifeler.js', 'internet-catalog.js', 'scripts/catalog-*', 'scripts/tarife-takibi.test.cjs', 'tarife-takibi.js', 'tarife-takibi.html', '.github/workflows/catalog-audit.yml']
+    paths: ['tarifeler.js', 'internet-catalog.js', 'internet.js', 'internet-cost.js', 'ev-interneti.html', 'scripts/catalog-*', 'scripts/tarife-takibi.test.cjs', 'tarife-takibi.js', 'tarife-takibi.html', '.github/workflows/catalog-audit.yml']
   push:
     branches: [main]
-    paths: ['tarifeler.js', 'internet-catalog.js', 'scripts/catalog-*', 'scripts/tarife-takibi.test.cjs', 'tarife-takibi.js', 'tarife-takibi.html', '.github/workflows/catalog-audit.yml']
+    paths: ['tarifeler.js', 'internet-catalog.js', 'internet.js', 'internet-cost.js', 'ev-interneti.html', 'scripts/catalog-*', 'scripts/tarife-takibi.test.cjs', 'tarife-takibi.js', 'tarife-takibi.html', '.github/workflows/catalog-audit.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,5 +15,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: node --test scripts/catalog-audit.test.cjs scripts/tarife-takibi.test.cjs
+      - run: node --test scripts/catalog-*.test.cjs scripts/tarife-takibi.test.cjs
       - run: node scripts/catalog-audit.cjs
