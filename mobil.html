@@ -160,8 +160,10 @@ header{gap:6px}
 </style><link rel="stylesheet" href="guide.min.css?v=operators-6"><link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 <link rel="stylesheet" href="corners.css?v=8px-1">
-<link rel="stylesheet" href="page-menus.css?v=1">
+
 <link rel="stylesheet" href="palette.min.css?v=10">
+<link rel="stylesheet" href="page-menus.min.css?v=2">
+<script defer src="page-menus.js?v=2"></script>
 </head>
 <body class="mobile-plans" id="top">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Bu daha uygun</a>
@@ -172,17 +174,7 @@ header{gap:6px}
 </div></details>
 <details name="header-menu"><summary>Araçlar</summary><div><a href="cayma-bedeli-hesaplama.html?v=timing-1">Cayma bedeli hesapla</a><a href="#savings">Tasarruf hesapla</a><a href="tarife-takibi.html">Fiyat takibi ve taahhüt hatırlatması</a></div></details>
 </nav>
-<script>
-{
- const menus=document.querySelectorAll('.pageMenus details')
- document.addEventListener('click',e=>{
-   for(const menu of menus)if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false
- })
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape')for(const menu of menus)if(menu.open){menu.open=false;menu.querySelector('summary').focus()}
- })
-}
-</script></header>
+</header>
 <main>
 <div id="intro"><div class="intro-copy"><h1>Sana uygun <em>mobil tarifeyi bul</em></h1><p>İhtiyacına uygun seçenekleri filtrele, fiyatları ve kullanım haklarını karşılaştır.</p></div><img class="intro-photo" src="mobil-telefon.jpg" width="474" height="266" alt=""></div><div id="profile" hidden></div>
 <section id="plans" aria-label="Mobil tarife filtreleri">

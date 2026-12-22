@@ -17,3 +17,11 @@ header .pageMenus{gap:5px}
 .pageMenus summary{padding:0 8px;font-size:13px;gap:6px;min-height:40px}
 }
 @media(max-width:399px){header .pageMenus{width:100%}.pageMenus details{flex:1}.pageMenus summary{justify-content:center}}
+body header .pageMenus details:first-child summary:hover{background:#595959}
+header .pageMenus details:only-child div{left:auto;right:0}
+header .pageMenus a{letter-spacing:normal}
+header:has(.pageMenus details:only-child){gap:12px;flex-wrap:wrap;height:auto;min-height:68px}
+@media(max-width:540px){
+ header .pageMenus:has(details:only-child){width:auto}
+ header:has(.pageMenus details:only-child)>a:not(:first-child){order:1}
+}
