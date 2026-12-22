@@ -65,6 +65,8 @@ function audit(mobile,home,date) {
         else if(left<=14)report(id,'14 gün içinde bitiyor '+t.until)
       }
       if(t.months!=null&&(!Number.isInteger(t.months)||t.months<0)||!amount(t.extra??0))report(id,'Geçersiz taahhüt veya ek ücret',true)
+      if(t.monthlyModem!==undefined&&(!amount(t.monthlyModem)||t.monthlyModem===0||t.type!=='Fiber'))report(id,'Geçersiz aylık modem bedeli',true)
+      if(t.existingExtra!==undefined&&(!amount(t.existingExtra)||!amount(t.extra)||t.existingExtra>t.extra||t.logo!=='superonline'||!['ADSL','VDSL'].includes(t.type)||t.months))report(id,'Geçersiz mevcut müşteri ek ücreti',true)
       if(t.months&&/taahhütsüz/i.test(t.name))report(id,'İlan adı ve taahhüt çelişiyor')
       const p=t.periods
       if(!Array.isArray(p)||p.some(x=>!Array.isArray(x)||x.length!==2||!Number.isInteger(x[0])||x[0]<1||!amount(x[1])))report(id,'Geçersiz ödeme dönemi',true)
