@@ -1,7 +1,6 @@
 :root {
   --page-bg: #A0C8DE;
   --box-bg: #A4DEFC;
-  --box-edge: #74aecb;
 }
 html body, html body.landing { background: var(--page-bg) }
 body.landing .choices > :is(a,article),
@@ -11,7 +10,7 @@ body main aside, body #bildir, body main .panel, body .watch, body .notice:not(p
 body:not([class]) main form, body main section[aria-label="Hız ölçer"], body .pageMenus div,
 body #matrix, body #matrix[open], body #matrix #grid, body #grid table {
   background: var(--box-bg);
-  border-color: var(--box-edge);
+  border: 0;
   color: #102d49;
 }
 body.landing .choices > a:is(:hover,:focus-visible) h2,
@@ -22,14 +21,13 @@ body #savings input, body main input:is([type=number],[type=date],[type=search])
 body main select:not(#drop), body #savings li, body #savings li:first-child {
   background: var(--box-bg);
   color: #103e60;
-  border-color: #5587a2;
+  border: 0;
 }
 body #catalog .offer.picked, body #offers article.picked,
 body #plans .filter-options button[aria-pressed=true],
 body #provider label:has(:checked), body #type label:has(:checked), body #term label:has(:checked),
 body :is(#gauges,#sort) button[aria-pressed=true] {
-  border-color: #155784;
-  box-shadow: inset 0 0 0 1px #155784;
+  box-shadow: inset 0 0 0 2px #155784;
 }
 body #grid th, body #grid th:first-child, body #grid thead th { background: var(--page-bg); color:#102d49 }
 body #grid td.best { background:#155784; color:white }
