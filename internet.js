@@ -202,8 +202,9 @@ function renderMatrix(){
   ]
   for(const [label,format,metric,direction] of rows){
     const row=body.insertRow();cell(row,label,true)
-    const best=metric?Math[direction](...selected.map(metric)):null
-    for(const p of selected) cell(row,format(p),false,Boolean(metric&&metric(p)===best))
+    const values = metric ? selected.map(metric) : []
+    const best = new Set(values).size > 1 ? Math[direction](...values) : null
+    for(const p of selected) cell(row,format(p),false,best !== null && metric(p) === best)
   }
   const links=body.insertRow();cell(links,'Tarifeyi incele',true)
   for(const p of selected){

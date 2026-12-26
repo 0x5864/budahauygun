@@ -1,0 +1,133 @@
+:root {
+  --page-bg:#f4f7fb;
+  --box-bg:white;
+  --ink:#112c49;
+  --muted:#49627a;
+  --line:#d6e1ec;
+  --blue:#095db2;
+  --tint:#e6f2ff;
+  --action:#095db2;
+  --card-shadow:0 2px 5px #12386008,0 0 0 1px var(--line);
+  --control-shadow:inset 0 0 0 1px var(--line);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --page-bg:#0c1522;
+    --box-bg:#152338;
+    --ink:#eef5ff;
+    --muted:#b2c7df;
+    --line:#334961;
+    --blue:#91caff;
+    --tint:#203d60;
+    --action:#1465b6;
+  }
+}
+html body,html body :where(header,main,nav,footer,dialog,button,label,div,a,span,summary,select,input,article,section,h1,h2,h3,strong,b,small,em,th,td,p,details){
+  color:var(--ink)!important
+}
+body header{border-color:var(--line);padding-block:13px}
+body .brand,body #intro em,body main summary,body main p a,body footer a{color:var(--blue)!important}
+body header .pageMenus details summary,body header .pageMenus details[open] summary,
+body #finder #clear,body.broadband #clear,body #matrix #dismiss{
+  background:var(--box-bg);color:var(--blue)!important;box-shadow:var(--control-shadow);border:0
+}
+body header .pageMenus details[open] summary,body header .pageMenus summary:hover,
+body header .pageMenus a:hover,body #clear:hover{background:var(--tint)}
+body header .pageMenus a[aria-current]{color:var(--blue)!important;font-weight:750;box-shadow:inset 3px 0 var(--blue);background:var(--box-bg)}
+body :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body.landing .choices>:is(a,article){padding:12px 12px 24px}
+body.landing .choices img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;outline:none}
+body.landing .choices a:is(:hover,:focus-visible){box-shadow:0 0 0 2px var(--blue),0 16px 32px #13467a24}
+body.landing .choices a span,body #offers article>a,body #catalog .offer .inspect{
+  color:white!important;background:var(--action);border:none;box-shadow:none
+}
+body.landing .choices a span b{color:white!important}
+body.landing .choices article span{background:var(--tint)}
+body.landing .choices p,body #intro p,body #offers p,body #offers small,body #dslHelp,body main p.notice,body #catalog .conditions,body #matrix p{color:var(--muted)!important}
+body:is(.broadband,.mobile-plans) #intro{display:flex;align-items:center;justify-content:space-between;background:none;box-shadow:none;border:none;padding:0;margin:16px 0;gap:16px}
+body #intro .intro-copy :is(h1,p){max-width:none;margin:0;text-align:left}
+body #intro .intro-copy h1{font-size:clamp(25px,2.5vw,36px);letter-spacing:-.04em;line-height:1.18}
+body #intro .intro-copy p{margin-top:6px;font-size:15px}
+body:is(.broadband,.mobile-plans) #intro img.intro-photo{width:24%;height:96px;object-fit:cover}
+.option-rail{position:relative;min-width:0;flex:1}
+body .option-rail>:first-child{margin:0;scrollbar-width:none;scroll-padding-inline:40px}
+body .option-rail>button{position:absolute;top:50%;transform:translateY(-50%);translate:none!important;width:32px;height:32px;padding:0;border:1px solid var(--line);background:var(--box-bg);color:var(--blue)!important;font:24px/1 system-ui;z-index:1}
+body .option-rail>button[hidden]{display:none}
+.option-rail>button:first-of-type{left:0;box-shadow:8px 0 12px 5px var(--page-bg)}
+.option-rail>button:last-of-type{right:0;box-shadow:-8px 0 12px 5px var(--page-bg)}
+body #plans .filter-options button,body :is(#provider,#customer,#term,#type) label,body :is(#gauges,#sort) button{height:35px;color:var(--ink)!important;box-shadow:var(--control-shadow)}
+body :is(#provider,.boxes) label:is(:hover,:has(:checked)),
+body :is(#gauges,#sort,#plans .filter-options) button:is(:hover,[aria-pressed=true]){
+  background:var(--tint);color:var(--blue)!important;box-shadow:inset 0 0 0 1.5px var(--blue)
+}
+body #gauges button :is(span,b),body #sort button span{color:inherit!important}
+body #provider img,body .filter-options img,body #offers h3 img,body .operator-logo{background:white;border-radius:5px;padding:2px}
+body #offers h3 img{width:56px;height:30px}
+body.broadband #clear{margin:0;justify-self:end}
+.broadband .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 15px}
+.broadband .filters .filter-row{grid-column:1}
+.broadband .budget{grid-area:1/2}
+body #bill,body #finder input{background:var(--box-bg);color:var(--ink)!important}
+body #dslChoice{padding:12px 16px;border-radius:10px;margin-top:10px;font-size:13px}
+body #dslHelp{margin:4px 0 0;font-size:12px;line-height:1.45}
+body.broadband .tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0 10px}
+body .tools #heading{margin:0;font-size:20px;letter-spacing:-.025em}
+.tools .filter-row strong{flex-basis:auto}
+body #offers:has(article){gap:15px}
+body #offers article{grid-template-rows:auto auto auto 1fr auto auto;gap:7px 12px;padding:17px;align-content:stretch}
+body #offers h3{font-size:16px}
+body #offers h3 small,body #catalog .mobile-brand small{background:var(--tint);color:var(--blue)!important;box-shadow:none;padding:4px 8px;border-radius:6px}
+body #offers p.campaign{color:var(--ink)!important;font-weight:600;font-size:14px}
+body #offers strong,body #catalog .offer .estimate{font-size:22px;letter-spacing:-.04em;color:var(--blue)!important}
+body #offers .payment{grid-column:1/-1}
+body #offers article>a{grid-area:5/2;margin:0}
+body #offers article .pick{grid-area:5/1;align-self:center;border:none;padding:0;font-size:13px}
+body #offers article.picked,body #catalog .offer.picked{background:var(--tint);box-shadow:inset 0 0 0 2px var(--blue)}
+body #tray:not([hidden]){background:#102e50;width:max-content;max-width:96%;flex-wrap:nowrap;gap:12px;padding:12px 16px;box-shadow:0 8px 30px #06193040}
+body #tray #chosen,body #tray #empty{color:white!important;background:transparent;border:none;box-shadow:none;margin:0;padding:0 6px;height:auto}
+body #tray #compare{background:white;color:#103f74!important;border:0}
+body #tray #drop{background:#203f62;color:white!important;border:1px solid #7391b2;min-width:0}
+body:has(#matrix[open]) #tray{display:none}
+body:has(#tray:not([hidden])){padding-bottom:110px}
+body #matrix::backdrop{background:#071d38a6}
+body #matrix #grid{max-height:58dvh;overflow:auto;scrollbar-gutter:stable;padding-bottom:16px;border-bottom:2px solid var(--line)}
+body #grid :is(th,td){border-color:var(--line);color:var(--ink)!important}
+html body #grid td.best,html body #grid td.best *{color:var(--blue)!important;background:var(--tint);font-weight:700}
+@media(max-width:1100px){
+  .broadband .filters{grid-template-columns:minmax(0,1fr) auto}
+  .broadband .budget{grid-area:3/1}
+  .broadband #clear{grid-area:3/2}
+  .broadband .filters .filter-row{grid-column:1/-1}
+}
+@media(max-width:700px){
+  body:is(.broadband,.mobile-plans) #intro img.intro-photo{display:none}
+  .broadband .filters{display:block}
+  body.broadband #clear{margin-block:6px}
+  body #tray:not([hidden]){display:grid;grid-template-columns:1fr auto;width:96%;gap:8px;padding:10px}
+  body #tray #drop{grid-area:2/1;width:100%}
+  body #tray #compare{grid-area:2/2}
+  body #offers strong{font-size:19px}
+  body #offers article{padding:13px}
+  body .tools .filter-row{display:flex}
+}
+body #plans #savings{padding:14px 18px;margin:15px 0}
+body #savings summary{font-size:16px;font-weight:700;cursor:pointer}
+body #savings input,body #timingResult:not(:empty),body #savings li,body #savings li:first-child{background:var(--tint);color:var(--ink)!important}
+body #catalog .offer{padding:16px;gap:7px 10px;align-content:stretch}
+body #catalog .offer .estimate{font-size:15px;letter-spacing:0}
+body #catalog .offer strong{font-size:21px;color:var(--blue)!important}
+body #catalog .offer .campaign{font-weight:600}
+body #catalog .offer .inspect{align-self:end}
+body #catalog .offer .pick{align-self:end;border-color:var(--line)}
+body #plans #finder .mobile-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.mobile-filters .filter-line{grid-column:1/-1}
+body #finder .mobile-filters #clear{grid-column:2;grid-row:10;margin:0}
+.mobile-filters .max-cost{grid-column:1;grid-row:10}
+body.landing .choices a h2::after{content:" ↗";color:var(--blue);font-size:.8em}
+body.landing .choices article h2::after{content:"Yakında";display:inline-block;margin-left:8px;font-size:12px;letter-spacing:0;vertical-align:middle;color:var(--muted)}
+body :is(#provider,.boxes) label:has(:focus-visible){outline-color:var(--blue)}
+@media(max-width:700px){
+  body #plans #finder .mobile-filters{display:block}
+  body #finder .mobile-filters #clear{margin-top:10px}
+}

@@ -164,6 +164,8 @@ header{gap:6px}
 <link rel="stylesheet" href="palette.min.css?v=12">
 <link rel="stylesheet" href="page-menus.min.css?v=4">
 <script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=1">
+<script defer src="filter-scroll.js?v=1"></script>
 </head>
 <body class="mobile-plans" id="top">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Bu daha uygun</a>
@@ -193,8 +195,8 @@ header{gap:6px}
 <label>Mevcut operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Yıllık tahmine telsiz kullanım ücreti dahildir. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
-<section id="savings" aria-labelledby="savingTitle">
-<h2 id="savingTitle">Şimdi mi geçmeli, beklemeli mi?</h2>
+<details id="savings">
+<summary id="savingTitle">Şimdi mi geçmeli, beklemeli mi?</summary>
 <p>Yukarıdan hat işlemini ve ihtiyacın olan en az internet ve konuşma miktarını seç. Yıllık giderini azaltabilecek en fazla üç seçeneği karşılaştır.</p>
 <div class="savingFields">
 <label>Şu an ayda ödediğin (TL)<input id="currentBill" type="number" min="0.01" max="99999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Örn. 750"></label>
@@ -207,7 +209,7 @@ header{gap:6px}
 <h3>Bugün geçersen ilk yıl</h3>
 <div id="savingResults" aria-live="polite" aria-atomic="true"></div>
 <small>Bugünkü tutarların 12 ay değişmediğini ve eski hattın giderinin sona erdiğini varsayıyoruz. Yeni hat ücretleri otomatik eklenir. Haklar paket dönemi içindir. <a href="hakkimizda.html">Hesaplama yöntemi</a></small>
-</section>
+</details>
 <a id="jumpFilters" href="#finder">☰ Filtrelere dön ↑</a><div id="results" tabindex="-1">
 <div class="row tools"><h2 id="count" role="status"></h2><button id="clear">Filtreleri temizle</button></div>
 <p id="explain"></p><div id="catalog"></div></div>
@@ -603,9 +605,9 @@ function addFilterRow(id,title,container=mobileFilters){
 function syncFilters(){
   const showCurrent=['port','stay'].includes(el('kind').value)
   const staying=el('kind').value==='stay'
-  mobileFilters.querySelector('.currentLine').parentElement.hidden=!staying
+  mobileFilters.querySelector('.currentLine').closest('.filter-line').hidden=!staying
   if(!staying)el('currentLine').value=''
-  currentOptions.parentElement.hidden=!showCurrent
+  currentOptions.closest('.filter-line').hidden=!showCurrent
   if(!showCurrent)el('current').value=''
   else currentOptions.scrollLeft=providerOptions.scrollLeft
   for(const button of el('plans').querySelectorAll('button[data-filter]')){
@@ -620,7 +622,7 @@ const providerOptions=mobileFilters.querySelector('.network')
 const currentOptions=mobileFilters.querySelector('.current')
 for(const [source,target] of [[providerOptions,currentOptions],[currentOptions,providerOptions]]){
   source.onscroll=()=>{
-    if(!currentOptions.parentElement.hidden)target.scrollLeft=source.scrollLeft
+    if(!currentOptions.closest('.filter-line').hidden)target.scrollLeft=source.scrollLeft
   }
 }
 const limitRow=document.createElement('div')
@@ -649,7 +651,11 @@ if(!selected&&operator<0&&params.has('liste')){
   if(chosen.size>1)el('compare').click()
   else if(chosen.size===1)location.replace(href([...chosen.values()][0]))
 }
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#savings')el('savings').open=true
+})
 if(location.hash==='#savings'){
+  el('savings').open=true
   try{
     const amount=sessionStorage.getItem('bdu:exitFee')
     const remaining=sessionStorage.getItem('bdu:monthsLeft')
