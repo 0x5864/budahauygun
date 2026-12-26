@@ -65,3 +65,25 @@ body main button.secondary {
   border-color: #010101;
   color: #fff !important;
 }
+
+header a.brand {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+header a.brand img.brand-logo {
+  display: block;
+  width: auto;
+  height: 36px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform .2s ease;
+}
+header a.brand:hover img.brand-logo {
+  transform: scale(1.02);
+}
+@media (max-width: 540px) {
+  header a.brand img.brand-logo {
+    height: 28px;
+  }
+}
