@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="internet.min.css?v=customer-1">
 <script defer src="internet-catalog.js?v=home-cost-1"></script>
 <script defer src="internet-cost.js?v=home-cost-1"></script>
-<script defer src="internet.js?v=compare-1"></script>
+<script defer src="internet.js?v=compare-2"></script>
 <link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 <link rel="stylesheet" href="corners.css?v=8px-1">
@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="palette.min.css?v=11">
 <link rel="stylesheet" href="page-menus.min.css?v=4">
 <script defer src="page-menus.js?v=2"></script>
-<link rel="stylesheet" href="comparison.min.css?v=1">
-<script defer src="filter-scroll.js?v=1"></script>
+<link rel="stylesheet" href="comparison.min.css?v=2">
+<script defer src="filter-scroll.js?v=2"></script>
 </head>
 <body class="broadband">
 <header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#155784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Bu daha uygun</a>
@@ -37,6 +37,7 @@
 </header>
 <main>
 <div id="intro"><div class="intro-copy"><h1>Sana uygun <em>ev internetini bul</em></h1><p>İhtiyacına uygun seçenekleri filtrele, hızları ve fiyatları karşılaştır.</p></div><img class="intro-photo" src="ev-interneti.jpg" width="474" height="307" alt=""></div>
+<div class="filter-panel">
 <div class="filter-row"><strong id="provider-title">Hizmet Sağlayıcı</strong><div id="provider" role="group" aria-labelledby="provider-title"></div></div>
 <div class="filter-row"><strong id="speed-title">Hız</strong><div id="gauges" role="group" aria-labelledby="speed-title"></div></div>
 <div class="filter-row"><strong id="customer-title">Müşteri türü</strong>
@@ -51,6 +52,7 @@
 <div class="budget"><label for="bill">Ödemek istediğin en yüksek aylık tutar</label><input id="bill" type="number" inputmode="decimal" min="0" step=".01" placeholder="TL"></div>
 </div>
 
+</div>
 <div id="dslChoice" class="notice" hidden>
 <label><input id="existingDsl" type="checkbox" autocomplete="off" aria-describedby="dslHelp"> Superonline Yalın ADSL/VDSL için mevcut müşteri koşullarını sağlıyorum</label>
 <p id="dslHelp">Taahhüdün yoksa veya bitmesine en fazla 90 gün kaldıysa geçiş mümkün olabilir. Altyapı ve kampanya geçişe uygun olmalı. Hattın aktif olmalı ve gecikmiş borcun bulunmamalı. İşaretlersen kurulum ve aktivasyon ücretleri hesaptan çıkarılır.</p>

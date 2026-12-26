@@ -288,7 +288,7 @@ function refresh() {
     unit.textContent = '/ay'
     price.append(unit)
     price.title = 'Aylık ortalama'
-    const payment = document.createElement('p')
+    const payment = document.createElement('div')
     payment.className = 'payment'
     const schedule = plan.periods?.length > 1 || plan.firstYearExtras || plan.existingExtra != null || plan.individual === false || plan.disputed ? plan.note : ''
     const notes = [plan.months ? commitmentLabel(plan) : '',schedule]
@@ -296,6 +296,13 @@ function refresh() {
     const url = detail || providerLists[plan.logo]
     if (url && !detail) notes.push('Operatörün paket listesi')
     payment.textContent = notes.filter(Boolean).join(' · ')
+    if (payment.textContent.length > 90) {
+      const details = document.createElement('details')
+      const summary = document.createElement('summary')
+      summary.textContent = notes[0] || 'Ücret ayrıntıları'
+      details.append(summary, document.createTextNode(notes.slice(1).filter(Boolean).join(' · ')))
+      payment.replaceChildren(details)
+    }
     card.append(title,campaign,price,specs,payment)
     if (url) {
       const link = document.createElement('a')
