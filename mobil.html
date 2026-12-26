@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F5F5F5">
 <title>BuDahaUygun · Mobil tarife karşılaştırma</title>
+<link rel="icon" type="image/svg+xml" href="logos/budahauygun-simge.svg?v=denge-1">
+<link rel="icon" type="image/png" href="logos/budahauygun-simge.png?v=denge-1">
 <meta name="description" content="Mobil tarifeleri aylık ücret, internet kotası, kampanya süresi ve geçiş masrafıyla karşılaştır. 12 aylık toplam maliyetini hesapla.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8ff;color:#102754;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
@@ -164,11 +166,11 @@ header{gap:6px}
 <link rel="stylesheet" href="palette.min.css?v=12">
 <link rel="stylesheet" href="page-menus.min.css?v=4">
 <script defer src="page-menus.js?v=2"></script>
-<link rel="stylesheet" href="comparison.min.css?v=3">
+<link rel="stylesheet" href="comparison.min.css?v=4">
 <script defer src="filter-scroll.js?v=2"></script>
 </head>
 <body class="mobile-plans" id="top">
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Bu daha uygun</a>
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
 <nav class="pageMenus" aria-label="Uygulamalar ve araçlar">
 <details name="header-menu"><summary>Uygulamalar</summary><div>
 <a href="mobil.html?v=menus-1" aria-current="page">Mobil telefon</a>
@@ -496,12 +498,12 @@ function catalog(){
     return `<article class="offer" data-id="${t.id}">
       <div class="mobile-brand">${op}<small>${typeOf(t)}</small></div>
       <a class="campaign" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">${t.name}</a>
-      <strong>${t.p} TL<small>/${period(t)}</small></strong>
+      <strong>₺${t.p.toLocaleString('tr-TR')}<small>/${period(t)}</small></strong>
       <div class="allowance">${t.g} GB · ${t.minutes} dk${t.sms?' · '+t.sms+' SMS':''}</div>
       <div class="conditions">${termOf(t)} · ${access(t)}${t.eligibility?' · '+t.eligibility:''}</div>
-      <div class="estimate">Aylık ort. ${money(yearly(t)/12)}</div>
-      <a class="inspect" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">İncele ↗</a>
+      <div class="estimate">Aylık ort. ₺${(yearly(t)/1200).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
       <label class="pick">${check}Karşılaştır</label>
+      <a class="inspect" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">İncele ↗</a>
     </article>`
   }).join('')
   list.innerHTML=content

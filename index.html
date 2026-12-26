@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F5F5F5">
 <title>BuDahaUygun · Abonelik karşılaştırma</title>
+<link rel="icon" type="image/svg+xml" href="logos/budahauygun-simge.svg?v=denge-1">
+<link rel="icon" type="image/png" href="logos/budahauygun-simge.png?v=denge-1">
 <script>
 const query = new URLSearchParams(location.search)
 if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
@@ -17,25 +19,29 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 <script defer src="motion.js"></script>
 <link rel="stylesheet" href="corners.css?v=8px-1">
 <link rel="stylesheet" href="palette.min.css?v=6">
-<link rel="stylesheet" href="comparison.min.css?v=3">
+<link rel="stylesheet" href="comparison.min.css?v=4">
 </head>
 <body class="landing">
-<header><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#145784"/><path d="M9 13l10 10 6-6 5 5m-8 2h9v-9" stroke="#ffffff" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Bu daha uygun</a>
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
 </header>
 <main>
 <h1>Sana en uygun hizmete <em>daha az öde!</em></h1>
+<p class="landing-lead">Türkiye’deki abonelik ve tarife seçeneklerini gerçek 12 aylık maliyetleriyle tek ekranda karşılaştır.</p>
 <div class="choices">
 <a href="mobil.html?v=trust-1">
-<img src="mobil-telefon.jpg" width="474" height="266" alt="">
+<div class="choice-media"><img src="mobil-telefon.jpg" width="474" height="266" alt=""></div>
 <h2>Mobil telefon</h2>
+<p>Operatörleri, internet kotalarını ve 12 aylık maliyeti karşılaştır.</p>
 </a>
 <a href="ev-interneti.html?v=trust-1">
-<img src="ev-interneti.jpg" width="474" height="307" alt="">
+<div class="choice-media"><img src="ev-interneti.jpg" width="474" height="307" alt=""></div>
 <h2>Ev interneti</h2>
+<p>Fiber, VDSL ve ADSL hızlarını ilk yıl ortalamasıyla kıyasla.</p>
 </a>
 <article aria-label="Televizyon paketleri, yakında">
-<img src="televizyon-paketleri.webp" width="474" height="266" alt="">
+<div class="choice-media"><img src="televizyon-paketleri.webp" width="474" height="266" alt=""></div>
 <h2>Televizyon paketleri</h2>
+<p>Yayın ve internet paketlerini tek ekranda karşılaştır.</p>
 <small class="coming-soon">Yakında</small>
 </article>
 </div>
