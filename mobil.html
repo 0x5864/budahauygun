@@ -164,7 +164,7 @@ header{gap:6px}
 <link rel="stylesheet" href="palette.min.css?v=12">
 <link rel="stylesheet" href="page-menus.min.css?v=4">
 <script defer src="page-menus.js?v=2"></script>
-<link rel="stylesheet" href="comparison.min.css?v=2">
+<link rel="stylesheet" href="comparison.min.css?v=3">
 <script defer src="filter-scroll.js?v=2"></script>
 </head>
 <body class="mobile-plans" id="top">
@@ -478,7 +478,7 @@ function catalog(){
   const rows=sorted()
   showSavings(rows)
   const valid=el('finder').checkValidity()
-  put('count',valid?'Karşılaştırmak için en fazla 4 tarife seç. (Toplam '+rows.length+' tarife)':'Tutarı kontrol et')
+  put('count',valid?rows.length+' tarife · En fazla 4 tarife seç':'Tutarı kontrol et')
   put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'')
   const kind=el('kind').value
   const hint=kind==='stay'&&(!el('current').value||!el('currentLine').value)
@@ -602,7 +602,14 @@ function addFilterRow(id,title,container=mobileFilters){
     options.append(button)
   }
 }
+const extraFilters=document.createElement('details')
+extraFilters.className='extra-filters'
+const extraTitle=document.createElement('summary')
+extraFilters.append(extraTitle)
+const extraIds=['ageBand','type','term','mins']
 function syncFilters(){
+  const activeCount=extraIds.filter(id=>el(id).value!==(id==='ageBand'?'general':'')).length
+  extraTitle.textContent='Diğer filtreler'+(activeCount?' · '+activeCount+' seçili':' · Yaş, hat tipi, taahhüt ve konuşma')
   const showCurrent=['port','stay'].includes(el('kind').value)
   const staying=el('kind').value==='stay'
   mobileFilters.querySelector('.currentLine').closest('.filter-line').hidden=!staying
@@ -617,7 +624,7 @@ function syncFilters(){
     if(id==='sort')button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕'
   }
 }
-for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',currentLine:'Şu anki hat türün',ageBand:'Hattı kullanacak kişinin yaşı',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
+for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',currentLine:'Şu anki hat türün',ageBand:'Hattı kullanacak kişinin yaşı',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title,extraIds.includes(id)?extraFilters:mobileFilters)
 const providerOptions=mobileFilters.querySelector('.network')
 const currentOptions=mobileFilters.querySelector('.current')
 for(const [source,target] of [[providerOptions,currentOptions],[currentOptions,providerOptions]]){
@@ -631,10 +638,10 @@ const capLabel=el('custom').parentElement
 capLabel.firstChild.textContent='Ödemek istediğin en yüksek aylık tutar'
 el('custom').placeholder='TL'
 el('clear').type='button'
-limitRow.append(capLabel)
-mobileFilters.append(el('clear'),limitRow)
+limitRow.append(capLabel,el('clear'))
+mobileFilters.append(limitRow,extraFilters)
 const sortRow=document.createElement('div')
-el('count').parentElement.after(sortRow)
+el('count').parentElement.append(sortRow)
 addFilterRow('sort','Sıralama',sortRow)
 
 profile()
