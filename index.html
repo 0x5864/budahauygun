@@ -19,7 +19,7 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 <script defer src="motion.js"></script>
 <link rel="stylesheet" href="corners.css?v=8px-1">
 <link rel="stylesheet" href="palette.min.css?v=6">
-<link rel="stylesheet" href="comparison.min.css?v=6">
+<link rel="stylesheet" href="comparison.min.css?v=7">
 </head>
 <body class="landing">
 <header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
@@ -30,31 +30,34 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 <div class="choices">
 <a href="mobil.html?v=trust-1">
 <div class="choice-media ui-preview" aria-hidden="true">
-<div class="pv-top"><span class="pv-chip pv-active">10 GB+</span><span class="pv-chip">Taahhütsüz</span><span class="pv-badge">12 ay ort.</span></div>
-<div class="pv-card pv-best"><div><strong>10 GB · 1000 dk</strong><small>Faturasız · Paket ₺250/30 gün</small></div><b class="pv-price">₺297,82<small>/ay</small></b></div>
-<div class="pv-card"><div><strong>20 GB · 1000 dk</strong><small>Faturalı · 12 ay taahhüt</small></div><b class="pv-price">₺365<small>/ay</small></b></div>
+<div class="pv-head"><span>10 GB+ · Taahhütsüz</span><span>12 ay ort.</span></div>
+<div class="pv-row pv-best"><div><strong>10 GB · 1000 dk</strong><small>Faturasız · Paket ₺250/30 gün</small></div><b class="pv-price">₺297,82<small>/ay</small></b></div>
+<div class="pv-row"><div><strong>20 GB · 1000 dk</strong><small>Faturalı · 12 ay taahhüt</small></div><b class="pv-price">₺365<small>/ay</small></b></div>
 </div>
 <h2>Mobil telefon</h2>
 <p>Operatörleri, internet kotalarını ve gerçek 12 aylık maliyeti karşılaştır.</p>
+<span class="choice-cta">Tarifeleri karşılaştır →</span>
 </a>
 <a href="ev-interneti.html?v=trust-1">
 <div class="choice-media ui-preview" aria-hidden="true">
-<div class="pv-top"><span class="pv-chip pv-active">100 Mbps</span><span class="pv-chip pv-active">Fiber</span><span class="pv-badge">İlk yıl ort.</span></div>
-<div class="pv-card pv-best"><div><strong>100 Mbps Fiber</strong><small>12 ay toplamı ₺8.748</small></div><b class="pv-price">₺729<small>/ay</small></b></div>
-<div class="pv-card"><div><strong>100 Mbps Fiber</strong><small>Taahhütsüz · Sabit fiyat</small></div><b class="pv-price">₺799<small>/ay</small></b></div>
+<div class="pv-head"><span>100 Mbps · Fiber</span><span>İlk yıl ort.</span></div>
+<div class="pv-row pv-best"><div><strong>100 Mbps Fiber</strong><small>12 ay toplamı ₺8.748</small></div><b class="pv-price">₺729<small>/ay</small></b></div>
+<div class="pv-row"><div><strong>100 Mbps Fiber</strong><small>Taahhütsüz · Sabit fiyat</small></div><b class="pv-price">₺799<small>/ay</small></b></div>
 </div>
 <h2>Ev interneti</h2>
 <p>Fiber, VDSL ve ADSL hızlarını ilk yıl ortalamasıyla kıyasla.</p>
+<span class="choice-cta">Paketleri karşılaştır →</span>
 </a>
-<article aria-label="Televizyon paketleri, yakında">
-<div class="choice-media ui-preview pv-upcoming" aria-hidden="true">
-<div class="pv-top"><span class="pv-chip">Spor</span><span class="pv-chip">Sinema</span><small class="coming-soon">Yakında</small></div>
-<div class="pv-card pv-skeleton"><div><strong>Yayın + İnternet</strong><small>Paket ve taahhüt karşılaştırması</small></div><b class="pv-price">—</b></div>
-<div class="pv-card pv-skeleton"><div><strong>Kutusuz TV</strong><small>Aylık ortalama maliyet hesabı</small></div><b class="pv-price">—</b></div>
+<a href="televizyon.html?v=tv-1">
+<div class="choice-media ui-preview" aria-hidden="true">
+<div class="pv-head"><span>Süper Lig · Film & Dizi</span><span>Aylık ort.</span></div>
+<div class="pv-row pv-best"><div><strong>Kutusuz TV + Dizi</strong><small>Yıllık peşin · Uygulama</small></div><b class="pv-price">₺149<small>/ay</small></b></div>
+<div class="pv-row"><div><strong>Spor + Süper Lig</strong><small>Sezonluk · 12 ay taahhüt</small></div><b class="pv-price">₺329<small>/ay</small></b></div>
 </div>
 <h2>Televizyon paketleri</h2>
-<p>Yayın ve internet paketlerini tek ekranda karşılaştır.</p>
-</article>
+<p>Spor, film ve canlı TV paketlerini aylık ortalamasıyla karşılaştır.</p>
+<span class="choice-cta">TV paketlerini karşılaştır →</span>
+</a>
 </div>
 </main>
 <nav aria-label="BuDahaUygun hakkında" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin:28px auto 100px;color:#145784;font:600 14px/1.6 system-ui"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html">Hakkımızda ve hesaplama yöntemi</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html#bildir">Hatalı fiyat bildir</a></nav>
