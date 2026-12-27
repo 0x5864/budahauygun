@@ -11,17 +11,19 @@
 <link rel="stylesheet" href="internet.min.css?v=customer-1">
 <script defer src="internet-catalog.js?v=home-cost-1"></script>
 <script defer src="internet-cost.js?v=home-cost-1"></script>
-<script defer src="internet.js?v=customer-2"></script>
+<script defer src="internet.js?v=compare-4"></script>
 <link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 <link rel="stylesheet" href="corners.css?v=8px-1">
 
-<link rel="stylesheet" href="palette.min.css?v=13">
+<link rel="stylesheet" href="palette.min.css?v=11">
 <link rel="stylesheet" href="page-menus.min.css?v=4">
 <script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=8">
+<script defer src="filter-scroll.js?v=3"></script>
 </head>
 <body class="broadband">
-<header><a class="brand" href="./"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></a>
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
 <nav class="pageMenus" aria-label="Uygulamalar ve araçlar">
 <details name="header-menu"><summary>Uygulamalar</summary><div>
 <a href="mobil.html?v=menus-1">Mobil telefon</a>
@@ -37,7 +39,8 @@
 
 </header>
 <main>
-<div id="intro"><div class="intro-copy"><h1>Sana uygun <em>ev internetini bul</em></h1><p>İhtiyacına uygun seçenekleri filtrele, hızları ve fiyatları karşılaştır.</p></div><img class="intro-photo" src="ev-interneti.jpg" width="474" height="307" alt=""></div>
+<div id="intro"><div class="intro-copy"><h1>Sana uygun <em>ev internetini bul</em></h1><p>İhtiyacına uygun seçenekleri filtrele, hızları ve ilk yıl ortalama fiyatlarını karşılaştır.</p></div></div>
+<div class="filter-panel">
 <div class="filter-row"><strong id="provider-title">Hizmet Sağlayıcı</strong><div id="provider" role="group" aria-labelledby="provider-title"></div></div>
 <div class="filter-row"><strong id="speed-title">Hız</strong><div id="gauges" role="group" aria-labelledby="speed-title"></div></div>
 <div class="filter-row"><strong id="customer-title">Müşteri türü</strong>
@@ -52,11 +55,12 @@
 <div class="budget"><label for="bill">Ödemek istediğin en yüksek aylık tutar</label><input id="bill" type="number" inputmode="decimal" min="0" step=".01" placeholder="TL"></div>
 </div>
 
-<div id="dslChoice" class="notice" hidden>
-<label><input id="existingDsl" type="checkbox" autocomplete="off" aria-describedby="dslHelp"> Superonline Yalın ADSL/VDSL için mevcut müşteri koşullarını sağlıyorum</label>
-<p id="dslHelp">Taahhüdün yoksa veya bitmesine en fazla 90 gün kaldıysa geçiş mümkün olabilir. Altyapı ve kampanya geçişe uygun olmalı. Hattın aktif olmalı ve gecikmiş borcun bulunmamalı. İşaretlersen kurulum ve aktivasyon ücretleri hesaptan çıkarılır.</p>
 </div>
-<p class="notice">Kartlardaki aylık fiyat ilk yılın ortalamasıdır. İlk yıl tahminlerine yalnızca belirtilen ek ücretler dahildir. Kurumsal teklifleri müşteri türünden seçebilirsin. Taahhüt toplamı, sözleşmenin tüm aylarını ve belirtilen ek ücretleri kapsar. Belirtilmeyen modem ve kurulum ücretleri hariçtir.</p>
+<div id="dslChoice" class="notice" hidden>
+<label><input id="existingDsl" type="checkbox" autocomplete="off" aria-describedby="dslHelp"> Superonline Yalın ADSL/VDSL mevcut müşteri koşullarını sağlıyorum</label>
+<details class="dsl-details"><summary>Koşullar</summary><p id="dslHelp">Taahhüdün yoksa veya bitmesine en fazla 90 gün kaldıysa geçiş mümkün olabilir. Altyapı ve kampanya geçişe uygun olmalı. Hattın aktif olmalı ve gecikmiş borcun bulunmamalı. İşaretlersen kurulum ve aktivasyon ücretleri hesaptan çıkarılır.</p></details>
+</div>
+<details class="notice-details"><summary>Fiyatlar ilk yıl ortalamasıdır · Hesaplama ve kapsam</summary><p class="notice">Kartlardaki aylık fiyat ilk yılın ortalamasıdır. İlk yıl tahminlerine yalnızca belirtilen ek ücretler dahildir. Kurumsal teklifleri müşteri türünden seçebilirsin. Taahhüt toplamı, sözleşmenin tüm aylarını ve belirtilen ek ücretleri kapsar. Belirtilmeyen modem ve kurulum ücretleri hariçtir.</p></details>
 
 <section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
 <div class="filter-row"><strong>Sıralama</strong><div id="sort" role="group" aria-label="Teklifleri sırala">

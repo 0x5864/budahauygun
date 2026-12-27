@@ -1,0 +1,1004 @@
+:root {
+  --page-bg:#f4f7fb;
+  --box-bg:white;
+  --ink:#112c49;
+  --muted:#49627a;
+  --line:#d6e1ec;
+  --blue:#095db2;
+  --tint:#e6f2ff;
+  --action:#095db2;
+  --card-shadow:0 2px 5px #12386008,0 0 0 1px var(--line);
+  --control-shadow:inset 0 0 0 1px var(--line);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --page-bg:#0c1522;
+    --box-bg:#152338;
+    --ink:#eef5ff;
+    --muted:#b2c7df;
+    --line:#334961;
+    --blue:#91caff;
+    --tint:#203d60;
+    --action:#1465b6;
+  }
+}
+html body,html body :where(header,main,nav,footer,dialog,button,label,div,a,span,summary,select,input,article,section,h1,h2,h3,strong,b,small,em,th,td,p,details){
+  color:var(--ink)!important
+}
+body header{border-color:var(--line);padding-block:13px}
+body .brand,body #intro em,body main summary,body main p a,body footer a{color:var(--blue)!important}
+body header .pageMenus details summary,body header .pageMenus details[open] summary,
+body #finder #clear,body.broadband #clear,body #matrix #dismiss{
+  background:var(--box-bg);color:var(--blue)!important;box-shadow:var(--control-shadow);border:0
+}
+body header .pageMenus details[open] summary,body header .pageMenus summary:hover,
+body header .pageMenus a:hover,body #clear:hover{background:var(--tint)}
+body header .pageMenus a[aria-current]{color:var(--blue)!important;font-weight:750;box-shadow:inset 3px 0 var(--blue);background:var(--box-bg)}
+body :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body.landing .choices>:is(a,article){padding:12px 12px 24px}
+body.landing .choices img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;outline:none}
+body.landing .choices a:is(:hover,:focus-visible){box-shadow:0 0 0 2px var(--blue),0 16px 32px #13467a24}
+body.landing .choices a span,body #offers article>a,body #catalog .offer .inspect{
+  color:white!important;background:var(--action);border:none;box-shadow:none
+}
+body.landing .choices a span b{color:white!important}
+body.landing .choices article span{background:var(--tint)}
+body.landing .choices p,body #intro p,body #offers p,body #offers small,body #dslHelp,body main p.notice,body #catalog .conditions,body #matrix p{color:var(--muted)!important}
+body:is(.broadband,.mobile-plans) #intro{display:flex;align-items:center;justify-content:space-between;background:none;box-shadow:none;border:none;padding:0;margin:16px 0;gap:16px}
+body #intro .intro-copy :is(h1,p){max-width:none;margin:0;text-align:left}
+body #intro .intro-copy h1{font-size:clamp(25px,2.5vw,36px);letter-spacing:-.04em;line-height:1.18}
+body #intro .intro-copy p{margin-top:6px;font-size:15px}
+body:is(.broadband,.mobile-plans) #intro img.intro-photo{width:24%;height:96px;object-fit:cover}
+.option-rail{position:relative;min-width:0;flex:1}
+body .option-rail>:first-child{margin:0!important;scrollbar-width:none;scroll-padding-inline:4px;scroll-snap-type:x mandatory}
+.option-rail.scrolling{padding-inline:40px}
+body .option-rail.scrolling>:first-child>*{flex:0 0 var(--step)!important;min-width:0;scroll-snap-align:start}
+body .option-rail>button{position:absolute;top:50%;transform:translateY(-50%);translate:none!important;width:32px;height:32px;padding:0;border:1px solid var(--line);background:var(--box-bg);color:var(--blue)!important;font:24px/1 system-ui}
+body .option-rail>button[hidden]{display:none}
+body .option-rail>button:disabled{opacity:.4;cursor:default}
+.option-rail>button:first-of-type{left:0}
+.option-rail>button:last-of-type{right:0}
+body #plans .filter-options button,body :is(#provider,#customer,#term,#type) label,body :is(#gauges,#sort) button{height:35px;color:var(--ink)!important;box-shadow:var(--control-shadow)}
+body :is(#provider,.boxes) label:is(:hover,:has(:checked)),
+body :is(#gauges,#sort,#plans .filter-options) button:is(:hover,[aria-pressed=true]){
+  background:var(--tint);color:var(--blue)!important;box-shadow:inset 0 0 0 1.5px var(--blue)
+}
+body #gauges button :is(span,b),body #sort button span{color:inherit!important}
+body #provider img,body .filter-options img,body #offers h3 img,body .operator-logo{background:white;border-radius:5px;padding:2px}
+body #offers h3 img{width:56px;height:30px}
+body.broadband #clear{margin:0;justify-self:end}
+.broadband .filters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 15px}
+.broadband .filters .filter-row{grid-column:1}
+.broadband .budget{grid-area:1/2}
+body #bill,body #finder input{background:var(--box-bg);color:var(--ink)!important}
+body #dslChoice{padding:12px 16px;border-radius:10px;margin-top:10px;font-size:13px}
+body #dslHelp{margin:4px 0 0;font-size:12px;line-height:1.45}
+body.broadband .tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0 10px}
+body .tools #heading{margin:0;font-size:20px;letter-spacing:-.025em}
+.tools .filter-row strong{flex-basis:auto}
+body #offers:has(article){gap:15px}
+body #offers article{grid-template-rows:auto auto auto 1fr auto auto;gap:7px 12px;padding:17px;align-content:stretch}
+body #offers h3{font-size:16px}
+body #offers h3 small,body #catalog .mobile-brand small{background:var(--tint);color:var(--blue)!important;box-shadow:none;padding:4px 8px;border-radius:6px}
+body #offers p.campaign{color:var(--ink)!important;font-weight:600;font-size:14px}
+body #offers strong,body #catalog .offer .estimate{font-size:22px;letter-spacing:-.04em;color:var(--blue)!important}
+body #offers .payment{grid-column:1/-1}
+body #offers article>a{grid-area:5/2;margin:0}
+body #offers article .pick{grid-area:5/1;align-self:center;border:none;padding:0;font-size:13px}
+body #offers article.picked,body #catalog .offer.picked{background:var(--tint);box-shadow:inset 0 0 0 2px var(--blue)}
+body #tray:not([hidden]){background:#102e50;width:max-content;max-width:96%;flex-wrap:nowrap;gap:12px;padding:12px 16px;box-shadow:0 8px 30px #06193040}
+body #tray #chosen,body #tray #empty{color:white!important;background:transparent;border:none;box-shadow:none;margin:0;padding:0 6px;height:auto}
+body #tray #compare{background:white;color:#103f74!important;border:0}
+body #tray #drop{background:#203f62;color:white!important;border:1px solid #7391b2;min-width:0}
+body:has(#matrix[open]) #tray{display:none}
+body:has(#tray:not([hidden])){padding-bottom:110px}
+body #matrix::backdrop{background:#071d38a6}
+body #matrix #grid{max-height:58dvh;overflow:auto;scrollbar-gutter:stable;padding-bottom:16px;border-bottom:2px solid var(--line)}
+body #grid :is(th,td){border-color:var(--line);color:var(--ink)!important}
+html body #grid td.best,html body #grid td.best *{color:var(--blue)!important;background:var(--tint);font-weight:700}
+@media(max-width:1100px){
+  .broadband .filters{grid-template-columns:minmax(0,1fr) auto}
+  .broadband .budget{grid-area:3/1}
+  .broadband #clear{grid-area:3/2}
+  .broadband .filters .filter-row{grid-column:1/-1}
+}
+@media(max-width:700px){
+  body:is(.broadband,.mobile-plans) #intro img.intro-photo{display:none}
+  .broadband .filters{display:block}
+  body.broadband #clear{margin-block:6px}
+  body #tray:not([hidden]){display:grid;grid-template-columns:1fr auto;width:96%;gap:8px;padding:10px}
+  body #tray #drop{grid-area:2/1;width:100%}
+  body #tray #compare{grid-area:2/2}
+  body #offers strong{font-size:19px}
+  body #offers article{padding:13px}
+  body .tools .filter-row{display:flex}
+}
+body #plans #savings{padding:14px 18px;margin:15px 0}
+body #savings summary{font-size:16px;font-weight:700;cursor:pointer}
+body #savings input,body #timingResult:not(:empty),body #savings li,body #savings li:first-child{background:var(--tint);color:var(--ink)!important}
+body #catalog .offer{padding:16px;gap:7px 10px;align-content:stretch}
+body #catalog .offer .estimate{font-size:15px;letter-spacing:0}
+body #catalog .offer strong{font-size:21px;color:var(--blue)!important}
+body #catalog .offer .campaign{font-weight:600}
+body #catalog .offer .inspect{align-self:end}
+body #catalog .offer .pick{align-self:end;border-color:var(--line)}
+body #plans #finder .mobile-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.mobile-filters .filter-line{grid-column:1/-1}
+body #finder .mobile-filters #clear{margin:0}
+.mobile-filters .max-cost{justify-content:space-between}
+body.landing .choices a h2::after{content:" ↗";color:var(--blue);font-size:.8em}
+body :is(#provider,.boxes) label:has(:focus-visible){outline-color:var(--blue)}
+@media(max-width:700px){
+  body #plans #finder .mobile-filters{display:block}
+  body #finder .mobile-filters #clear{margin-top:10px}
+}
+
+/* Align short filters in pairs and keep budget controls together. */
+.filter-panel,body #plans #finder .mobile-filters{
+  padding:14px 18px;background:var(--box-bg);box-shadow:var(--card-shadow);border-radius:12px
+}
+body #provider label,body #gauges button{flex-basis:134px}
+body #provider img,body .filter-options img{width:38px;height:23px}
+body #offers h3 img,body .mobile-brand img{width:60px;height:30px}
+body .brand svg{filter:none;box-shadow:none}
+body #gauges svg{filter:contrast(1.2)}
+@media(prefers-color-scheme:dark){
+  body #gauges svg,body #offers .has-speed::before{filter:brightness(2.3)}
+  body :is(#provider,.filter-options,#offers,.mobile-brand) img{background:#e6edf6}
+}
+body #offers article{grid-template-rows:auto minmax(2.45em,auto) auto 1fr auto;gap:6px 12px}
+body #offers strong{align-self:start;font-variant-numeric:tabular-nums}
+body #offers .payment{font-size:12px;line-height:1.5;color:var(--muted)!important}
+body #offers .payment details{margin:0;padding:0;background:none;box-shadow:none}
+body #offers .payment summary{font-size:12px}
+body #offers article .pick,body #offers article>a{margin-top:6px}
+body .pick input,body #existingDsl{accent-color:var(--action);width:16px;height:16px;vertical-align:middle}
+body #offers .campaign{line-height:1.4}
+body #offers article .has-speed{font-weight:500}
+body #dslChoice{background:var(--tint);box-shadow:none}
+body #dslChoice label{font-weight:600}
+@media(min-width:800px){
+  .filter-panel,.broadband .filter-panel .filters,body #plans #finder .mobile-filters{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:3px;align-items:center
+  }
+  .filter-panel>.filter-row,.broadband .filter-panel .filters{grid-column:1/-1}
+  .broadband .filter-panel .filters .filter-row{grid-column:auto}
+  .broadband .filter-panel .filters .budget{grid-area:2/1/3/-1;justify-self:start;margin-left:4px}
+  .broadband .filter-panel #clear{grid-area:2/2;justify-self:end}
+}
+@media(min-width:1190px){
+  .filter-panel{grid-template-columns:1fr 2fr}
+  .filter-panel>.filter-row:has(#customer){grid-column:1}
+  .broadband .filter-panel .filters{display:contents}
+  .broadband .filter-panel .filters .filter-row{grid-area:3/2;justify-self:start}
+  .broadband .filter-panel .filters .filter-row:has(#term){justify-self:end}
+  .broadband .filter-panel .filters .budget{grid-area:4/1/5/-1}
+  .broadband .filter-panel #clear{grid-area:4/2}
+}
+@media(max-width:799px){
+  .filter-panel,body #plans #finder .mobile-filters{padding:10px}
+}
+body #tray:not([hidden]){bottom:0;width:100%;max-width:none;justify-content:center;border-radius:0!important;padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:12px}
+body #tray #drop{max-width:180px}
+html:has(#tray:not([hidden])){scroll-padding-bottom:120px}
+@media(max-width:700px){
+  body #tray:not([hidden]){gap:6px}
+}
+/* Prioritize the first price and keep optional settings discoverable. */
+body #finder .extra-filters{
+  grid-column:1/-1;margin:3px 0 0;padding:0;border:0;border-top:1px solid var(--line);
+  border-radius:0!important;box-shadow:none;background:none
+}
+body #finder .extra-filters summary{font-size:13px;font-weight:600;padding:11px 0 2px;cursor:pointer}
+body #finder .extra-filters[open] summary{padding-bottom:10px}
+body #results .tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+body #results .tools>div{min-width:0;max-width:100%}
+body #results .filter-line,body #results #count{margin:0}
+body #results #count{font-size:17px;letter-spacing:-.02em}
+body #results #explain{font-size:13px;margin:6px 0 12px;color:var(--muted)!important}
+body #results .filter-line>b{flex-basis:auto}
+body #plans #savings{padding:11px 16px;margin:12px 0}
+body #plans .filter-line>b,body .filter-panel .filter-row strong{font-weight:600}
+body #plans .filter-options button,body :is(#provider,#customer,#term,#type) label,body #gauges button{
+  font-weight:500;--control-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 74%,transparent)
+}
+body :is(#provider,.boxes) label:has(:checked),body :is(#gauges,#plans .filter-options) button[aria-pressed=true]{
+  position:relative;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--blue)
+}
+body :is(#provider,.boxes) label:has(:checked)::before,
+body :is(#gauges,#plans .filter-options:not(.sort)) button[aria-pressed=true]::before{
+  content:"";position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;
+  background:var(--action) center/11px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+body :is(#offers,#catalog) strong small{margin-left:4px;letter-spacing:normal}
+body #catalog .offer strong{font-variant-numeric:tabular-nums}
+body #offers article .pick,body #catalog .offer .pick{font-weight:500}
+body #offers .payment{padding-top:4px;border-top:1px solid var(--line)}
+body #offers .payment:empty{display:none}
+body #offers .payment summary{display:list-item}
+body #offers article .has-speed{color:var(--ink)!important}
+body :is(#offers,#catalog) img:is([src$="millenicom.png"],[src$="turk-telekom.png"]){width:71px;padding:1px}
+body #offers h3,body .mobile-brand{letter-spacing:-.015em}
+body.landing h1{letter-spacing:-.028em}
+body.landing header{border-color:var(--line)}
+body.landing .choices article{position:relative;background:var(--page-bg);box-shadow:inset 0 0 0 1px var(--line)}
+body.landing .choices article img{filter:saturate(.55);opacity:.72}
+body.landing .choices article h2{color:var(--muted)!important}
+body.landing .choices .coming-soon{position:absolute;top:24px;left:24px;background:#102e50;color:white!important;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600}
+@media(max-width:700px){
+  body #results .tools>div{width:100%}
+  body #results .filter-line{display:flex}
+  body #finder .extra-filters summary{line-height:1.6}
+  body #finder .mobile-filters #clear{margin:0 0 6px}
+}
+
+/* Round 4: Denge brand logo, calm filter density, unified card architecture, typographic scale, normalized logos & home identity. */
+:root{
+  --chip-bg:#f8fafd;
+  --ink:#0f243b;
+  --ink-soft:#2b4259;
+  --muted:#51677d;
+  --line:#d6e1ec;
+  --line-soft:#e6edf5;
+  --tint:#e8f3ff;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --page-bg:#0b1320;
+    --box-bg:#132033;
+    --chip-bg:#1a2b43;
+    --ink:#e8f0fa;
+    --ink-soft:#c8d7e8;
+    --muted:#8ea5bf;
+    --line:#2b3e56;
+    --line-soft:#203148;
+    --blue:#85c2ff;
+    --tint:#1d3859;
+    --action:#1465b6;
+  }
+}
+
+header a.brand{display:inline-flex;align-items:center;line-height:0}
+header a.brand picture{display:inline-flex;align-items:center;line-height:0}
+header a.brand img.brand-logo{display:block;width:auto;height:34px;max-width:100%;object-fit:contain;border-radius:0!important;background:none!important;padding:0!important;transition:transform .2s ease}
+header a.brand:hover img.brand-logo{transform:scale(1.02)}
+@media(max-width:540px){
+  header a.brand img.brand-logo{height:28px}
+}
+
+/* Calm unselected filter chips & clear hierarchy between primary and secondary filter rows */
+body #plans .filter-options button,
+body :is(#provider,#customer,#term,#type) label,
+body #gauges button,
+body #sort button{
+  background:var(--chip-bg);
+  font-size:13.5px;
+  font-weight:500;
+  --control-shadow:inset 0 0 0 1px var(--line-soft);
+}
+body :is(#provider,.boxes) label:is(:hover,:has(:checked)),
+body :is(#gauges,#sort,#plans .filter-options) button:is(:hover,[aria-pressed=true]){
+  background:var(--tint);
+  color:var(--blue)!important;
+  box-shadow:inset 0 0 0 1.5px var(--blue);
+}
+.filter-panel>.filter-row:has(#customer){
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line-soft);
+}
+@media(min-width:800px){
+  .filter-panel,.broadband .filter-panel .filters{row-gap:6px}
+  .filter-panel>.filter-row strong,.broadband .filter-panel .filters .filter-row strong{flex:0 0 122px;font-size:13.5px;font-weight:600;color:var(--ink-soft)!important}
+  .broadband .filter-panel .filters{margin-top:4px}
+}
+@media(min-width:1190px){
+  body.broadband:not(.tv-plans) .filter-panel{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;row-gap:8px}
+  body.broadband:not(.tv-plans) .filter-panel>.filter-row:has(#provider),body.broadband:not(.tv-plans) .filter-panel>.filter-row:has(#gauges){grid-column:1/-1}
+  body.broadband:not(.tv-plans) .filter-panel>.filter-row:has(#customer){grid-column:1;grid-row:3;margin-top:12px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  body.broadband:not(.tv-plans) .filter-panel .filters{display:contents}
+  body.broadband:not(.tv-plans) .filter-panel .filters .filter-row:has(#type){grid-column:2;grid-row:3;justify-self:start;margin-top:12px;padding-top:14px;border-top:1px solid var(--line-soft);width:100%}
+  body.broadband:not(.tv-plans) .filter-panel .filters .filter-row:has(#term){grid-column:3;grid-row:3;justify-self:start;margin-top:12px;padding-top:14px;border-top:1px solid var(--line-soft);width:100%}
+  body.broadband:not(.tv-plans) .filter-panel .filters .filter-row:has(#type) strong,
+  body.broadband:not(.tv-plans) .filter-panel .filters .filter-row:has(#term) strong{flex:0 0 auto;margin-right:4px}
+  body.broadband:not(.tv-plans) .filter-panel .filters .budget{grid-column:1/3;grid-row:4;margin-left:0;margin-top:4px}
+  body.broadband:not(.tv-plans) .filter-panel #clear{grid-column:3;grid-row:4;justify-self:end;margin-top:4px}
+}
+@media(min-width:900px) and (max-width:1189px){
+  .filter-panel>.filter-row:has(#customer){margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
+  .broadband .filter-panel .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:8px}
+  .broadband .filter-panel .filters .filter-row{grid-column:auto;justify-self:start;width:100%}
+  .broadband .filter-panel .filters .budget{grid-column:1;grid-row:2;margin-left:0}
+  .broadband .filter-panel #clear{grid-column:2;grid-row:2;justify-self:end}
+}
+
+/* Normalized logos, softer dark-mode logo plates, unified radii & checkboxes */
+body #provider img,body .filter-options img{
+  width:42px;height:22px;padding:2px 4px;border-radius:5px!important;object-fit:contain;background:white;border:1px solid var(--line-soft)
+}
+body #offers h3 img,body .mobile-brand img,body .operator-logo{
+  width:64px;height:28px;padding:3px 6px;border-radius:6px!important;object-fit:contain;background:white;border:1px solid var(--line-soft);flex-shrink:0;margin-right:0
+}
+body :is(#offers,#catalog) img:is([src$="millenicom.png"],[src$="turk-telekom.png"]){width:68px;padding:2px 4px}
+@media(prefers-color-scheme:dark){
+  body :is(#provider,.filter-options,#offers,.mobile-brand) img,body .operator-logo{
+    background:#d4dfec;border-color:rgba(255,255,255,.08)
+  }
+}
+body #offers h3 small,body #catalog .mobile-brand small{
+  border-radius:6px!important;font-size:11.5px;font-weight:600;padding:3px 8px;letter-spacing:.01em
+}
+body .pick input,body #existingDsl{
+  border-radius:5px!important;width:16px;height:16px;margin:0 6px 0 0;cursor:pointer
+}
+
+/* Deliberate typographic hierarchy & unified offer cards across ev-interneti.html and mobil.html */
+body #offers article,body #catalog .offer{
+  padding:18px;
+  border-radius:12px!important;
+  gap:8px 12px;
+}
+body #offers h3,body #catalog .mobile-brand{
+  font-size:15.5px;font-weight:600;letter-spacing:-.015em;line-height:1.3
+}
+body #catalog .mobile-brand{
+  grid-column:1/-1;display:flex;align-items:center;gap:8px
+}
+body #catalog .mobile-brand>a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)!important}
+body #catalog .mobile-brand small{margin-left:auto}
+body #offers p.campaign,body #catalog .offer .campaign{
+  font-size:14px;font-weight:500;line-height:1.4;color:var(--ink-soft)!important;margin:0
+}
+body #offers strong,body #catalog .offer strong{
+  font-size:24px;font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--blue)!important;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+body :is(#offers,#catalog) strong small{
+  font-size:12.5px;font-weight:500;color:var(--muted)!important;margin-left:3px;letter-spacing:0
+}
+body #offers article .has-speed,body #catalog .offer .allowance{
+  font-size:13px;font-weight:500;line-height:1.45;color:var(--ink)!important
+}
+body #offers .payment,body #catalog .offer .conditions,body #catalog .offer .estimate,body main p.notice,body #dslHelp{
+  font-size:13px;font-weight:400;line-height:1.55;color:var(--muted)!important
+}
+body #offers .payment{padding-top:8px;margin-top:2px;border-top:1px solid var(--line-soft)}
+body #offers article{grid-template-rows:auto minmax(2.5em,auto) auto 1fr auto}
+body #offers article .pick{grid-area:5/1;align-self:center;justify-self:start;margin-top:4px;font-size:13px;color:var(--ink-soft)!important}
+body #offers article>a{grid-area:5/2;align-self:center;justify-self:end;margin-top:4px}
+
+body #catalog .offer{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto minmax(2.1em,auto) auto auto 1fr auto;
+  align-content:stretch;
+}
+body #catalog .offer .campaign{grid-column:1;grid-row:2;align-self:start}
+body #catalog .offer strong{grid-column:2;grid-row:2;justify-self:end;align-self:start}
+body #catalog .offer .allowance{grid-column:1/-1;grid-row:3}
+body #catalog .offer .conditions{grid-column:1/-1;grid-row:4}
+body #catalog .offer .estimate{
+  grid-column:1/-1;grid-row:5;align-self:end;
+  padding-top:8px;margin-top:2px;border-top:1px solid var(--line-soft);
+  font-size:13px;font-weight:500;color:var(--muted)!important
+}
+body #catalog .offer .pick{
+  grid-column:1;grid-row:6;align-self:center;justify-self:start;
+  border:0;padding:0;margin-top:4px;font-size:13px;color:var(--ink-soft)!important
+}
+body #catalog .offer .inspect{
+  grid-column:2;grid-row:6;align-self:center;justify-self:end;margin-top:4px
+}
+
+/* Home page editorial clarity, unified photo art direction & value copy */
+body.landing h1{margin:clamp(30px,6vh,62px) auto 12px}
+body.landing .landing-lead{
+  max-width:560px;margin:0 auto 32px;font-size:16px;font-weight:400;line-height:1.55;color:var(--muted)!important
+}
+body.landing .choices{gap:22px;padding-bottom:24px}
+body.landing .choices>:is(a,article){
+  padding:14px 14px 22px;
+  align-items:stretch;
+  text-align:left;
+  border-radius:12px!important;
+}
+body.landing .choice-media{
+  overflow:hidden;border-radius:8px!important;border:1px solid var(--line-soft);background:var(--chip-bg)
+}
+body.landing .choices img{
+  width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;
+  border-radius:0!important;filter:contrast(1.03) saturate(.9);transition:transform .25s ease
+}
+body.landing .choices a:is(:hover,:focus-visible) img{transform:scale(1.025)}
+body.landing .choices h2{
+  margin:14px 4px 6px;font-size:19px;font-weight:650;letter-spacing:-.02em;text-align:left;color:var(--ink)!important
+}
+body.landing .choices p{
+  margin:0 4px;max-width:none;font-size:14px;font-weight:400;line-height:1.5;text-align:left;color:var(--muted)!important
+}
+body.landing .choices article .choice-media{opacity:.82}
+body.landing .choices article img{filter:saturate(.35) contrast(.96)}
+body.landing .choices .coming-soon{
+  top:24px;left:24px;border-radius:6px!important;background:rgba(15,36,59,.88);backdrop-filter:blur(6px);font-size:12px;padding:4px 9px
+}
+@media(max-width:820px){
+  body.landing h1{text-align:left}
+  body.landing .landing-lead{text-align:left;margin:0 0 22px;font-size:15px}
+  body.landing .choices>:is(a,article){grid-template-columns:38% 1fr;column-gap:14px;padding:12px}
+  body.landing .choice-media{grid-row:1/3;align-self:center}
+  body.landing .choices h2{margin:2px 0 4px;font-size:17px}
+  body.landing .choices p{margin:0;font-size:13.5px}
+  body.landing .choices .coming-soon{top:18px;left:18px}
+}
+
+/* Round 5: Compress filter-to-results distance, fix home card axis/rhythm, standardize cost rows, optically normalize logos, unify SVG sort & focus system. */
+
+/* 1. Compress filter-to-results vertical gap (~95-110px saved) */
+body:is(.broadband,.mobile-plans) #intro{margin:10px 0 12px}
+body:is(.broadband,.mobile-plans) #intro img.intro-photo{height:84px}
+body.broadband .filter-panel{padding:12px 16px}
+body #dslChoice{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;
+  padding:8px 14px;margin:8px 0 0;border-radius:8px!important;font-size:13px
+}
+body #dslChoice label{display:inline-flex;align-items:center;font-weight:500;font-size:13px}
+body #dslChoice .dsl-details{margin:0;padding:0;background:none;border:0;box-shadow:none}
+body #dslChoice .dsl-details summary{font-size:12.5px;font-weight:600;color:var(--blue)!important;cursor:pointer;list-style:none}
+body #dslChoice .dsl-details summary::after{content:" ▾";font-size:11px}
+body #dslChoice .dsl-details[open]{flex-basis:100%}
+body #dslChoice .dsl-details[open] summary::after{content:" ▴"}
+body #dslChoice #dslHelp{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)!important}
+body .notice-details{
+  margin:8px 0 0;padding:0;background:none;border:0;box-shadow:none
+}
+body .notice-details summary{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:500;color:var(--muted)!important;cursor:pointer;list-style:none
+}
+body .notice-details summary::before{
+  content:"";width:14px;height:14px;flex:none;
+  background:var(--muted);
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cpath d='M8 7v4M8 4.8h.01' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cpath d='M8 7v4M8 4.8h.01' stroke-linecap='round'/%3E%3C/svg%3E")
+}
+body .notice-details summary::after{content:"▾";font-size:11px;opacity:.75}
+body .notice-details[open] summary::after{content:"▴"}
+body .notice-details p.notice{margin:6px 0 0;font-size:12.5px;line-height:1.5}
+body.broadband .tools{margin:12px 0 10px}
+
+/* 2. Fix home card shared left axis & tight vertical rhythm (override home.min.css padding/justify-content) */
+body.landing h1{margin:clamp(26px,5vh,52px) auto 10px}
+body.landing .landing-lead{margin:0 auto 28px}
+body.landing .choices{align-items:stretch}
+body.landing .choices>:is(a,article){
+  justify-content:flex-start!important;
+  gap:0!important;
+  padding:14px 14px 20px!important;
+  align-items:stretch!important;
+  text-align:left!important
+}
+body.landing .choices h2{
+  padding:0!important;
+  margin:20px 0 8px!important;
+  width:auto!important;
+  text-align:left!important;
+  font-size:19px!important;
+  line-height:1.25!important
+}
+body.landing .choices p{
+  padding:0!important;
+  margin:0!important;
+  width:auto!important;
+  text-align:left!important;
+  font-size:14px!important;
+  line-height:1.5!important
+}
+@media(max-width:820px){
+  body.landing .choices>:is(a,article){padding:12px!important;gap:0 14px!important}
+  body.landing .choices h2{margin:2px 0 6px!important;font-size:17px!important}
+}
+
+/* 3. Standardized cost band across broadband & mobile cards */
+body #offers .payment{
+  padding-top:8px;margin-top:2px;border-top:1px solid var(--line-soft);
+  font-size:13px;font-weight:400;line-height:1.5;color:var(--muted)!important
+}
+body #offers .payment .cost-summary{
+  display:block;margin:0;padding:0;height:auto;background:none;border-radius:0!important;
+  font-size:13px;font-weight:500;line-height:1.5;color:var(--ink-soft)!important;font-variant-numeric:tabular-nums
+}
+body #offers .payment details summary{
+  font-size:13px;font-weight:500;color:var(--ink-soft)!important;cursor:pointer;
+  font-variant-numeric:tabular-nums;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+body #offers .payment details summary::after{content:"Detay ▾";font-size:11.5px;font-weight:600;color:var(--blue);flex-shrink:0}
+body #offers .payment details[open] summary::after{content:"Gizle ▴"}
+body #offers .payment details p{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)!important}
+body #catalog .offer .estimate{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-size:13px;font-weight:400;color:var(--muted)!important
+}
+body #catalog .offer .estimate .est-val{
+  display:inline;margin:0;padding:0;height:auto;background:none;border-radius:0!important;
+  font-size:13px;font-weight:600;color:var(--ink-soft)!important;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+
+/* 4. Optically normalized operator logos & calm dark-mode logo surfaces */
+body #provider img,body .filter-options img{
+  width:38px;height:20px;padding:1px 3px;border-radius:5px!important;object-fit:contain;overflow:hidden;
+  background:white;border:1px solid var(--line-soft)
+}
+body #offers h3 img,body .mobile-brand img,body .operator-logo{
+  width:58px;height:26px;padding:2px 4px;border-radius:6px!important;object-fit:contain;overflow:hidden;
+  background:white;border:1px solid var(--line-soft);flex-shrink:0;margin-right:0
+}
+/* Per-brand optical scale factors calibrated from actual PNG content fill ratios */
+body :is(#provider,.filter-options,#offers,#catalog,.mobile-brand) img[src$="millenicom.png"]{padding:1px;object-fit:cover;object-position:center}
+body :is(#provider,.filter-options,#offers,#catalog,.mobile-brand) img[src$="turk-telekom.png"]{padding:1px}
+body :is(#provider,.filter-options,#offers,#catalog,.mobile-brand) img[src$="turksat-kablonet.png"]{padding:1px}
+body :is(#provider,.filter-options,#offers,#catalog,.mobile-brand) img[src$="turknet.png"]{padding:1px}
+body :is(#provider,.filter-options,#offers,#catalog,.mobile-brand) img[src$="pttcell.png"]{width:52px;padding:1px 2px}
+body .filter-options img[src$="pttcell.png"]{width:40px;padding:1px 2px}
+@media(prefers-color-scheme:dark){
+  body :is(#provider,.filter-options,#offers,.mobile-brand) img,body .operator-logo{
+    background:#c9d6e6;border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)
+  }
+}
+
+/* 5. Unified control visual language: inline checkmarks, SVG sort icons, single crisp focus ring */
+body :is(#provider,.boxes) label:has(:checked)::before,
+body :is(#gauges,#plans .filter-options:not(.sort)) button[aria-pressed=true]::before{
+  position:static!important;top:auto;right:auto;
+  width:14px;height:14px;flex:none;border-radius:50%;margin-right:2px;
+  background:var(--action) center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.2 8.2 3 3 6.6-6.6' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+
+/* Unified SVG sort icons for BOTH #sort (ev-interneti) and .filter-options.sort (mobil) */
+body #sort button span{display:none!important}
+body #plans .filter-options.sort button::after,
+body #sort button::after{
+  content:""!important;display:inline-block;width:13px;height:13px;margin-left:5px;flex:none;
+  background:currentColor;opacity:.55;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.2 8 3.2l3 3M5 9.8l3 3 3-3'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.2 8 3.2l3 3M5 9.8l3 3 3-3'/%3E%3C/svg%3E")
+}
+body :is(#sort,#plans .filter-options.sort) button[data-direction="up"]::after{
+  opacity:1;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 9.8 8 6.2l3.5 3.6'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 9.8 8 6.2l3.5 3.6'/%3E%3C/svg%3E")
+}
+body :is(#sort,#plans .filter-options.sort) button[data-direction="down"]::after{
+  opacity:1;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.2 8 9.8l3.5-3.6'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.2 8 9.8l3.5-3.6'/%3E%3C/svg%3E")
+}
+
+/* Single refined focus ring (eliminates heavy double border on active controls) */
+body :focus-visible,
+body :is(#provider,.boxes) label:has(:focus-visible){
+  outline:none!important;
+  box-shadow:0 0 0 2px var(--page-bg),0 0 0 4px var(--blue)!important
+}
+
+/* Round 6: Amber uncertainty warnings, custom SVG checkboxes, unified SVG chevrons, rail +N continuation, bespoke product UI previews on Home. */
+:root{
+  --amber-bg:#fff7e6;
+  --amber-border:#f2d18a;
+  --amber-ink:#8a4f00;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --amber-bg:#2a2010;
+    --amber-border:#6b4e1b;
+    --amber-ink:#f6c567;
+  }
+}
+
+/* 1. Amber uncertainty state & missing connection-type badge */
+body #offers h3 small.badge-muted{
+  background:var(--chip-bg);color:var(--muted)!important;border:1px solid var(--line-soft)
+}
+body #offers .payment.is-warning{
+  background:var(--amber-bg);
+  border:1px solid var(--amber-border);
+  border-radius:8px!important;
+  padding:7px 10px;
+  margin-top:4px;
+}
+body #offers .payment.is-warning details summary,
+body #offers .payment.is-warning .cost-summary{
+  color:var(--amber-ink)!important;
+  font-weight:600;
+}
+body #offers .payment.is-warning details summary::before,
+body #offers .payment.is-warning .cost-summary::before{
+  content:"";display:inline-block;width:14px;height:14px;flex:none;margin-right:6px;vertical-align:-2px;
+  background:var(--amber-ink);
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.2 14.2 13H1.8L8 2.2Z'/%3E%3Cpath d='M8 6.2v3.2M8 11.4h.01'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.2 14.2 13H1.8L8 2.2Z'/%3E%3Cpath d='M8 6.2v3.2M8 11.4h.01'/%3E%3C/svg%3E")
+}
+body #offers .payment.is-warning details summary::after{color:var(--amber-ink)!important}
+
+/* 2. Custom SVG checkboxes (eliminates native gray dark-mode checkboxes) */
+body .pick input,body #existingDsl{
+  -webkit-appearance:none;appearance:none;
+  width:16px;height:16px;min-width:16px;padding:0;margin:0 7px 0 0;
+  border:1.5px solid var(--line)!important;
+  border-radius:5px!important;
+  background:var(--box-bg)!important;
+  box-shadow:none!important;
+  display:inline-grid;place-content:center;vertical-align:middle;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease
+}
+body .pick input:hover,body #existingDsl:hover{border-color:var(--blue)!important}
+body .pick input:checked,body #existingDsl:checked{
+  background:var(--action)!important;
+  border-color:var(--action)!important;
+}
+body .pick input:checked::after,body #existingDsl:checked::after{
+  content:"";width:10px;height:10px;display:block;
+  background:white;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2 6.8-6.8'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2 6.8-6.8'/%3E%3C/svg%3E")
+}
+body .pick input:disabled{opacity:.4;cursor:default}
+
+/* 3. Unified SVG chevron icons across all disclosures & rail arrows */
+body #dslChoice .dsl-details summary::after,
+body .notice-details summary::after,
+body #offers .payment details summary::after{
+  content:""!important;display:inline-block;width:12px;height:12px;margin-left:4px;flex:none;
+  background:currentColor;transition:transform .15s ease;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.2 8 10.2l4-4'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.2 8 10.2l4-4'/%3E%3C/svg%3E")
+}
+body #dslChoice .dsl-details[open] summary::after,
+body .notice-details[open] summary::after,
+body #offers .payment details[open] summary::after{
+  transform:rotate(180deg)
+}
+body #finder .extra-filters summary,
+body #savings summary{
+  list-style:none;display:flex;align-items:center;gap:6px
+}
+body #finder .extra-filters summary::-webkit-details-marker,
+body #savings summary::-webkit-details-marker{display:none}
+body #finder .extra-filters summary::before,
+body #savings summary::before{
+  content:"";width:14px;height:14px;flex:none;background:var(--blue);transition:transform .15s ease;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4 10 8l-4 4'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4 10 8l-4 4'/%3E%3C/svg%3E")
+}
+body #finder .extra-filters[open] summary::before,
+body #savings[open] summary::before{transform:rotate(90deg)}
+
+/* 4. Horizontal rail SVG arrows, +N remaining counter & continuation fade */
+.option-rail.scrolling{padding-left:38px;padding-right:60px}
+body .option-rail>button{
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  height:32px;width:32px;padding:0;border-radius:8px!important;
+  border:1px solid var(--line);background:var(--box-bg);color:var(--blue)!important;font-size:12px;font-weight:600
+}
+body .option-rail>button[data-dir="next"]{width:auto;min-width:32px;padding:0 7px}
+body .option-rail>button[data-dir="prev"]::before{
+  content:"";width:14px;height:14px;display:block;background:currentColor;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.5 5.5 8 10 12.5'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.5 5.5 8 10 12.5'/%3E%3C/svg%3E")
+}
+body .option-rail>button[data-dir="next"]::before{
+  content:attr(data-more);font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--blue)
+}
+body .option-rail>button[data-dir="next"]:not([data-more])::before{display:none}
+body .option-rail>button[data-dir="next"]::after{
+  content:"";width:13px;height:13px;display:block;background:currentColor;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E")
+}
+body .option-rail>button[data-selected-hidden]{
+  background:var(--tint);border-color:var(--blue)
+}
+.option-rail.scrolling[data-can-next="true"]>:first-child{
+  -webkit-mask-image:linear-gradient(90deg,black 0%,black 92%,transparent 100%);
+  mask-image:linear-gradient(90deg,black 0%,black 92%,transparent 100%)
+}
+
+/* 5. Bespoke Home page product UI preview artworks (replaces generic stock photos) */
+body.landing .choice-media.ui-preview{
+  aspect-ratio:auto;
+  min-height:172px;
+  padding:12px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+  background:linear-gradient(155deg,var(--chip-bg) 0%,var(--tint) 100%);
+  border:1px solid var(--line-soft);
+  border-radius:10px!important;
+  overflow:hidden;
+}
+body.landing .choice-media.ui-preview.pv-upcoming{
+  background:var(--chip-bg);
+  opacity:.72;
+}
+body.landing .ui-preview .pv-top{
+  display:flex;align-items:center;gap:6px;flex-wrap:nowrap
+}
+body.landing .ui-preview .pv-chip{
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;margin:0;
+  border-radius:6px!important;font-size:11px;font-weight:600;
+  background:var(--box-bg);color:var(--ink-soft)!important;border:1px solid var(--line-soft);white-space:nowrap
+}
+body.landing .ui-preview .pv-chip.pv-active{
+  background:var(--tint);color:var(--blue)!important;border-color:var(--blue)
+}
+body.landing .ui-preview .pv-badge{
+  margin:0 0 0 auto;display:inline-flex;align-items:center;height:20px;padding:0 7px;
+  border-radius:6px!important;font-size:10.5px;font-weight:600;
+  background:var(--box-bg);color:var(--muted)!important;border:1px solid var(--line-soft);white-space:nowrap
+}
+body.landing .ui-preview .pv-card{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:8px!important;
+  background:var(--box-bg);border:1px solid var(--line-soft);
+  box-shadow:0 2px 6px rgba(15,36,59,.05);
+}
+body.landing .ui-preview .pv-card.pv-best{
+  border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue),0 3px 10px rgba(9,93,178,.09)
+}
+body.landing .ui-preview .pv-card strong{
+  display:block;font-size:12.5px;font-weight:650;line-height:1.25;color:var(--ink)!important
+}
+body.landing .ui-preview .pv-card small{
+  display:block;font-size:11px;font-weight:400;line-height:1.3;color:var(--muted)!important;margin-top:2px
+}
+body.landing .ui-preview .pv-price{
+  font-size:15px;font-weight:700;letter-spacing:-.03em;color:var(--blue)!important;
+  font-variant-numeric:tabular-nums;white-space:nowrap
+}
+body.landing .ui-preview .pv-price small{
+  display:inline;font-size:10.5px;font-weight:500;color:var(--muted)!important;margin:0 0 0 2px
+}
+body.landing .ui-preview .pv-card.pv-skeleton .pv-price{color:var(--muted)!important}
+body.landing .choices .coming-soon{
+  position:static!important;margin-left:auto;display:inline-flex;align-items:center;height:22px;padding:0 8px;
+  border-radius:6px!important;background:var(--ink);color:var(--page-bg)!important;font-size:11px;font-weight:650;white-space:nowrap
+}
+@media(max-width:820px){
+  body.landing .choice-media.ui-preview{min-height:0;padding:8px;gap:6px}
+  body.landing .ui-preview .pv-card{padding:6px 8px}
+  body.landing .ui-preview .pv-card small{display:none}
+}
+
+/* Round 7: Flattened aligned Home previews, trimmed logo optical sizing, compact 960px filter grid, tighter card rhythm, TV packages support. */
+
+/* 1. Flattened single-surface Home previews & exact horizontal baseline alignment at 960 & 1440 */
+body.landing .choices a h2::after{content:none!important}
+body.landing .choice-media.ui-preview{
+  height:172px;min-height:172px;padding:12px 14px;gap:0;
+  background:var(--chip-bg);
+  border:1px solid var(--line-soft);
+  border-radius:10px!important;
+  justify-content:space-between;
+}
+body.landing .ui-preview .pv-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:8px;border-bottom:1px solid var(--line-soft);
+}
+body.landing .ui-preview .pv-head span{
+  display:inline;height:auto;padding:0;margin:0;background:none;border-radius:0!important;
+  font-size:11.5px;font-weight:500;color:var(--muted)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+body.landing .ui-preview .pv-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 0;min-width:0;
+}
+body.landing .ui-preview .pv-row+.pv-row{border-top:1px solid var(--line-soft)}
+body.landing .ui-preview .pv-row>div{min-width:0;overflow:hidden}
+body.landing .ui-preview .pv-row strong{
+  display:block;font-size:12.5px;font-weight:600;line-height:1.25;color:var(--ink)!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+body.landing .ui-preview .pv-row small{
+  display:block;font-size:11px;font-weight:400;line-height:1.3;color:var(--muted)!important;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+body.landing .ui-preview .pv-row.pv-best{
+  padding-left:9px;box-shadow:inset 3px 0 0 var(--blue)
+}
+body.landing .ui-preview .pv-price{
+  display:inline-flex;align-items:baseline;flex-shrink:0;white-space:nowrap;
+  font-size:15px;font-weight:700;letter-spacing:-.03em;color:var(--blue)!important;font-variant-numeric:tabular-nums
+}
+body.landing .ui-preview .pv-price small{
+  display:inline;font-size:11px;font-weight:500;color:var(--muted)!important;margin:0 0 0 2px
+}
+body.landing .choices a .choice-cta{
+  display:inline-flex;align-items:center;height:auto;padding:0;margin:14px 0 0;
+  background:none!important;box-shadow:none!important;border-radius:0!important;
+  font-size:13.5px;font-weight:650;color:var(--blue)!important;letter-spacing:-.01em
+}
+body.landing .choices a:is(:hover,:focus-visible) .choice-cta{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){
+  body.landing .choice-media.ui-preview{height:auto;min-height:0;padding:10px}
+  body.landing .ui-preview .pv-row small{display:none}
+  body.landing .choices a .choice-cta{margin-top:8px;font-size:13px}
+}
+
+/* 2. Optical logo sizing after whitespace trim */
+body #provider img,body .filter-options img{
+  width:44px;height:22px;padding:2px 4px;object-fit:contain!important
+}
+body #offers h3 img,body .mobile-brand img,body .operator-logo{
+  width:64px;height:28px;padding:3px 5px;object-fit:contain!important
+}
+body :is(#provider,.filter-options,#offers,#catalog,.mobile-brand) img[src$="millenicom.png"]{width:64px;padding:3px 5px}
+body #provider img[src$="millenicom.png"]{width:48px;padding:2px 3px}
+body :is(#provider,.filter-options,#offers,#catalog,.mobile-brand) img[src$="pttcell.png"]{width:56px;padding:3px 4px}
+body .filter-options img[src$="pttcell.png"]{width:44px;padding:2px 3px}
+body #offers h3 img[src$="tvplus.png"],body #offers h3 img[src$="tod.png"],body #offers h3 img[src$="tabii.png"],body #offers h3 img[src$="tivibu.png"],body #offers h3 img[src$="ssportplus.png"]{width:40px;height:28px;padding:3px}
+body #provider img[src$="tvplus.png"],body #provider img[src$="tod.png"],body #provider img[src$="tabii.png"],body #provider img[src$="tivibu.png"],body #provider img[src$="ssportplus.png"]{width:28px;height:22px;padding:2px}
+
+/* 3. Compact 960px filter layout (saves ~48px on broadband) & TV packages filter grid */
+@media(min-width:900px) and (max-width:1189px){
+  body.broadband:not(.tv-plans) .filter-panel{
+    display:grid;grid-template-columns:auto 1fr auto;column-gap:16px;row-gap:6px;align-items:center
+  }
+  body.broadband:not(.tv-plans) .filter-panel>.filter-row:has(#provider),
+  body.broadband:not(.tv-plans) .filter-panel>.filter-row:has(#gauges){grid-column:1/-1}
+  body.broadband:not(.tv-plans) .filter-panel>.filter-row:has(#customer){
+    grid-column:1;grid-row:3;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)
+  }
+  body.broadband:not(.tv-plans) .filter-panel .filters{display:contents}
+  body.broadband:not(.tv-plans) .filter-panel .filters .filter-row:has(#term){
+    grid-column:2/4;grid-row:3;justify-self:start;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);width:100%
+  }
+  body.broadband:not(.tv-plans) .filter-panel .filters .filter-row:has(#type){
+    grid-column:1;grid-row:4;justify-self:start
+  }
+  body.broadband:not(.tv-plans) .filter-panel .filters .budget{
+    grid-column:2;grid-row:4;margin:0;gap:8px;justify-self:start
+  }
+  body.broadband:not(.tv-plans) .filter-panel .filters .budget label{font-size:12.5px;white-space:nowrap}
+  body.broadband:not(.tv-plans) .filter-panel .filters #bill{width:84px}
+  body.broadband:not(.tv-plans) .filter-panel #clear{
+    grid-column:3;grid-row:4;justify-self:end;margin:0
+  }
+  body.broadband:not(.tv-plans) .filter-panel .filters .filter-row:has(#term) strong{flex:0 0 auto;margin-right:4px}
+}
+@media(min-width:800px){
+  body.tv-plans .filter-panel{display:block!important}
+  body.tv-plans .filter-panel .filters{
+    margin-top:10px;padding-top:12px;border-top:1px solid var(--line-soft);
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:8px;align-items:center
+  }
+  body.tv-plans .filter-panel .filters .filter-row{grid-column:auto!important;grid-row:1!important;justify-self:start!important;width:100%;margin-top:0!important;padding-top:0!important;border-top:0!important}
+  body.tv-plans .filter-panel .filters .filter-row strong{flex:0 0 auto;margin-right:6px}
+  body.tv-plans .filter-panel .filters .budget{grid-column:1!important;grid-row:2!important;margin:2px 0 0!important}
+  body.tv-plans .filter-panel #clear{grid-column:2!important;grid-row:2!important;justify-self:end!important;margin:2px 0 0!important}
+}
+body.tv-plans #gauges svg{width:16px;height:16px;flex:none;filter:none!important}
+body.tv-plans #gauges button{flex-basis:156px;gap:6px}
+
+/* 4. Tighter offer card rhythm & clearer differentiating badges */
+body #offers article{
+  grid-template-rows:auto auto auto 1fr auto!important;
+  gap:6px 12px
+}
+body #offers .tv-specs{
+  font-size:13px;font-weight:500;line-height:1.45;color:var(--ink)!important
+}
+body #offers h3 small,body #catalog .mobile-brand small{
+  font-size:12px;font-weight:650;padding:3px 9px;
+  border:1px solid color-mix(in srgb,var(--blue) 22%,transparent)
+}
+body:is(.broadband,.mobile-plans) #intro{margin:10px 0 12px}
+body:is(.broadband,.mobile-plans) #intro .intro-copy p{margin-top:4px;font-size:14.5px}
+
+/* Round 8: Shared card axes, full-row TV payment filters at 960px, category-first equal-width Home cards, 3-tier typography & crisp dark-mode control borders. */
+:root{
+  --control-border:#bac9da;
+  --placeholder:#6c8096;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --control-border:#405a7a;
+    --placeholder:#869fb9;
+  }
+}
+
+/* 1. Shared horizontal comparison axes across neighboring offer cards */
+body #offers article{
+  grid-template-rows:auto minmax(2.75em,auto) auto 1fr auto!important;
+  gap:6px 12px
+}
+body #offers p.campaign,body #catalog .offer .campaign{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  min-height:2.75em;font-size:13.5px;font-weight:450;line-height:1.38;color:var(--ink-soft)!important
+}
+body #catalog .offer{
+  grid-template-rows:auto minmax(2.75em,auto) auto auto 1fr auto!important
+}
+
+/* 2. Optimize narrow-screen (960px) filters on TV & Mobile to expose options directly */
+body.tv-plans #gauges button{flex-basis:128px;padding:0 9px;gap:5px}
+body #plans .filter-options.minGB button{padding:0 10px}
+@media(min-width:900px) and (max-width:1189px){
+  body.tv-plans .filter-panel .filters{
+    grid-template-columns:1fr auto!important;row-gap:8px!important
+  }
+  body.tv-plans .filter-panel .filters .filter-row:has(#type){grid-column:1/-1!important;grid-row:1!important}
+  body.tv-plans .filter-panel .filters .filter-row:has(#term){grid-column:1/-1!important;grid-row:2!important}
+  body.tv-plans .filter-panel .filters .budget{grid-column:1!important;grid-row:3!important}
+  body.tv-plans .filter-panel #clear{grid-column:2!important;grid-row:3!important}
+}
+
+/* 3. Category-first Home page cards with equal 3-column grid & crisp focal price stat */
+body.landing h1{letter-spacing:-.02em!important;margin:clamp(28px,5.5vh,56px) auto 10px}
+body.landing .choices{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important
+}
+body.landing .choices>a{
+  min-width:0;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  gap:16px!important;padding:20px!important;border-radius:14px!important
+}
+body.landing .choice-head{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;flex:1
+}
+body.landing .choice-icon{
+  width:38px;height:38px;flex:none;display:inline-flex!important;align-items:center;justify-content:center;
+  height:38px!important;padding:0!important;margin:0!important;
+  border-radius:10px!important;background:var(--tint)!important;color:var(--blue)!important;box-shadow:none!important
+}
+body.landing .choice-icon svg{width:20px;height:20px;color:var(--blue)}
+body.landing .choice-head h2{
+  margin:0 0 4px!important;padding:0!important;font-size:18px!important;font-weight:650!important;letter-spacing:-.015em!important;line-height:1.25!important
+}
+body.landing .choice-head p{
+  margin:0!important;padding:0!important;font-size:13.5px!important;font-weight:400!important;line-height:1.45!important;color:var(--muted)!important
+}
+body.landing .choice-stat{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-radius:10px!important;
+  background:var(--chip-bg);border:1px solid var(--line-soft);
+  box-shadow:inset 3px 0 0 var(--blue);text-align:left
+}
+body.landing .choice-stat .stat-label{
+  display:block;height:auto;padding:0;margin:0 0 3px;background:none;border-radius:0!important;
+  font-size:12px;font-weight:500;color:var(--muted)!important
+}
+body.landing .choice-stat .stat-price{
+  display:inline-flex;align-items:baseline;font-size:21px;font-weight:700;letter-spacing:-.03em;
+  color:var(--blue)!important;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+body.landing .choice-stat .stat-price small{
+  font-size:12px;font-weight:500;color:var(--muted)!important;margin-left:2px
+}
+body.landing .choice-stat .stat-tag{
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;margin:0;
+  border-radius:6px!important;background:var(--box-bg)!important;border:1px solid var(--line-soft);
+  font-size:11px;font-weight:600;color:var(--muted)!important;white-space:nowrap;box-shadow:none!important
+}
+body.landing .choices a .choice-cta{margin:0!important}
+@media(max-width:820px){
+  body.landing .choices{grid-template-columns:1fr!important;gap:14px!important}
+  body.landing .choices>a{padding:16px!important;gap:12px!important}
+}
+
+/* 4. Relaxed heading tracking & 3-tier typographic separation */
+body #intro .intro-copy h1{letter-spacing:-.022em}
+body #offers h3,body #catalog .mobile-brand{font-size:15.5px;font-weight:650;color:var(--ink)!important}
+body #offers article .has-speed,body #offers .tv-specs,body #catalog .offer .allowance{
+  font-size:13px;font-weight:450;line-height:1.5;color:var(--ink-soft)!important
+}
+body #offers .payment,body #catalog .offer .conditions,body #catalog .offer .estimate{
+  font-size:12.5px;font-weight:400;line-height:1.55;color:var(--muted)!important
+}
+
+/* 5. Crisper dark-mode control borders, input placeholders & unified logo surface */
+body .pick input,body #existingDsl{border-color:var(--control-border)!important}
+body #bill,body #finder input{box-shadow:inset 0 0 0 1px var(--control-border)!important}
+body input::placeholder{color:var(--placeholder)!important;opacity:1}
+body .option-rail>button{border-color:var(--control-border)!important}
+body .option-rail>button:disabled{opacity:.55}
+@media(prefers-color-scheme:dark){
+  body :is(#provider,.filter-options,#offers,.mobile-brand) img,body .operator-logo{
+    background:#d2dde9!important;border-color:rgba(255,255,255,.14)!important
+  }
+}

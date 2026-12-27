@@ -11,16 +11,18 @@
 <link rel="stylesheet" href="internet.min.css?v=customer-1">
 <style>#gauges svg{width:16px;height:16px;flex:none}</style>
 <script defer src="tv-catalog.js?v=tv-1"></script>
-<script defer src="tv.js?v=tv-1"></script>
+<script defer src="tv.js?v=tv-2"></script>
 <link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 <link rel="stylesheet" href="corners.css?v=8px-1">
 <link rel="stylesheet" href="palette.min.css?v=13">
 <link rel="stylesheet" href="page-menus.min.css?v=4">
 <script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=8">
+<script defer src="filter-scroll.js?v=3"></script>
 </head>
-<body class="broadband">
-<header><a class="brand" href="./"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></a>
+<body class="broadband tv-plans">
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
 <nav class="pageMenus" aria-label="Uygulamalar ve araçlar">
 <details name="header-menu"><summary>Uygulamalar</summary><div>
 <a href="mobil.html?v=menus-1">Mobil telefon</a>
@@ -34,7 +36,8 @@
 </nav>
 </header>
 <main>
-<div id="intro"><div class="intro-copy"><h1>Sana uygun <em>televizyon paketini bul</em></h1><p>İçerik türüne, yayın şekline ve bütçene göre TV paketlerini filtrele, fiyatları karşılaştır.</p></div><img class="intro-photo" src="televizyon-paketleri.webp" width="474" height="266" alt=""></div>
+<div id="intro"><div class="intro-copy"><h1>Sana uygun <em>televizyon paketini bul</em></h1><p>İçerik türüne, yayın şekline ve bütçene göre TV paketlerini filtrele, aylık ortalamalarını karşılaştır.</p></div></div>
+<div class="filter-panel">
 <div class="filter-row"><strong id="provider-title">Platform</strong><div id="provider" role="group" aria-labelledby="provider-title"></div></div>
 <div class="filter-row"><strong id="content-title">İçerik</strong><div id="gauges" role="group" aria-labelledby="content-title"></div></div>
 <div class="filters">
@@ -43,8 +46,9 @@
 <button id="clear" type="button">Filtreleri temizle</button>
 <div class="budget"><label for="bill">Ödemek istediğin en yüksek aylık tutar</label><input id="bill" type="number" inputmode="decimal" min="0" step=".01" placeholder="TL"></div>
 </div>
+</div>
 
-<p class="notice">Kartlardaki aylık tutar, kademeli taahhütlerde ilk 12 ayın, yıllık peşin paketlerde ise yıllık tutarın 12’ye bölünmüş ortalamasıdır. Sezonluk paketlerde taksit tutarı gösterilir. Kurulum, uydu alıcısı veya dönemsel operatör indirimleri sağlayıcı sayfasında değişebilir. Fiyat kontrol tarihi: 27.12.2026.</p>
+<details class="notice-details"><summary>Fiyatlar aylık ortalamadır · Hesaplama ve kontrol tarihi (27.12.2026)</summary><p class="notice">Kartlardaki aylık tutar, kademeli taahhütlerde ilk 12 ayın, yıllık peşin paketlerde ise yıllık tutarın 12’ye bölünmüş ortalamasıdır. Sezonluk paketlerde taksit tutarı gösterilir. Kurulum, uydu alıcısı veya dönemsel operatör indirimleri sağlayıcı sayfasında değişebilir. Fiyat kontrol tarihi: 27.12.2026.</p></details>
 
 <section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
 <div class="filter-row"><strong>Sıralama</strong><div id="sort" role="group" aria-label="Paketleri sırala">

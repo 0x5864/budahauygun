@@ -163,12 +163,14 @@ header{gap:6px}
 <script defer src="motion.js"></script>
 <link rel="stylesheet" href="corners.css?v=8px-1">
 
-<link rel="stylesheet" href="palette.min.css?v=13">
+<link rel="stylesheet" href="palette.min.css?v=12">
 <link rel="stylesheet" href="page-menus.min.css?v=4">
 <script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=8">
+<script defer src="filter-scroll.js?v=3"></script>
 </head>
 <body class="mobile-plans" id="top">
-<header><a class="brand" href="./"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></a>
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
 <nav class="pageMenus" aria-label="Uygulamalar ve araçlar">
 <details name="header-menu"><summary>Uygulamalar</summary><div>
 <a href="mobil.html?v=menus-1" aria-current="page">Mobil telefon</a>
@@ -179,7 +181,7 @@ header{gap:6px}
 </nav>
 </header>
 <main>
-<div id="intro"><div class="intro-copy"><h1>Sana uygun <em>mobil tarifeyi bul</em></h1><p>İhtiyacına uygun seçenekleri filtrele, fiyatları ve kullanım haklarını karşılaştır.</p></div><img class="intro-photo" src="mobil-telefon.jpg" width="474" height="266" alt=""></div><div id="profile" hidden></div>
+<div id="intro"><div class="intro-copy"><h1>Sana uygun <em>mobil tarifeyi bul</em></h1><p>İhtiyacına uygun seçenekleri filtrele, 12 aylık ortalama maliyetleri ve kullanım haklarını karşılaştır.</p></div></div><div id="profile" hidden></div>
 <section id="plans" aria-label="Mobil tarife filtreleri">
 <form id="finder">
 <div class="filters"><label>Hizmet Sağlayıcı<select id="network"><option value="">Tümü</option></select></label><label>Hat tipi<select id="type"><option value="">Tümü</option><option>Faturalı</option><option>Faturasız</option></select></label><label>En az internet<select id="minGB"><option value="0">Fark etmez</option></select></label><label>Aylık bütçe<select id="budget"><option value="">Fark etmez</option><option value="350">350 TL’ye kadar</option><option value="400">400 TL’ye kadar</option><option value="450">450 TL’ye kadar</option><option value="500">500 TL’ye kadar</option><option value="550">550 TL’ye kadar</option><option value="600">600 TL’ye kadar</option><option value="700">700 TL’ye kadar</option><option value="800">800 TL’ye kadar</option><option value="1000">1000 TL’ye kadar</option></select></label>
@@ -196,8 +198,8 @@ header{gap:6px}
 <label>Mevcut operatörün<select id="current"><option value="">Belirtmedim</option></select></label><label>Özel bütçe (TL)<input type="number" min="0" max="99999" step=".01" inputmode="decimal" id="custom" placeholder="Üst sınır"></label></div>
 <small>Yıllık tahmine telsiz kullanım ücreti dahildir. Yeni hat ücretleri yalnızca “Yeni hat” seçildiğinde eklenir.</small>
 <button hidden>Filtrele</button></form>
-<section id="savings" aria-labelledby="savingTitle">
-<h2 id="savingTitle">Şimdi mi geçmeli, beklemeli mi?</h2>
+<details id="savings">
+<summary id="savingTitle">Şimdi mi geçmeli, beklemeli mi?</summary>
 <p>Yukarıdan hat işlemini ve ihtiyacın olan en az internet ve konuşma miktarını seç. Yıllık giderini azaltabilecek en fazla üç seçeneği karşılaştır.</p>
 <div class="savingFields">
 <label>Şu an ayda ödediğin (TL)<input id="currentBill" type="number" min="0.01" max="99999" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Örn. 750"></label>
@@ -210,7 +212,7 @@ header{gap:6px}
 <h3>Bugün geçersen ilk yıl</h3>
 <div id="savingResults" aria-live="polite" aria-atomic="true"></div>
 <small>Bugünkü tutarların 12 ay değişmediğini ve eski hattın giderinin sona erdiğini varsayıyoruz. Yeni hat ücretleri otomatik eklenir. Haklar paket dönemi içindir. <a href="hakkimizda.html">Hesaplama yöntemi</a></small>
-</section>
+</details>
 <a id="jumpFilters" href="#finder">☰ Filtrelere dön ↑</a><div id="results" tabindex="-1">
 <div class="row tools"><h2 id="count" role="status"></h2><button id="clear">Filtreleri temizle</button></div>
 <p id="explain"></p><div id="catalog"></div></div>
@@ -479,7 +481,7 @@ function catalog(){
   const rows=sorted()
   showSavings(rows)
   const valid=el('finder').checkValidity()
-  put('count',valid?'Karşılaştırmak için en fazla 4 tarife seç. (Toplam '+rows.length+' tarife)':'Tutarı kontrol et')
+  put('count',valid?rows.length+' tarife · En fazla 4 tarife seç':'Tutarı kontrol et')
   put('explain',!valid?'0–99.999 TL aralığında bir tutar gir.':!rows.length?'Eşleşme yok. Filtreleri temizleyerek tüm teklifleri görebilirsin.':'')
   const kind=el('kind').value
   const hint=kind==='stay'&&(!el('current').value||!el('currentLine').value)
@@ -497,12 +499,12 @@ function catalog(){
     return `<article class="offer" data-id="${t.id}">
       <div class="mobile-brand">${op}<small>${typeOf(t)}</small></div>
       <a class="campaign" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">${t.name}</a>
-      <strong>${t.p} TL<small>/${period(t)}</small></strong>
+      <strong>₺${(yearly(t)/1200).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/,00$/,'')}<small>/ay</small></strong>
       <div class="allowance">${t.g} GB · ${t.minutes} dk${t.sms?' · '+t.sms+' SMS':''}</div>
       <div class="conditions">${termOf(t)} · ${access(t)}${t.eligibility?' · '+t.eligibility:''}</div>
-      <div class="estimate">Aylık ort. ${money(yearly(t)/12)}</div>
-      <a class="inspect" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">İncele ↗</a>
+      <div class="estimate">Paket ücreti <span class="est-val">₺${t.p.toLocaleString('tr-TR')} / ${period(t)}</span></div>
       <label class="pick">${check}Karşılaştır</label>
+      <a class="inspect" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">İncele ↗</a>
     </article>`
   }).join('')
   list.innerHTML=content
@@ -603,27 +605,34 @@ function addFilterRow(id,title,container=mobileFilters){
     options.append(button)
   }
 }
+const extraFilters=document.createElement('details')
+extraFilters.className='extra-filters'
+const extraTitle=document.createElement('summary')
+extraFilters.append(extraTitle)
+const extraIds=['ageBand','type','term','mins']
 function syncFilters(){
+  const activeCount=extraIds.filter(id=>el(id).value!==(id==='ageBand'?'general':'')).length
+  extraTitle.textContent='Diğer filtreler'+(activeCount?' · '+activeCount+' seçili':' · Yaş, hat tipi, taahhüt ve konuşma')
   const showCurrent=['port','stay'].includes(el('kind').value)
   const staying=el('kind').value==='stay'
-  mobileFilters.querySelector('.currentLine').parentElement.hidden=!staying
+  mobileFilters.querySelector('.currentLine').closest('.filter-line').hidden=!staying
   if(!staying)el('currentLine').value=''
-  currentOptions.parentElement.hidden=!showCurrent
+  currentOptions.closest('.filter-line').hidden=!showCurrent
   if(!showCurrent)el('current').value=''
   else currentOptions.scrollLeft=providerOptions.scrollLeft
   for(const button of el('plans').querySelectorAll('button[data-filter]')){
     const id=button.dataset.filter
     const active=Array.from(el(id).selectedOptions).some(o=>o.value===button.value)
     button.setAttribute('aria-pressed',String(active))
-    if(id==='sort')button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕'
+    if(id==='sort'){button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕';button.dataset.direction=active?(direction===1?'up':'down'):''}
   }
 }
-for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',currentLine:'Şu anki hat türün',ageBand:'Hattı kullanacak kişinin yaşı',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title)
+for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',currentLine:'Şu anki hat türün',ageBand:'Hattı kullanacak kişinin yaşı',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title,extraIds.includes(id)?extraFilters:mobileFilters)
 const providerOptions=mobileFilters.querySelector('.network')
 const currentOptions=mobileFilters.querySelector('.current')
 for(const [source,target] of [[providerOptions,currentOptions],[currentOptions,providerOptions]]){
   source.onscroll=()=>{
-    if(!currentOptions.parentElement.hidden)target.scrollLeft=source.scrollLeft
+    if(!currentOptions.closest('.filter-line').hidden)target.scrollLeft=source.scrollLeft
   }
 }
 const limitRow=document.createElement('div')
@@ -632,10 +641,10 @@ const capLabel=el('custom').parentElement
 capLabel.firstChild.textContent='Ödemek istediğin en yüksek aylık tutar'
 el('custom').placeholder='TL'
 el('clear').type='button'
-limitRow.append(capLabel)
-mobileFilters.append(el('clear'),limitRow)
+limitRow.append(capLabel,el('clear'))
+mobileFilters.append(limitRow,extraFilters)
 const sortRow=document.createElement('div')
-el('count').parentElement.after(sortRow)
+el('count').parentElement.append(sortRow)
 addFilterRow('sort','Sıralama',sortRow)
 
 profile()
@@ -652,7 +661,11 @@ if(!selected&&operator<0&&params.has('liste')){
   if(chosen.size>1)el('compare').click()
   else if(chosen.size===1)location.replace(href([...chosen.values()][0]))
 }
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#savings')el('savings').open=true
+})
 if(location.hash==='#savings'){
+  el('savings').open=true
   try{
     const amount=sessionStorage.getItem('bdu:exitFee')
     const remaining=sessionStorage.getItem('bdu:monthsLeft')

@@ -202,8 +202,9 @@ function renderMatrix(){
   ]
   for(const [label,format,metric,direction] of rows){
     const row=body.insertRow();cell(row,label,true)
-    const best=metric?Math[direction](...selected.map(metric)):null
-    for(const p of selected) cell(row,format(p),false,Boolean(metric&&metric(p)===best))
+    const values = metric ? selected.map(metric) : []
+    const best = new Set(values).size > 1 ? Math[direction](...values) : null
+    for(const p of selected) cell(row,format(p),false,best !== null && metric(p) === best)
   }
   const links=body.insertRow();cell(links,'Tarifeyi incele',true)
   for(const p of selected){
@@ -267,11 +268,14 @@ function refresh() {
       title.append(logo)
     }
     title.append(plan.provider || 'Kendi teklifin')
+    const badge = document.createElement('small')
     if (plan.type) {
-      const badge = document.createElement('small')
       badge.textContent = plan.type
-      title.append(badge)
+    } else {
+      badge.textContent = 'Belirtilmemiş'
+      badge.className = 'badge-muted'
     }
+    title.append(badge)
     const campaign = document.createElement('p')
     campaign.className = 'campaign'
     campaign.textContent = plan.name
@@ -287,14 +291,29 @@ function refresh() {
     unit.textContent = '/ay'
     price.append(unit)
     price.title = 'Aylık ortalama'
-    const payment = document.createElement('p')
+    const payment = document.createElement('div')
     payment.className = 'payment'
+    const isWarning = Boolean(plan.disputed || (plan.commitment === null && plan.months))
+    if (isWarning) payment.classList.add('is-warning')
+    const headline = plan.months ? commitmentLabel(plan) : '12 ay tahmini ' + money(total)
     const schedule = plan.periods?.length > 1 || plan.firstYearExtras || plan.existingExtra != null || plan.individual === false || plan.disputed ? plan.note : ''
-    const notes = [plan.months ? commitmentLabel(plan) : '',schedule]
     const detail = operatorPage(plan)
     const url = detail || providerLists[plan.logo]
-    if (url && !detail) notes.push('Operatörün paket listesi')
-    payment.textContent = notes.filter(Boolean).join(' · ')
+    const extraParts = [schedule, url && !detail ? 'Operatörün paket listesi' : ''].filter(Boolean)
+    if (extraParts.length) {
+      const details = document.createElement('details')
+      const summary = document.createElement('summary')
+      summary.textContent = headline
+      const noteP = document.createElement('p')
+      noteP.textContent = extraParts.join(' · ')
+      details.append(summary, noteP)
+      payment.replaceChildren(details)
+    } else {
+      const line = document.createElement('p')
+      line.className = 'cost-summary'
+      line.textContent = headline
+      payment.replaceChildren(line)
+    }
     card.append(title,campaign,price,specs,payment)
     if (url) {
       const link = document.createElement('a')

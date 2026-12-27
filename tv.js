@@ -146,8 +146,9 @@ function renderMatrix() {
   for (const [label, format, metric, direction] of rows) {
     const row = body.insertRow()
     cell(row, label, true)
-    const best = metric ? Math[direction](...selected.map(metric)) : null
-    for (const p of selected) cell(row, format(p), false, Boolean(metric && metric(p) === best))
+    const values = metric ? selected.map(metric) : []
+    const best = metric && new Set(values).size > 1 ? Math[direction](...values) : null
+    for (const p of selected) cell(row, format(p), false, Boolean(best !== null && metric(p) === best))
   }
   const links = body.insertRow()
   cell(links, 'Paketi incele', true)
@@ -247,11 +248,26 @@ function refresh() {
     price.title = 'Aylık ortalama'
 
     const specs = document.createElement('p')
+    specs.className = 'tv-specs'
     specs.textContent = [billingText(plan), ...plan.categories.map(categoryLabel)].join(' · ')
 
-    const payment = document.createElement('p')
+    const payment = document.createElement('div')
     payment.className = 'payment'
-    payment.textContent = [plan.billing !== 'free' ? termTotalLabel(plan) : '', plan.note].filter(Boolean).join(' · ')
+    const headline = plan.billing !== 'free' ? termTotalLabel(plan) : '12 ay tahmini ' + money(plan.annual)
+    if (plan.note) {
+      const details = document.createElement('details')
+      const summary = document.createElement('summary')
+      summary.textContent = headline
+      const noteP = document.createElement('p')
+      noteP.textContent = plan.note
+      details.append(summary, noteP)
+      payment.replaceChildren(details)
+    } else {
+      const line = document.createElement('p')
+      line.className = 'cost-summary'
+      line.textContent = headline
+      payment.replaceChildren(line)
+    }
 
     card.append(title, campaign, price, specs, payment)
 
