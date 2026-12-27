@@ -290,18 +290,24 @@ function refresh() {
     price.title = 'Aylık ortalama'
     const payment = document.createElement('div')
     payment.className = 'payment'
+    const headline = plan.months ? commitmentLabel(plan) : '12 ay tahmini ' + money(total)
     const schedule = plan.periods?.length > 1 || plan.firstYearExtras || plan.existingExtra != null || plan.individual === false || plan.disputed ? plan.note : ''
-    const notes = [plan.months ? commitmentLabel(plan) : '',schedule]
     const detail = operatorPage(plan)
     const url = detail || providerLists[plan.logo]
-    if (url && !detail) notes.push('Operatörün paket listesi')
-    payment.textContent = notes.filter(Boolean).join(' · ')
-    if (payment.textContent.length > 90) {
+    const extraParts = [schedule, url && !detail ? 'Operatörün paket listesi' : ''].filter(Boolean)
+    if (extraParts.length) {
       const details = document.createElement('details')
       const summary = document.createElement('summary')
-      summary.textContent = notes[0] || 'Ücret ayrıntıları'
-      details.append(summary, document.createTextNode(notes.slice(1).filter(Boolean).join(' · ')))
+      summary.textContent = headline
+      const noteP = document.createElement('p')
+      noteP.textContent = extraParts.join(' · ')
+      details.append(summary, noteP)
       payment.replaceChildren(details)
+    } else {
+      const line = document.createElement('p')
+      line.className = 'cost-summary'
+      line.textContent = headline
+      payment.replaceChildren(line)
     }
     card.append(title,campaign,price,specs,payment)
     if (url) {

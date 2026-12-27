@@ -166,7 +166,7 @@ header{gap:6px}
 <link rel="stylesheet" href="palette.min.css?v=12">
 <link rel="stylesheet" href="page-menus.min.css?v=4">
 <script defer src="page-menus.js?v=2"></script>
-<link rel="stylesheet" href="comparison.min.css?v=4">
+<link rel="stylesheet" href="comparison.min.css?v=5">
 <script defer src="filter-scroll.js?v=2"></script>
 </head>
 <body class="mobile-plans" id="top">
@@ -501,7 +501,7 @@ function catalog(){
       <strong>₺${t.p.toLocaleString('tr-TR')}<small>/${period(t)}</small></strong>
       <div class="allowance">${t.g} GB · ${t.minutes} dk${t.sms?' · '+t.sms+' SMS':''}</div>
       <div class="conditions">${termOf(t)} · ${access(t)}${t.eligibility?' · '+t.eligibility:''}</div>
-      <div class="estimate">Aylık ort. ₺${(yearly(t)/1200).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+      <div class="estimate">12 ay ortalaması: <span class="est-val">₺${(yearly(t)/1200).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})}/ay</span></div>
       <label class="pick">${check}Karşılaştır</label>
       <a class="inspect" href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">İncele ↗</a>
     </article>`
@@ -623,7 +623,7 @@ function syncFilters(){
     const id=button.dataset.filter
     const active=Array.from(el(id).selectedOptions).some(o=>o.value===button.value)
     button.setAttribute('aria-pressed',String(active))
-    if(id==='sort')button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕'
+    if(id==='sort'){button.dataset.arrow=active?(direction===1?'↑':'↓'):'↕';button.dataset.direction=active?(direction===1?'up':'down'):''}
   }
 }
 for(const [id,title] of Object.entries({network:'Hizmet Sağlayıcı',kind:'Hat işlemi',current:'Mevcut operatörün',currentLine:'Şu anki hat türün',ageBand:'Hattı kullanacak kişinin yaşı',minGB:'En az internet',type:'Hat tipi',term:'Taahhüt',mins:'En az konuşma'}))addFilterRow(id,title,extraIds.includes(id)?extraFilters:mobileFilters)
