@@ -578,3 +578,189 @@ body :is(#provider,.boxes) label:has(:focus-visible){
   outline:none!important;
   box-shadow:0 0 0 2px var(--page-bg),0 0 0 4px var(--blue)!important
 }
+
+/* Round 6: Amber uncertainty warnings, custom SVG checkboxes, unified SVG chevrons, rail +N continuation, bespoke product UI previews on Home. */
+:root{
+  --amber-bg:#fff7e6;
+  --amber-border:#f2d18a;
+  --amber-ink:#8a4f00;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --amber-bg:#2a2010;
+    --amber-border:#6b4e1b;
+    --amber-ink:#f6c567;
+  }
+}
+
+/* 1. Amber uncertainty state & missing connection-type badge */
+body #offers h3 small.badge-muted{
+  background:var(--chip-bg);color:var(--muted)!important;border:1px solid var(--line-soft)
+}
+body #offers .payment.is-warning{
+  background:var(--amber-bg);
+  border:1px solid var(--amber-border);
+  border-radius:8px!important;
+  padding:7px 10px;
+  margin-top:4px;
+}
+body #offers .payment.is-warning details summary,
+body #offers .payment.is-warning .cost-summary{
+  color:var(--amber-ink)!important;
+  font-weight:600;
+}
+body #offers .payment.is-warning details summary::before,
+body #offers .payment.is-warning .cost-summary::before{
+  content:"";display:inline-block;width:14px;height:14px;flex:none;margin-right:6px;vertical-align:-2px;
+  background:var(--amber-ink);
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.2 14.2 13H1.8L8 2.2Z'/%3E%3Cpath d='M8 6.2v3.2M8 11.4h.01'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.2 14.2 13H1.8L8 2.2Z'/%3E%3Cpath d='M8 6.2v3.2M8 11.4h.01'/%3E%3C/svg%3E")
+}
+body #offers .payment.is-warning details summary::after{color:var(--amber-ink)!important}
+
+/* 2. Custom SVG checkboxes (eliminates native gray dark-mode checkboxes) */
+body .pick input,body #existingDsl{
+  -webkit-appearance:none;appearance:none;
+  width:16px;height:16px;min-width:16px;padding:0;margin:0 7px 0 0;
+  border:1.5px solid var(--line)!important;
+  border-radius:5px!important;
+  background:var(--box-bg)!important;
+  box-shadow:none!important;
+  display:inline-grid;place-content:center;vertical-align:middle;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease
+}
+body .pick input:hover,body #existingDsl:hover{border-color:var(--blue)!important}
+body .pick input:checked,body #existingDsl:checked{
+  background:var(--action)!important;
+  border-color:var(--action)!important;
+}
+body .pick input:checked::after,body #existingDsl:checked::after{
+  content:"";width:10px;height:10px;display:block;
+  background:white;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2 6.8-6.8'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2 6.8-6.8'/%3E%3C/svg%3E")
+}
+body .pick input:disabled{opacity:.4;cursor:default}
+
+/* 3. Unified SVG chevron icons across all disclosures & rail arrows */
+body #dslChoice .dsl-details summary::after,
+body .notice-details summary::after,
+body #offers .payment details summary::after{
+  content:""!important;display:inline-block;width:12px;height:12px;margin-left:4px;flex:none;
+  background:currentColor;transition:transform .15s ease;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.2 8 10.2l4-4'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.2 8 10.2l4-4'/%3E%3C/svg%3E")
+}
+body #dslChoice .dsl-details[open] summary::after,
+body .notice-details[open] summary::after,
+body #offers .payment details[open] summary::after{
+  transform:rotate(180deg)
+}
+body #finder .extra-filters summary,
+body #savings summary{
+  list-style:none;display:flex;align-items:center;gap:6px
+}
+body #finder .extra-filters summary::-webkit-details-marker,
+body #savings summary::-webkit-details-marker{display:none}
+body #finder .extra-filters summary::before,
+body #savings summary::before{
+  content:"";width:14px;height:14px;flex:none;background:var(--blue);transition:transform .15s ease;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4 10 8l-4 4'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4 10 8l-4 4'/%3E%3C/svg%3E")
+}
+body #finder .extra-filters[open] summary::before,
+body #savings[open] summary::before{transform:rotate(90deg)}
+
+/* 4. Horizontal rail SVG arrows, +N remaining counter & continuation fade */
+.option-rail.scrolling{padding-left:38px;padding-right:60px}
+body .option-rail>button{
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  height:32px;width:32px;padding:0;border-radius:8px!important;
+  border:1px solid var(--line);background:var(--box-bg);color:var(--blue)!important;font-size:12px;font-weight:600
+}
+body .option-rail>button[data-dir="next"]{width:auto;min-width:32px;padding:0 7px}
+body .option-rail>button[data-dir="prev"]::before{
+  content:"";width:14px;height:14px;display:block;background:currentColor;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.5 5.5 8 10 12.5'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.5 5.5 8 10 12.5'/%3E%3C/svg%3E")
+}
+body .option-rail>button[data-dir="next"]::before{
+  content:attr(data-more);font-size:11.5px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--blue)
+}
+body .option-rail>button[data-dir="next"]:not([data-more])::before{display:none}
+body .option-rail>button[data-dir="next"]::after{
+  content:"";width:13px;height:13px;display:block;background:currentColor;
+  -webkit-mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E");
+  mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E")
+}
+body .option-rail>button[data-selected-hidden]{
+  background:var(--tint);border-color:var(--blue)
+}
+.option-rail.scrolling[data-can-next="true"]>:first-child{
+  -webkit-mask-image:linear-gradient(90deg,black 0%,black 92%,transparent 100%);
+  mask-image:linear-gradient(90deg,black 0%,black 92%,transparent 100%)
+}
+
+/* 5. Bespoke Home page product UI preview artworks (replaces generic stock photos) */
+body.landing .choice-media.ui-preview{
+  aspect-ratio:auto;
+  min-height:172px;
+  padding:12px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+  background:linear-gradient(155deg,var(--chip-bg) 0%,var(--tint) 100%);
+  border:1px solid var(--line-soft);
+  border-radius:10px!important;
+  overflow:hidden;
+}
+body.landing .choice-media.ui-preview.pv-upcoming{
+  background:var(--chip-bg);
+  opacity:.72;
+}
+body.landing .ui-preview .pv-top{
+  display:flex;align-items:center;gap:6px;flex-wrap:nowrap
+}
+body.landing .ui-preview .pv-chip{
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;margin:0;
+  border-radius:6px!important;font-size:11px;font-weight:600;
+  background:var(--box-bg);color:var(--ink-soft)!important;border:1px solid var(--line-soft);white-space:nowrap
+}
+body.landing .ui-preview .pv-chip.pv-active{
+  background:var(--tint);color:var(--blue)!important;border-color:var(--blue)
+}
+body.landing .ui-preview .pv-badge{
+  margin:0 0 0 auto;display:inline-flex;align-items:center;height:20px;padding:0 7px;
+  border-radius:6px!important;font-size:10.5px;font-weight:600;
+  background:var(--box-bg);color:var(--muted)!important;border:1px solid var(--line-soft);white-space:nowrap
+}
+body.landing .ui-preview .pv-card{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:8px!important;
+  background:var(--box-bg);border:1px solid var(--line-soft);
+  box-shadow:0 2px 6px rgba(15,36,59,.05);
+}
+body.landing .ui-preview .pv-card.pv-best{
+  border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue),0 3px 10px rgba(9,93,178,.09)
+}
+body.landing .ui-preview .pv-card strong{
+  display:block;font-size:12.5px;font-weight:650;line-height:1.25;color:var(--ink)!important
+}
+body.landing .ui-preview .pv-card small{
+  display:block;font-size:11px;font-weight:400;line-height:1.3;color:var(--muted)!important;margin-top:2px
+}
+body.landing .ui-preview .pv-price{
+  font-size:15px;font-weight:700;letter-spacing:-.03em;color:var(--blue)!important;
+  font-variant-numeric:tabular-nums;white-space:nowrap
+}
+body.landing .ui-preview .pv-price small{
+  display:inline;font-size:10.5px;font-weight:500;color:var(--muted)!important;margin:0 0 0 2px
+}
+body.landing .ui-preview .pv-card.pv-skeleton .pv-price{color:var(--muted)!important}
+body.landing .choices .coming-soon{
+  position:static!important;margin-left:auto;display:inline-flex;align-items:center;height:22px;padding:0 8px;
+  border-radius:6px!important;background:var(--ink);color:var(--page-bg)!important;font-size:11px;font-weight:650;white-space:nowrap
+}
+@media(max-width:820px){
+  body.landing .choice-media.ui-preview{min-height:0;padding:8px;gap:6px}
+  body.landing .ui-preview .pv-card{padding:6px 8px}
+  body.landing .ui-preview .pv-card small{display:none}
+}

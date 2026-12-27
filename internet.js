@@ -268,11 +268,14 @@ function refresh() {
       title.append(logo)
     }
     title.append(plan.provider || 'Kendi teklifin')
+    const badge = document.createElement('small')
     if (plan.type) {
-      const badge = document.createElement('small')
       badge.textContent = plan.type
-      title.append(badge)
+    } else {
+      badge.textContent = 'Belirtilmemiş'
+      badge.className = 'badge-muted'
     }
+    title.append(badge)
     const campaign = document.createElement('p')
     campaign.className = 'campaign'
     campaign.textContent = plan.name
@@ -290,6 +293,8 @@ function refresh() {
     price.title = 'Aylık ortalama'
     const payment = document.createElement('div')
     payment.className = 'payment'
+    const isWarning = Boolean(plan.disputed || (plan.commitment === null && plan.months))
+    if (isWarning) payment.classList.add('is-warning')
     const headline = plan.months ? commitmentLabel(plan) : '12 ay tahmini ' + money(total)
     const schedule = plan.periods?.length > 1 || plan.firstYearExtras || plan.existingExtra != null || plan.individual === false || plan.disputed ? plan.note : ''
     const detail = operatorPage(plan)
