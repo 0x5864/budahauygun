@@ -305,7 +305,7 @@ body :is(#gauges,#sort,#plans .filter-options) button:is(:hover,[aria-pressed=tr
   body.broadband:not(.tv-plans) .filter-panel .filters .budget{grid-column:1/3;grid-row:4;margin-left:0;margin-top:4px}
   body.broadband:not(.tv-plans) .filter-panel #clear{grid-column:3;grid-row:4;justify-self:end;margin-top:4px}
 }
-@media(min-width:800px) and (max-width:1189px){
+@media(min-width:900px) and (max-width:1189px){
   .filter-panel>.filter-row:has(#customer){margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
   .broadband .filter-panel .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:8px}
   .broadband .filter-panel .filters .filter-row{grid-column:auto;justify-self:start;width:100%}
@@ -836,7 +836,7 @@ body #offers h3 img[src$="tvplus.png"],body #offers h3 img[src$="tod.png"],body 
 body #provider img[src$="tvplus.png"],body #provider img[src$="tod.png"],body #provider img[src$="tabii.png"],body #provider img[src$="tivibu.png"],body #provider img[src$="ssportplus.png"]{width:28px;height:22px;padding:2px}
 
 /* 3. Compact 960px filter layout (saves ~48px on broadband) & TV packages filter grid */
-@media(min-width:800px) and (max-width:1189px){
+@media(min-width:900px) and (max-width:1189px){
   body.broadband:not(.tv-plans) .filter-panel{
     display:grid;grid-template-columns:auto 1fr auto;column-gap:16px;row-gap:6px;align-items:center
   }
@@ -890,3 +890,115 @@ body #offers h3 small,body #catalog .mobile-brand small{
 }
 body:is(.broadband,.mobile-plans) #intro{margin:10px 0 12px}
 body:is(.broadband,.mobile-plans) #intro .intro-copy p{margin-top:4px;font-size:14.5px}
+
+/* Round 8: Shared card axes, full-row TV payment filters at 960px, category-first equal-width Home cards, 3-tier typography & crisp dark-mode control borders. */
+:root{
+  --control-border:#bac9da;
+  --placeholder:#6c8096;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --control-border:#405a7a;
+    --placeholder:#869fb9;
+  }
+}
+
+/* 1. Shared horizontal comparison axes across neighboring offer cards */
+body #offers article{
+  grid-template-rows:auto minmax(2.75em,auto) auto 1fr auto!important;
+  gap:6px 12px
+}
+body #offers p.campaign,body #catalog .offer .campaign{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  min-height:2.75em;font-size:13.5px;font-weight:450;line-height:1.38;color:var(--ink-soft)!important
+}
+body #catalog .offer{
+  grid-template-rows:auto minmax(2.75em,auto) auto auto 1fr auto!important
+}
+
+/* 2. Optimize narrow-screen (960px) filters on TV & Mobile to expose options directly */
+body.tv-plans #gauges button{flex-basis:128px;padding:0 9px;gap:5px}
+body #plans .filter-options.minGB button{padding:0 10px}
+@media(min-width:900px) and (max-width:1189px){
+  body.tv-plans .filter-panel .filters{
+    grid-template-columns:1fr auto!important;row-gap:8px!important
+  }
+  body.tv-plans .filter-panel .filters .filter-row:has(#type){grid-column:1/-1!important;grid-row:1!important}
+  body.tv-plans .filter-panel .filters .filter-row:has(#term){grid-column:1/-1!important;grid-row:2!important}
+  body.tv-plans .filter-panel .filters .budget{grid-column:1!important;grid-row:3!important}
+  body.tv-plans .filter-panel #clear{grid-column:2!important;grid-row:3!important}
+}
+
+/* 3. Category-first Home page cards with equal 3-column grid & crisp focal price stat */
+body.landing h1{letter-spacing:-.02em!important;margin:clamp(28px,5.5vh,56px) auto 10px}
+body.landing .choices{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important
+}
+body.landing .choices>a{
+  min-width:0;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  gap:16px!important;padding:20px!important;border-radius:14px!important
+}
+body.landing .choice-head{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;flex:1
+}
+body.landing .choice-icon{
+  width:38px;height:38px;flex:none;display:inline-flex!important;align-items:center;justify-content:center;
+  height:38px!important;padding:0!important;margin:0!important;
+  border-radius:10px!important;background:var(--tint)!important;color:var(--blue)!important;box-shadow:none!important
+}
+body.landing .choice-icon svg{width:20px;height:20px;color:var(--blue)}
+body.landing .choice-head h2{
+  margin:0 0 4px!important;padding:0!important;font-size:18px!important;font-weight:650!important;letter-spacing:-.015em!important;line-height:1.25!important
+}
+body.landing .choice-head p{
+  margin:0!important;padding:0!important;font-size:13.5px!important;font-weight:400!important;line-height:1.45!important;color:var(--muted)!important
+}
+body.landing .choice-stat{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-radius:10px!important;
+  background:var(--chip-bg);border:1px solid var(--line-soft);
+  box-shadow:inset 3px 0 0 var(--blue);text-align:left
+}
+body.landing .choice-stat .stat-label{
+  display:block;height:auto;padding:0;margin:0 0 3px;background:none;border-radius:0!important;
+  font-size:12px;font-weight:500;color:var(--muted)!important
+}
+body.landing .choice-stat .stat-price{
+  display:inline-flex;align-items:baseline;font-size:21px;font-weight:700;letter-spacing:-.03em;
+  color:var(--blue)!important;font-variant-numeric:tabular-nums;white-space:nowrap
+}
+body.landing .choice-stat .stat-price small{
+  font-size:12px;font-weight:500;color:var(--muted)!important;margin-left:2px
+}
+body.landing .choice-stat .stat-tag{
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;margin:0;
+  border-radius:6px!important;background:var(--box-bg)!important;border:1px solid var(--line-soft);
+  font-size:11px;font-weight:600;color:var(--muted)!important;white-space:nowrap;box-shadow:none!important
+}
+body.landing .choices a .choice-cta{margin:0!important}
+@media(max-width:820px){
+  body.landing .choices{grid-template-columns:1fr!important;gap:14px!important}
+  body.landing .choices>a{padding:16px!important;gap:12px!important}
+}
+
+/* 4. Relaxed heading tracking & 3-tier typographic separation */
+body #intro .intro-copy h1{letter-spacing:-.022em}
+body #offers h3,body #catalog .mobile-brand{font-size:15.5px;font-weight:650;color:var(--ink)!important}
+body #offers article .has-speed,body #offers .tv-specs,body #catalog .offer .allowance{
+  font-size:13px;font-weight:450;line-height:1.5;color:var(--ink-soft)!important
+}
+body #offers .payment,body #catalog .offer .conditions,body #catalog .offer .estimate{
+  font-size:12.5px;font-weight:400;line-height:1.55;color:var(--muted)!important
+}
+
+/* 5. Crisper dark-mode control borders, input placeholders & unified logo surface */
+body .pick input,body #existingDsl{border-color:var(--control-border)!important}
+body #bill,body #finder input{box-shadow:inset 0 0 0 1px var(--control-border)!important}
+body input::placeholder{color:var(--placeholder)!important;opacity:1}
+body .option-rail>button{border-color:var(--control-border)!important}
+body .option-rail>button:disabled{opacity:.55}
+@media(prefers-color-scheme:dark){
+  body :is(#provider,.filter-options,#offers,.mobile-brand) img,body .operator-logo{
+    background:#d2dde9!important;border-color:rgba(255,255,255,.14)!important
+  }
+}
