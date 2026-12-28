@@ -1033,11 +1033,24 @@ body.traffic-plans .traffic-steps button b{font-size:13px;font-weight:650;line-h
 body.traffic-plans .traffic-steps button span{
   display:inline;height:auto;padding:0;margin:0;background:none;font-size:11px;font-weight:500;color:var(--muted)!important
 }
-body.traffic-plans :is(.traffic-chips,.traffic-steps) button:is(:hover,[aria-pressed=true]){
+body.traffic-plans :is(.traffic-chips,.traffic-steps) button:hover{
   background:var(--tint);color:var(--blue)!important;box-shadow:inset 0 0 0 1.5px var(--blue)
 }
 body.traffic-plans :is(.traffic-chips,.traffic-steps) button[aria-pressed=true]{
-  position:relative;font-weight:600
+  position:relative;font-weight:650;
+  background:var(--tint);color:var(--blue)!important;
+  box-shadow:inset 0 0 0 2px var(--blue)
+}
+body.traffic-plans .traffic-chips button[aria-pressed=true]::before{
+  content:"";display:inline-block;width:14px;height:14px;flex:none;border-radius:50%;
+  background:var(--action) center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.2 8.2 3 3 6.6-6.6' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+body.traffic-plans .traffic-steps button[aria-pressed=true]::after{
+  content:"";position:absolute;top:5px;right:5px;width:13px;height:13px;border-radius:50%;
+  background:var(--action) center/9px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.2 8.2 3 3 6.6-6.6' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+body.traffic-plans .traffic-steps button[aria-pressed=true]{
+  padding-right:24px
 }
 body.traffic-plans :is(.traffic-chips,.traffic-steps) button[aria-pressed=true] :is(b,span,small){
   color:var(--blue)!important
