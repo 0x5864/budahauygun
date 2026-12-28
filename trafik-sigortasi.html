@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head><style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F5F5">
+<title>Trafik sigortası tavan fiyat ve teklif karşılaştırma · BuDahaUygun</title>
+<link rel="icon" type="image/svg+xml" href="logos/budahauygun-simge.svg?v=denge-1">
+<link rel="icon" type="image/png" href="logos/budahauygun-simge.png?v=denge-1">
+<link rel="stylesheet" href="home.min.css?v=sky-2">
+<link rel="stylesheet" href="internet.min.css?v=customer-1">
+<script defer src="trafik-data.js?v=trafik-1"></script>
+<script defer src="trafik-sigortasi.js?v=trafik-1"></script>
+<link rel="stylesheet" href="motion.min.css?v=cream-1">
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="corners.css?v=8px-1">
+<link rel="stylesheet" href="palette.min.css?v=13">
+<link rel="stylesheet" href="page-menus.min.css?v=4">
+<script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=9">
+</head>
+<body class="broadband traffic-plans">
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
+<nav class="pageMenus" aria-label="Uygulamalar ve araçlar">
+<details name="header-menu"><summary>Uygulamalar</summary><div>
+<a href="mobil.html?v=menus-1">Mobil telefon</a>
+<a href="ev-interneti.html?v=menus-1">Ev interneti</a>
+<a href="televizyon.html?v=menus-1">Televizyon paketleri</a>
+<a href="trafik-sigortasi.html?v=menus-1" aria-current="page">Trafik sigortası</a>
+</div></details>
+<details name="header-menu"><summary>Araçlar</summary><div>
+<a href="tarife-takibi.html#hatirlatma">Poliçe / taahhüt hatırlatması</a>
+<a href="https://www.turkiye.gov.tr/sbm-trafik-policesi-ve-hasar-bilgileri-sorgulama" target="_blank" rel="noopener noreferrer">e-Devlet basamak sorgula ↗</a>
+<a href="hakkimizda.html">Hakkımızda ve hesaplama yöntemi</a>
+</div></details>
+</nav>
+</header>
+<main>
+<div id="intro"><div class="intro-copy"><h1>Trafik sigortasında <em>tavan fiyatını bil</em></h1><p>İl, araç türü ve hasarsızlık basamağına göre resmî SEDDK üst sınırını hesapla; aldığın teklifleri tavanla karşılaştır.</p></div></div>
+
+<div class="filter-panel traffic-panel">
+<div class="filter-row"><strong id="vehicle-title">Araç türü</strong><div id="vehicle" class="traffic-chips" role="group" aria-labelledby="vehicle-title"></div></div>
+<div class="filter-row"><strong id="province-title">İl / Risk grubu</strong><div id="province" class="traffic-chips" role="group" aria-labelledby="province-title"></div></div>
+<div class="filter-row"><strong id="step-title">Hasarsızlık basamağı</strong><div id="steps" class="traffic-steps" role="group" aria-labelledby="step-title"></div></div>
+<div class="traffic-subfilters">
+<div class="filter-row"><strong id="owner-title">Ruhsat sahibi</strong>
+<div class="boxes" id="owner" role="radiogroup" aria-labelledby="owner-title">
+<label><input type="radio" name="owner" value="personal" autocomplete="off" checked>Bireysel</label>
+<label><input type="radio" name="owner" value="corporate" autocomplete="off">Kurumsal (+%20)</label>
+</div></div>
+<div class="filter-row"><strong id="fuel-title">Yakıt türü</strong>
+<div class="boxes" id="fuel" role="radiogroup" aria-labelledby="fuel-title">
+<label><input type="radio" name="fuel" value="ice" autocomplete="off" checked>Benzin / Dizel / Hibrit</label>
+<label><input type="radio" name="fuel" value="electric" autocomplete="off">Elektrikli (-%10)</label>
+</div></div>
+<button id="clear" type="button">Sıfırla</button>
+</div>
+</div>
+
+<section class="traffic-summary" aria-label="Hesaplanan tavan fiyat ve 2026 teminat limitleri">
+<article class="summary-card summary-primary">
+<span class="summary-kicker">SEDDK Resmî Tavan Fiyat · Aralık 2026</span>
+<strong id="ceilingPrice" class="summary-value">—</strong>
+<p id="ceilingMonthly" class="summary-sub"></p>
+<p id="ceilingMeta" class="summary-meta"></p>
+<p class="summary-note">Hiçbir sigorta şirketi bu yasal üst sınırın üstünde fiyat veremez; serbest rekabetle bunun altında teklif sunabilir.</p>
+</article>
+
+<article class="summary-card">
+<span class="summary-kicker">Basamak Etkisi (Gelecek Yıl)</span>
+<ul id="stepImpact" class="summary-list"></ul>
+<div class="summary-links">
+<a href="https://www.turkiye.gov.tr/sbm-trafik-policesi-ve-hasar-bilgileri-sorgulama" target="_blank" rel="noopener noreferrer">e-Devlet’te basamağımı sorgula ↗</a>
+<a href="tarife-takibi.html#hatirlatma">Yenileme hatırlatması kur →</a>
+</div>
+</article>
+
+<article class="summary-card">
+<span class="summary-kicker">2026 Resmî Teminat Limitleri</span>
+<dl class="limits-list">
+<div><dt>Araç başı maddi hasar</dt><dd id="limitMaterialVehicle">—</dd></div>
+<div><dt>Kaza başı maddi hasar</dt><dd id="limitMaterialAccident">—</dd></div>
+<div><dt>Kişi başı sağlık / ölüm</dt><dd id="limitBodilyPerson">—</dd></div>
+<div><dt>Kaza başı bedeni hasar</dt><dd id="limitBodilyAccident">—</dd></div>
+</dl>
+<p class="summary-note">Yasal teminatlar tüm şirketlerde birebir aynıdır; yüksek maddi hasarlar için İMM ek teminatı gerekir.</p>
+</article>
+</section>
+
+<section class="quote-checker" aria-labelledby="quoteFormTitle">
+<h2 id="quoteFormTitle">Teklifim iyi mi? Aldığın teklifleri ekle</h2>
+<form id="quoteForm" class="quote-form" autocomplete="off">
+<label>Sigorta şirketi<input id="quoteCompany" type="text" placeholder="Örn. Allianz, Anadolu, AXA" required maxlength="60"></label>
+<label>Teklif tutarı (TL)<input id="quotePrice" type="number" inputmode="numeric" min="1" step="1" placeholder="Örn. 14500" required></label>
+<label>Not (isteğe bağlı)<input id="quoteNote" type="text" placeholder="Örn. 6 taksit, 1M İMM dahil" maxlength="90"></label>
+<button type="submit">Teklifi ekle</button>
+</form>
+<div class="tools"><h2 id="heading" aria-live="polite"></h2></div>
+<div id="offers"></div>
+</section>
+
+<details class="notice-details">
+<summary>Tüm basamaklar tablosu (0–8) · Hesaplama yöntemi ve kaynak (Aralık 2026)</summary>
+<div class="step-table-wrap">
+<table class="step-table">
+<thead><tr><th>Basamak</th><th>Durum</th><th>Oran</th><th>Tavan (Yıllık)</th><th>Aylık karşılığı</th></tr></thead>
+<tbody id="stepTableBody"></tbody>
+</table>
+</div>
+<p class="notice">Tavan primler SEDDK’nın Aralık 2026 dönemine ait azami brüt prim tarifesi, Ek-3 il katsayıları ve 0–8 hasarsızlık basamak oranlarıyla hesaplanır. Kesin teklif; araç tescil tarihi, motor/kullanım tipi ve SBM hasar geçmişine göre sigorta şirketlerince oluşturulur. Eklediğin teklifler yalnızca kendi tarayıcında saklanır.</p>
+</details>
+</main>
+<nav aria-label="BuDahaUygun hakkında" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin:28px auto 100px;color:#145784;font:600 14px/1.6 system-ui"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html">Hakkımızda ve hesaplama yöntemi</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html#bildir">Hatalı fiyat bildir</a></nav>
+</body></html>
