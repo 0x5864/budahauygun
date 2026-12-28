@@ -1162,3 +1162,7 @@ body.traffic-plans .step-table tr.is-active td{background:var(--tint);color:var(
   body.traffic-plans .traffic-panel>.filter-row{flex-direction:column;align-items:stretch;gap:6px}
   body.traffic-plans .quote-form{grid-template-columns:1fr}
 }
+body.broadband main>details:not(.notice-details),
+body.traffic-plans main>details.notice-details{
+  margin-top:28px
+}
