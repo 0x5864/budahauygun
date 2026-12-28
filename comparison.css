@@ -34,9 +34,9 @@ body #finder #clear,body.broadband #clear,body #matrix #dismiss{
 }
 body header .pageMenus details[open] summary,body header .pageMenus details summary:hover,
 body #clear:hover{background:var(--tint)}
-body header .pageMenus details.nav-burger summary{color:var(--ink)!important}
+body header .pageMenus details.nav-burger summary{background:var(--box-bg);color:var(--ink)!important;box-shadow:var(--control-shadow)}
 body header .pageMenus details.nav-burger[open] summary,
-body header .pageMenus details.nav-burger summary:hover{color:var(--blue)!important}
+body header .pageMenus details.nav-burger summary:hover{background:var(--tint);color:var(--blue)!important;box-shadow:var(--control-shadow)}
 body header .pageMenus .burger-panel{
   background:var(--box-bg);border:1px solid var(--line);
   box-shadow:0 16px 40px rgba(10,25,45,.16)
