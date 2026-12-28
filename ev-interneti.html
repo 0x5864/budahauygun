@@ -17,24 +17,29 @@
 <link rel="stylesheet" href="corners.css?v=8px-1">
 
 <link rel="stylesheet" href="palette.min.css?v=11">
-<link rel="stylesheet" href="page-menus.min.css?v=6">
+<link rel="stylesheet" href="page-menus.min.css?v=7">
 <script defer src="page-menus.js?v=2"></script>
-<link rel="stylesheet" href="comparison.min.css?v=12">
+<link rel="stylesheet" href="comparison.min.css?v=13">
 <script defer src="filter-scroll.js?v=3"></script>
 </head>
 <body class="broadband">
 <header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
 <nav class="pageMenus" aria-label="Menü">
-<details class="nav-burger"><summary aria-label="Menüyü aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div>
-<span class="menu-group">Uygulamalar</span>
-<a href="mobil.html?v=menus-1">Mobil telefon</a>
-<a href="ev-interneti.html?v=menus-1" aria-current="page">Ev interneti</a>
-<a href="televizyon.html?v=menus-1">Televizyon paketleri</a>
-<a href="trafik-sigortasi.html?v=menus-1">Trafik sigortası</a>
-<span class="menu-group">Araçlar</span>
-<a href="altyapi-sorgulama.html" target="_blank" rel="noopener">Adresimde hangi altyapı var?</a>
+<details class="nav-burger"><summary aria-label="Menüyü aç"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="burger-panel">
+<div class="burger-primary">
+<a href="mobil.html">Mobil telefon</a>
+<a href="ev-interneti.html" aria-current="page">Ev interneti</a>
+<a href="televizyon.html">Televizyon paketleri</a>
+<a href="trafik-sigortasi.html">Trafik sigortası</a>
+</div>
+<div class="burger-secondary">
+<a href="altyapi-sorgulama.html">Altyapı sorgulama</a>
 <a href="hiz-testi.html">İnternet hız testi</a>
-<a href="tarife-takibi.html#hatirlatma">Taahhüt hatırlatması</a>
+<a href="cayma-bedeli-hesaplama.html">Cayma bedeli</a>
+<a href="tarife-takibi.html">Taahhüt hatırlatması</a>
+<a href="hakkimizda.html">Hakkımızda ve yöntem</a>
+<a href="hakkimizda.html#bildir">Hatalı fiyat bildir</a>
+</div>
 </div></details>
 </nav>
 
@@ -72,5 +77,4 @@
 <div id="offers"></div></section>
 <details><summary>Aylık ortalama nasıl hesaplanıyor?</summary><p>İlk 12 ayın ücretlerini ve belirtilen ek masrafları toplayıp 12’ye bölüyoruz. Aylık bedel filtresi bu ortalamayı kullanır.</p></details>
 </main>
-<nav aria-label="BuDahaUygun hakkında" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin:28px auto 100px;color:#145784;font:600 14px/1.6 system-ui"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html">Hakkımızda ve hesaplama yöntemi</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html#bildir">Hatalı fiyat bildir</a></nav>
 <div id="tray" hidden><span id="chosen" role="status"></span><select id="drop" aria-label="Seçilen tarifeyi çıkar"></select><button id="empty" type="button">Temizle</button><button id="compare" type="button">Karşılaştır →</button></div><dialog id="matrix" aria-labelledby="matrixTitle"><div class="matrix-head"><h2 id="matrixTitle">Tarife karşılaştırması</h2><button id="dismiss" type="button" aria-label="Kapat">✕</button></div><div id="grid" tabindex="0"></div><p>En düşük maliyet ve en yüksek hız maviyle işaretlenir. İlk 12 ay tahminlerine yalnızca belirtilen ek ücretler dahildir.</p></dialog></body></html>

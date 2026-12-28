@@ -164,24 +164,29 @@ header{gap:6px}
 <link rel="stylesheet" href="corners.css?v=8px-1">
 
 <link rel="stylesheet" href="palette.min.css?v=12">
-<link rel="stylesheet" href="page-menus.min.css?v=6">
+<link rel="stylesheet" href="page-menus.min.css?v=7">
 <script defer src="page-menus.js?v=2"></script>
-<link rel="stylesheet" href="comparison.min.css?v=12">
+<link rel="stylesheet" href="comparison.min.css?v=13">
 <script defer src="filter-scroll.js?v=3"></script>
 </head>
 <body class="mobile-plans" id="top">
 <header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
 <nav class="pageMenus" aria-label="Menü">
-<details class="nav-burger"><summary aria-label="Menüyü aç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div>
-<span class="menu-group">Uygulamalar</span>
-<a href="mobil.html?v=menus-1" aria-current="page">Mobil telefon</a>
-<a href="ev-interneti.html?v=menus-1">Ev interneti</a>
-<a href="televizyon.html?v=menus-1">Televizyon paketleri</a>
-<a href="trafik-sigortasi.html?v=menus-1">Trafik sigortası</a>
-<span class="menu-group">Araçlar</span>
-<a href="cayma-bedeli-hesaplama.html?v=timing-1">Cayma bedeli hesapla</a>
-<a href="#savings">Tasarruf hesapla</a>
-<a href="tarife-takibi.html">Fiyat takibi ve taahhüt hatırlatması</a>
+<details class="nav-burger"><summary aria-label="Menüyü aç"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="burger-panel">
+<div class="burger-primary">
+<a href="mobil.html" aria-current="page">Mobil telefon</a>
+<a href="ev-interneti.html">Ev interneti</a>
+<a href="televizyon.html">Televizyon paketleri</a>
+<a href="trafik-sigortasi.html">Trafik sigortası</a>
+</div>
+<div class="burger-secondary">
+<a href="altyapi-sorgulama.html">Altyapı sorgulama</a>
+<a href="hiz-testi.html">İnternet hız testi</a>
+<a href="cayma-bedeli-hesaplama.html">Cayma bedeli</a>
+<a href="tarife-takibi.html">Taahhüt hatırlatması</a>
+<a href="hakkimizda.html">Hakkımızda ve yöntem</a>
+<a href="hakkimizda.html#bildir">Hatalı fiyat bildir</a>
+</div>
 </div></details>
 </nav>
 </header>
@@ -236,7 +241,6 @@ header{gap:6px}
 <details><summary>GB başına maliyet ne anlama geliyor?</summary><p>Paket ücretini paketteki internet miktarına bölüyoruz. Hediye interneti hesaba katmıyoruz.</p></details>
 <details><summary>Bilgilerim kaydediliyor mu?</summary><p>Tarife seçimlerin ve karşılaştırma işlemleri tarayıcında kalır.</p></details></div></section>
 </main>
-<nav aria-label="BuDahaUygun hakkında" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin:28px auto 100px;color:#145784;font:600 14px/1.6 system-ui"><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html">Hakkımızda ve hesaplama yöntemi</a><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="hakkimizda.html#bildir">Hatalı fiyat bildir</a></nav>
 <footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js?v=five-20261219"></script><script>
 const el=id=>document.getElementById(id)
 const money=n=>(n/100).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL'
