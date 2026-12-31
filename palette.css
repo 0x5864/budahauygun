@@ -87,3 +87,11 @@ header a.brand:hover img.brand-logo {
     height: 28px;
   }
 }
+
+/* Unify top-level page container width across all pages to match mobil.html. */
+html body > :is(header, main, footer),
+html body.landing > :is(header, main, footer) {
+  width: min(1240px, 94%);
+  max-width: none;
+  margin-inline: auto;
+}
