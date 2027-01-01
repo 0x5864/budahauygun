@@ -1239,6 +1239,12 @@ body.esim-plans #offers .badge-roaming{
   }
 }
 
+/* Flat crisp hover on Home cards — remove legacy 3D tilt, heavy drop shadow and inner span lift */
+body.landing .choices a:is(a,:hover,:focus-visible){transform:none!important;translate:none!important}
+body.landing .choices a:is(:hover,:focus-visible){box-shadow:0 0 0 2px var(--blue)!important}
+body.landing .choices a:is(:hover,:focus-visible) :is(span,b,svg){box-shadow:none!important;scale:none!important;translate:none!important}
+body.landing .choices a::before{display:none!important}
+
 /* Unify Home (body.landing) header, hero typography, spacing & alignment with comparison pages */
 body.landing header{padding:13px 0}
 body.landing main{margin:0 auto;padding:0 0 40px;text-align:left}
