@@ -1,7 +1,7 @@
 const networks=["Turkcell","Vodafone","Türk Telekom","BİMcell","PTTCell"]
 const slugs=["turkcell","vodafone","turk-telekom","bimcell","pttcell"]
 const sources=["https://www.turkcell.com.tr/turkcellli-olmak/paket-secimi","https://www.vodafone.com.tr/","https://bireysel.turktelekom.com.tr/mobil/online-tarifeler","https://www.bimcell.com.tr/Content/212/tarife-ve-paketler.aspx","https://www.pttcell.com.tr/pttcelli-olmak-isteyenler/faturali-teklifler"]
-const fees={"year":2026,"annual":32381,"newLine":102381,"url":"https://www.turktelekom.com.tr/yardim/bireysel-mobil/faturali-ve-faturasiz-hat-vergileri"}
+const fees={"year":2027,"annual":41393,"newLine":130393,"url":"https://www.turktelekom.com.tr/yardim/bireysel-mobil/faturali-ve-faturasiz-hat-vergileri"}
 const catalogData=[
 {"id":"turkcell-5gb","op":0,"g":5,"p":400,"name":"5G Ultra Dijital","minutes":1000,"sms":null,"months":12,"pre":false,"existing":false,"source":"https://www.turkcell.com.tr/turkcellli-olmak/paket-secimi","date":"19.12.2026","condition":"Online yeni hat veya numara taşıma teklifi. Mevcut hat yenileme fiyatı değildir.","history":[{"date":"19.12.2026","p":400}]},
 {"id":"turkcell-15gb","op":0,"g":15,"p":500,"name":"5G Ultra Dijital","minutes":1000,"sms":null,"months":12,"pre":false,"existing":false,"source":"https://www.turkcell.com.tr/turkcellli-olmak/paket-secimi","date":"19.12.2026","condition":"Online yeni hat veya numara taşıma teklifi. Mevcut hat yenileme fiyatı değildir.","history":[{"date":"19.12.2026","p":500}]},

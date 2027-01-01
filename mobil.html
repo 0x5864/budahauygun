@@ -244,7 +244,7 @@ header{gap:6px}
 <div id="tray" hidden><span id="chosen" role="status"></span><select aria-label="Seçilen tarifeyi çıkar" id="drop"></select><button id="empty">Temizle</button><button id="compare">Karşılaştır →</button></div>
 <dialog id="matrix" aria-labelledby="matrixTitle"><div class="matrix-head"><div><h2 id="matrixTitle">Tarife karşılaştırması</h2><p id="basis"></p></div><button id="dismiss" aria-label="Kapat">✕</button></div><div class="scroll" tabindex="0" id="grid"></div><small>En düşük maliyet ve en yüksek kullanım hakları maviyle işaretlenir. Haklar paket dönemi içindir. Yılda 28 günlük paketler için 14, 30 günlükler için 13 alım varsayılır.</small></dialog>
 <details class="charges"><summary>Hesaplama ve ek ücretler</summary>
-<p>Bilgi Teknolojileri ve İletişim Kurumu tarafından yayınlanan 2026 Yılı Telekomünikasyon Hizmetleri Ücret Tarifesi uyarınca; Faturalı ve Faturasız bütün aboneler için yıllık 323,84 TL Telsiz Kullanım Ücreti, Yeni Hat tesisinde de yıllık 700 TL Yeni Tesis Özel İletişim Vergisi ve yıllık 323,81 TL Telsiz Ruhsat Ücreti alınır.</p></details>
+<p>Bilgi Teknolojileri ve İletişim Kurumu tarafından yayınlanan 2027 Yılı Telekomünikasyon Hizmetleri Ücret Tarifesi uyarınca; Faturalı ve Faturasız bütün aboneler için yıllık 413,93 TL Telsiz Kullanım Ücreti, Yeni Hat tesisinde de yıllık 890 TL Yeni Tesis Özel İletişim Vergisi ve yıllık 413,93 TL Telsiz Ruhsat Ücreti alınır.</p></details>
 </section>
 <section class="block faq" id="faq"><div><span class="tag">MERAK EDİLENLER</span><h2>Nasıl çalışır?</h2></div><div>
 <details open><summary>Fiyatlar gerçek kullanıcılardan mı geliyor?</summary><p>Hayır. Tarifeler operatörlerin kamuya açık tekliflerinden derlendi. Kişisel yenileme teklifleri farklı olabilir.</p></details>
@@ -252,7 +252,7 @@ header{gap:6px}
 <details><summary>GB başına maliyet ne anlama geliyor?</summary><p>Paket ücretini paketteki internet miktarına bölüyoruz. Hediye interneti hesaba katmıyoruz.</p></details>
 <details><summary>Bilgilerim kaydediliyor mu?</summary><p>Tarife seçimlerin ve karşılaştırma işlemleri tarayıcında kalır.</p></details></div></section>
 </main>
-<footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js?v=five-20261219"></script><script>
+<footer><b>BuDahaUygun · Mobil tarifeler</b><a href="#top">Yukarı dön ↑</a></footer><script src="./tarifeler.js?v=20270101-fees-2027"></script><script>
 const el=id=>document.getElementById(id)
 const money=n=>(n/100).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL'
 const put=(id,t)=>el(id).textContent=t
@@ -298,7 +298,7 @@ function profile(){
     const kind=t.existing?'stay':params.get('islem')==='new'?'new':'port'
     el('kind').value=kind
     el('minGB').value=hiddenGB.has(+t.g)?'0':t.g
-    html+='<p>'+typeOf(t)+' · '+termOf(t)+' · '+t.minutes+' dk'+(t.sms?' · '+t.sms+' SMS':'')+'</p><p>'+t.condition+'</p><strong>'+t.p+' TL / '+period(t)+'</strong><p>'+ (t.pre?payments(t)+' paket':'12 ay')+' + '+money(charge(kind))+' ek ücret = '+money(yearly(t))+' yıllık tahmin ('+(kind==='new'?'yeni hat':t.existing?'mevcut hat':'numara taşıma')+', 2026 ücretleri sabit).</p><p>Son kontrol '+t.date+' · '+sourceLink(t.source)+' · <a href="?operator='+slugs[i]+'">'+name+' sayfası</a></p><h3>Fiyat geçmişi</h3><p>'+(t.history||[t]).map(h=>h.date+' · '+h.p+' TL / '+period(t)).join('<br>')+'</p><button id="compareDetail">Karşılaştırmaya ekle ↓</button>'
+    html+='<p>'+typeOf(t)+' · '+termOf(t)+' · '+t.minutes+' dk'+(t.sms?' · '+t.sms+' SMS':'')+'</p><p>'+t.condition+'</p><strong>'+t.p+' TL / '+period(t)+'</strong><p>'+ (t.pre?payments(t)+' paket':'12 ay')+' + '+money(charge(kind))+' ek ücret = '+money(yearly(t))+' yıllık tahmin ('+(kind==='new'?'yeni hat':t.existing?'mevcut hat':'numara taşıma')+', '+fees.year+' ücretleri sabit).</p><p>Son kontrol '+t.date+' · '+sourceLink(t.source)+' · <a href="?operator='+slugs[i]+'">'+name+' sayfası</a></p><h3>Fiyat geçmişi</h3><p>'+(t.history||[t]).map(h=>h.date+' · '+h.p+' TL / '+period(t)).join('<br>')+'</p><button id="compareDetail">Karşılaştırmaya ekle ↓</button>'
   }else{
     el('kind').value='all'
     el('minGB').value='0'
@@ -551,7 +551,7 @@ function matrix(){
     return '<tr><th scope="row">'+name+'</th>'+values.map(v=>'<td class="'+(best!==null&&qty(v)===best&&new Set(values).size>1?'best':'')+'">'+format(v)+'</td>').join('')+'</tr>'
   }
   el('matrix').classList.toggle('wide',items.length>2)
-  put('basis',items.length+' tarife · '+el('kind').selectedOptions[0].text+' · 2026 ücretleri sabit varsayılmıştır.')
+  put('basis',items.length+' tarife · '+el('kind').selectedOptions[0].text+' · '+fees.year+' ücretleri sabit varsayılmıştır.')
   el('grid').innerHTML='<table><thead><tr><th>Tarife</th>'+items.map(t=>`<th scope="col">
       <div class="matrix-brand"><img src="logos/${slugs[t.op]}.png" alt="">${company(t)}</div>
       <a href="${externalHref(t)}" target="_blank" rel="noopener noreferrer">${t.name}</a>
