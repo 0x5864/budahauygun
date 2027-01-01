@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head><style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F5F5">
+<title>Elektrikli araç (EV) şarj fiyatları · BuDahaUygun</title>
+<link rel="icon" type="image/svg+xml" href="logos/budahauygun-simge.svg?v=denge-1">
+<link rel="icon" type="image/png" href="logos/budahauygun-simge.png?v=denge-1">
+<link rel="stylesheet" href="home.min.css?v=sky-2">
+<link rel="stylesheet" href="internet.min.css?v=customer-1">
+<script defer src="ev-sarj-catalog.js?v=ev-1"></script>
+<script defer src="ev-sarj.js?v=ev-1"></script>
+<link rel="stylesheet" href="motion.min.css?v=cream-1">
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="corners.css?v=8px-1">
+<link rel="stylesheet" href="palette.min.css?v=13">
+<link rel="stylesheet" href="page-menus.min.css?v=9">
+<script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=20">
+</head>
+<body class="broadband esim-plans ev-plans">
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
+<nav class="pageMenus" aria-label="Menü">
+<a class="sister-brand" href="https://aramabul.com/" target="_blank" rel="noopener noreferrer" aria-label="AramaBul’a git"><img src="logos/aramabul-logo.webp" alt="AramaBul" width="112" height="20"></a>
+<details class="nav-burger"><summary aria-label="Menüyü aç"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="burger-panel">
+<div class="burger-primary">
+<a href="mobil.html">Mobil telefon</a>
+<a href="ev-interneti.html">Ev interneti</a>
+<a href="televizyon.html">Televizyon paketleri</a>
+<a href="yurt-disi-internet.html">Yurt dışı internet (eSIM)</a>
+<a href="dijital-abonelikler.html">Dijital abonelikler</a>
+<a href="ev-sarj.html" aria-current="page">Elektrikli araç şarjı</a>
+</div>
+<div class="burger-secondary">
+<a href="altyapi-sorgulama.html">Altyapı sorgulama</a>
+<a href="hiz-testi.html">İnternet hız testi</a>
+<a href="cayma-bedeli-hesaplama.html">Cayma bedeli</a>
+<a href="tarife-takibi.html">Taahhüt hatırlatması</a>
+<a href="hakkimizda.html">Hakkımızda ve yöntem</a>
+<a href="hakkimizda.html#bildir">Hatalı fiyat bildir</a>
+</div>
+</div></details>
+</nav>
+</header>
+<main>
+<div id="intro"><div class="intro-copy"><h1>Sana en uygun <em>EV şarj ağını bul</em></h1><p>ZES, Trugo, Eşarj, Tesla Supercharger, Astor, Ovolt ve diğer ağların AC/DC kWh fiyatlarını ve tek şarj maliyetini karşılaştır.</p></div></div>
+
+<div class="filter-panel esim-panel">
+<div class="filter-row"><strong id="type-title">Şarj türü</strong><div id="chargeType" class="esim-chips" role="group" aria-labelledby="type-title"></div></div>
+<div class="filter-row"><strong id="kwh-title">Şarj miktarı</strong><div id="kwh" class="esim-chips" role="group" aria-labelledby="kwh-title"></div></div>
+<div class="filter-row"><strong id="provider-title">Şarj ağı</strong><div id="provider" role="group" aria-labelledby="provider-title"></div></div>
+<div class="filters esim-subfilters">
+<div class="filter-row"><strong id="brand-title">Araç</strong>
+<div class="boxes" id="evBrand" role="radiogroup" aria-labelledby="brand-title">
+<label><input type="radio" name="evBrand" value="all" autocomplete="off" checked>Tüm EV’ler</label>
+<label><input type="radio" name="evBrand" value="tesla" autocomplete="off">Tesla sahibiyim</label>
+</div></div>
+<div class="budget"><label for="bill">En yüksek kWh fiyatı</label><input id="bill" type="number" inputmode="decimal" min="0" step="0.5" placeholder="TL"></div>
+<button id="clear" type="button">Filtreleri temizle</button>
+</div>
+</div>
+
+<div id="evSavings" class="esim-savings" role="status" hidden></div>
+
+<details class="notice-details"><summary>Fiyat kontrolü ve istasyon notları (01.01.2027)</summary><p class="notice">Fiyatlar şarj operatörlerinin 01.01.2027 itibarıyla yayımlanan standart AC/DC kWh tarifelerinden derlenmiştir. 100 km tahmini maliyeti ortalama 18 kWh/100 km tüketim baz alınarak hesaplanır. Bazı istasyonlarda lokasyon (otoyol/AVM), saat veya işgaliye ücretleri değişebilir; şarja başlamadan önce ilgili ağın uygulamasından anlık soket ücretini kontrol et.</p></details>
+
+<section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
+<div class="filter-row"><strong>Sıralama</strong><div id="sort" role="group" aria-label="Tarifeleri sırala">
+<button id="sortPrice" type="button" data-key="price">kWh fiyatı <span aria-hidden="true">↑</span><span aria-hidden="true">↓</span></button>
+</div></div>
+</div>
+<div id="offers"></div></section>
+<details><summary>Tek şarj ve 100 km maliyeti nasıl hesaplanıyor?</summary><p>Seçtiğin kWh miktarı (ör. %20’den %80’e 50 kWh) istasyonun kWh birim fiyatıyla çarpılır. 100 km tahmini maliyeti ise orta sınıf bir elektrikli aracın ortalama 18 kWh/100 km karma tüketimi esas alınarak hesaplanır.</p></details>
+</main>
+<div id="tray" hidden><span id="chosen" role="status"></span><select id="drop" aria-label="Seçilen tarifeyi çıkar"></select><button id="empty" type="button">Temizle</button><button id="compare" type="button">Karşılaştır →</button></div><dialog id="matrix" aria-labelledby="matrixTitle"><div class="matrix-head"><h2 id="matrixTitle">EV şarj ağı karşılaştırması</h2><button id="dismiss" type="button" aria-label="Kapat">✕</button></div><div id="grid" tabindex="0"></div><p>En düşük kWh birim fiyatı, tek şarj maliyeti ve 100 km tahmini tutar maviyle vurgulanır.</p></dialog></body></html>

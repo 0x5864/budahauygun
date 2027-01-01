@@ -1213,11 +1213,11 @@ body.sub-plans .sub-clear-btn{
 body.sub-plans #offers .orig-price{
   display:block;font-size:12px;font-weight:500;color:var(--muted)!important;margin-top:2px
 }
-body.sub-plans #offers .badge-cashback{
+body.sub-plans #offers .badge-cashback,body.ev-plans #offers .badge-ac{
   background:#dcfce7!important;color:#166534!important;border-color:#22c55e!important
 }
 @media(prefers-color-scheme:dark){
-  body.sub-plans #offers .badge-cashback{
+  body.sub-plans #offers .badge-cashback,body.ev-plans #offers .badge-ac{
     background:#052e16!important;color:#86efac!important;border-color:#15803d!important
   }
 }
