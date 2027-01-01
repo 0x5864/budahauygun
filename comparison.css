@@ -1172,6 +1172,7 @@ body.traffic-plans main>details.notice-details{
 /* 7. International Internet (eSIM vs Roaming), Digital Subscriptions & EV Charging unified layout */
 body:is(.esim-plans,.sub-plans) .esim-panel{display:flex!important;flex-direction:column;align-items:stretch!important;gap:10px}
 body:is(.esim-plans,.sub-plans) .esim-panel>.filter-row{display:flex;align-items:center;gap:10px;width:100%;min-width:0}
+body:is(.esim-plans,.sub-plans) [hidden]{display:none!important}
 body:is(.esim-plans,.sub-plans) .esim-panel>.filter-row>strong{flex:0 0 122px;text-align:left}
 body:is(.esim-plans,.sub-plans) .esim-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
 body:is(.esim-plans,.sub-plans) #provider{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;overflow-x:visible;padding:2px 0}

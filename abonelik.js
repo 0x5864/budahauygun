@@ -29,7 +29,11 @@ if (isAiCloud) {
     intro.querySelector('p').textContent = 'ChatGPT, Claude, Gemini, Perplexity, Grok, GitHub Copilot, Midjourney, iCloud+ ve Google One fiyatlarını karşılaştır.'
   }
   const cbRow = byId('cashback')?.closest('.filter-row')
-  if (cbRow) cbRow.hidden = true
+  if (cbRow) cbRow.remove()
+  const noticeSum = document.querySelector('.notice-details summary')
+  if (noticeSum) noticeSum.textContent = 'Fiyat kontrolü ve döviz kuru notları (01.01.2027)'
+  const noticeP = document.querySelector('.notice-details .notice')
+  if (noticeP) noticeP.textContent = 'App Store TR yerel fiyatları doğrudan TL listelerinden, USD bazlı araçlar (GitHub Copilot, Midjourney) 01.01.2027 TCMB referans kuru (1 USD = ₺51,70) üzerinden hesaplanmıştır. Türkiye’deki dijital cüzdan cashback kampanyaları şu an yapay zekâ ve bulut servislerini kapsamadığı için liste fiyatları gösterilir.'
   for (const a of document.querySelectorAll('.burger-primary a')) {
     if (a.getAttribute('href') === 'dijital-abonelikler.html') a.removeAttribute('aria-current')
     if (a.getAttribute('href') === 'dijital-abonelikler.html?grup=ai-bulut') a.setAttribute('aria-current', 'page')
@@ -72,14 +76,16 @@ function renderFilters() {
   }
 
   const cardEl = byId('cashback')
-  for (const c of subCashbackCards) {
-    const btn = document.createElement('button')
-    btn.type = 'button'
-    btn.value = c.id
-    btn.textContent = c.label
-    btn.title = c.note
-    btn.onclick = () => { state.cardId = c.id; refresh() }
-    cardEl.append(btn)
+  if (cardEl) {
+    for (const c of subCashbackCards) {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.value = c.id
+      btn.textContent = c.label
+      btn.title = c.note
+      btn.onclick = () => { state.cardId = c.id; refresh() }
+      cardEl.append(btn)
+    }
   }
 }
 
@@ -136,7 +142,10 @@ byId('sortPrice').onclick = () => { state.descending = !state.descending; update
 function refresh() {
   for (const b of byId('category').children) b.setAttribute('aria-pressed', String(b.value === state.category))
   for (const b of byId('planType').children) b.setAttribute('aria-pressed', String(b.value === state.planType))
-  for (const b of byId('cashback').children) b.setAttribute('aria-pressed', String(b.value === state.cardId))
+  const cbGroup = byId('cashback')
+  if (cbGroup) {
+    for (const b of cbGroup.children) b.setAttribute('aria-pressed', String(b.value === state.cardId))
+  }
 
   const card = subCashbackCards.find(c => c.id === state.cardId) || subCashbackCards[0]
   const bill = byId('bill')
