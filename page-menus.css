@@ -29,7 +29,7 @@ header .pageMenus .burger-sub a::after{content:"";width:6px;height:6px;flex:none
 header .pageMenus .burger-sub a:is(:hover,:focus-visible){background:#e9edf1;color:#102d49}
 header .pageMenus .burger-sub a[aria-current="page"]{background:#e6f2ff;color:#145784;font-weight:600}
 header .pageMenus .burger-sub a[aria-current="page"]::after{opacity:.85}
-.pageMenus .burger-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;position:static;width:auto;padding:14px 12px 16px;margin:0;border:0;background:none;box-shadow:none;border-radius:0!important}
+.pageMenus .burger-secondary{display:flex;flex-direction:column;gap:2px;position:static;width:auto;padding:12px 12px 14px;margin:0;border:0;background:none;box-shadow:none;border-radius:0!important}
 header .pageMenus .burger-secondary a{display:block;padding:8px;color:#4a5d6e;font:500 13.5px/1.35 system-ui;text-decoration:none;text-align:left;letter-spacing:normal;border-radius:6px!important;transition:background .15s ease,color .15s ease}
 header .pageMenus .burger-secondary a:is(:hover,:focus-visible){background:#f1f3ef;color:#102d49}
 header .pageMenus .burger-secondary a[aria-current="page"]{background:#e6f2ff;color:#145784;font-weight:600}
