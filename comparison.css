@@ -1169,10 +1169,13 @@ body.traffic-plans main>details.notice-details{
   margin-top:28px
 }
 
-/* 7. International Internet (eSIM vs Roaming) & Digital Subscriptions unified layout */
-body:is(.esim-plans,.sub-plans) .esim-panel{display:flex;flex-direction:column;gap:10px}
-body:is(.esim-plans,.sub-plans) .esim-panel>.filter-row{display:flex;align-items:center;gap:10px}
+/* 7. International Internet (eSIM vs Roaming), Digital Subscriptions & EV Charging unified layout */
+body:is(.esim-plans,.sub-plans) .esim-panel{display:flex!important;flex-direction:column;align-items:stretch!important;gap:10px}
+body:is(.esim-plans,.sub-plans) .esim-panel>.filter-row{display:flex;align-items:center;gap:10px;width:100%;min-width:0}
+body:is(.esim-plans,.sub-plans) .esim-panel>.filter-row>strong{flex:0 0 122px;text-align:left}
 body:is(.esim-plans,.sub-plans) .esim-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+body:is(.esim-plans,.sub-plans) #provider{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0;overflow-x:visible;padding:2px 0}
+body:is(.esim-plans,.sub-plans) #provider label{flex:0 1 auto!important;padding:0 10px!important}
 body:is(.esim-plans,.sub-plans) .esim-chips button{
   height:35px;padding:0 12px;background:var(--chip-bg);color:var(--ink)!important;
   box-shadow:inset 0 0 0 1px var(--line-soft);border:0;border-radius:8px;
@@ -1192,7 +1195,7 @@ body:is(.esim-plans,.sub-plans) .esim-chips button[aria-pressed=true]::before{
 }
 body:is(.esim-plans,.sub-plans) .esim-subfilters{
   display:flex!important;flex-wrap:wrap;align-items:center;gap:12px 20px!important;
-  padding-top:12px;border-top:1px solid var(--line-soft)
+  width:100%;padding-top:12px;border-top:1px solid var(--line-soft)
 }
 body:is(.esim-plans,.sub-plans) .esim-subfilters .filter-row strong{flex:0 0 auto;margin-right:2px}
 body:is(.esim-plans,.sub-plans) .esim-subfilters .budget{margin:0!important}
@@ -1203,7 +1206,7 @@ body:is(.esim-plans,.sub-plans) .esim-savings{
   box-shadow:inset 3px 0 0 var(--blue),0 0 0 1px color-mix(in srgb,var(--blue) 22%,transparent);
   font-size:14px;line-height:1.5
 }
-body:is(.esim-plans,.sub-plans) .esim-savings strong,body:is(.esim-plans,.sub-plans) .esim-savings b{color:var(--blue)!important}
+body:is(.esim-plans,.sub-plans) .esim-savings strong,body:is(.esim-plans,.sub-plans) .esim-savings b{color:var(--blue)!important;font-size:inherit!important;font-weight:700}
 body.sub-plans .sub-sum-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 body.sub-plans .sub-sum-tip{margin:6px 0 0;font-size:13px;color:var(--ink-soft)!important}
 body.sub-plans .sub-clear-btn{
@@ -1231,6 +1234,7 @@ body.esim-plans #offers .badge-roaming{
 }
 @media(max-width:700px){
   body:is(.esim-plans,.sub-plans) .esim-panel>.filter-row{flex-direction:column;align-items:stretch;gap:6px}
+  body:is(.esim-plans,.sub-plans) .esim-panel>.filter-row>strong{flex:0 0 auto}
   body:is(.esim-plans,.sub-plans) .esim-subfilters #clear{margin-left:0!important}
 }
 @media(min-width:1060px){
