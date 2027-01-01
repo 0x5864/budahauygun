@@ -113,16 +113,51 @@ html body :is(input:not([type]),input:is([type="text"],[type="number"],[type="se
   body, body :where(a,article,aside,b,button,caption,code,dd,details,dialog,div,dt,em,fieldset,footer,form,h1,h2,h3,h4,h5,header,i,input,label,legend,li,main,nav,option,output,p,section,select,small,span,strong,summary,table,td,textarea,th,time) {
     color: #e8f0fa !important;
   }
-  body header, body section, body aside .row { border-color: #2b3e56 !important; }
+  body header, body section, body aside .row, body details { border-color: #2b3e56 !important; }
   body main p, body main small, body main label { color: #b2c7df !important; }
   body main a:not(.query):not(.brand):not(.sister-brand) { color: #85c2ff !important; }
   body #start, body #bildir a, body.broadband article a.query,
-  body main button[type=submit], body #apply, body #download,
-  body main button.secondary {
+  body main button[type=submit], body #apply, body #download {
     background: #1465b6;
     border-color: #1465b6;
     color: #fff !important;
   }
+  body main button.secondary {
+    background: #1a2b43;
+    border: 1px solid #334961;
+    color: #e8f0fa !important;
+  }
+  body main button[type=reset], body main button.remove {
+    background: transparent;
+    color: #85c2ff !important;
+  }
+  body.broadband article:has(small:not([hidden])) a.query {
+    background: #133529;
+    border-color: #1e5641;
+    color: #6ee7b7 !important;
+  }
+  body .notice, body main p.notice {
+    background: #102238;
+    border: 1px solid #2b4768;
+    color: #c9dcf0 !important;
+  }
+  body .watch {
+    border: 1px solid #2b3e56;
+  }
+  body .watch .status { color: #85c2ff !important; }
+  body .watch .reached { color: #4ade80 !important; }
+  body .watch .unavailable { color: #fb923c !important; }
+  body #error { color: #ff8a75 !important; }
+  body .bolt {
+    background: #113040;
+    color: #4fd1e3 !important;
+  }
+  body #dial path[stroke="#e5e9ef"] { stroke: #23354d; }
+  body #dial rect[fill="white"] { fill: #132033; }
+  body #dial #needle path { stroke: #85c2ff; }
+  body #dial circle { fill: #85c2ff; }
+  body #dial text { fill: #8ea5bf; }
+  body #dial #value { fill: #e8f0fa; }
   body main article img:not(.brand-logo) {
     background: #d2dde9;
     border-radius: 6px;
