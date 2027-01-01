@@ -1267,6 +1267,58 @@ body.kargo-plans .desi-badge{
   body.kargo-plans .kargo-dims .dims-title{flex:0 0 100%}
 }
 
+/* Fixed Expense X-Ray (Gider Röntgeni) & Home Spotlight Banner */
+body.landing .rontgen-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin:0 auto 22px;padding:15px 20px;border-radius:14px!important;
+  background:var(--tint);color:var(--ink)!important;text-align:left;
+  box-shadow:inset 3px 0 0 var(--blue),0 0 0 1px color-mix(in srgb,var(--blue) 22%,transparent);
+  transition:box-shadow .15s ease
+}
+body.landing .rontgen-banner:is(:hover,:focus-visible){
+  box-shadow:inset 3px 0 0 var(--blue),0 0 0 2px var(--blue)
+}
+body.landing .rontgen-banner strong{display:block;font-size:15.5px;font-weight:700;color:var(--blue)!important;margin-bottom:2px}
+body.landing .rontgen-banner p{margin:0;font-size:13.5px;color:var(--ink-soft)!important;max-width:none}
+body.landing .rontgen-banner .rontgen-cta{
+  flex:none;display:inline-flex;align-items:center;height:36px;padding:0 14px;
+  border-radius:8px!important;background:var(--action)!important;color:white!important;
+  font-size:13.5px;font-weight:650;white-space:nowrap
+}
+@media(max-width:760px){
+  body.landing .rontgen-banner{flex-direction:column;align-items:flex-start;gap:12px;padding:14px 16px}
+}
+
+body.rontgen-plans .rontgen-inputs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%
+}
+body.rontgen-plans .rontgen-field{display:flex;flex-direction:column;gap:6px}
+body.rontgen-plans .rontgen-field label{font-size:13.5px;font-weight:600;color:var(--ink-soft)!important}
+body.rontgen-plans .rontgen-field input{
+  width:100%;height:38px;padding:0 10px;background:var(--box-bg)!important;color:var(--ink)!important;
+  border:1px solid var(--control-border)!important;border-radius:8px;font-size:15px;font-weight:600
+}
+body.rontgen-plans .quick-pills{display:flex;flex-wrap:wrap;gap:6px}
+body.rontgen-plans .quick-pills button{
+  height:26px;padding:0 9px;background:var(--chip-bg);color:var(--muted)!important;
+  box-shadow:inset 0 0 0 1px var(--line-soft);border:0;border-radius:6px;font-size:12px;font-weight:600
+}
+body.rontgen-plans .quick-pills button:hover{background:var(--tint);color:var(--blue)!important}
+body.rontgen-plans .rontgen-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+body.rontgen-plans .rontgen-btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 13px;
+  background:var(--action);color:white!important;border-radius:8px;font-size:13px;font-weight:650;text-decoration:none
+}
+body.rontgen-plans .rontgen-btn-sec{
+  display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;
+  background:var(--chip-bg);color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--line);
+  border:0;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none
+}
+body.rontgen-plans .rontgen-btn-sec:hover{background:var(--tint);color:var(--blue)!important}
+@media(max-width:760px){
+  body.rontgen-plans .rontgen-inputs{grid-template-columns:1fr}
+}
+
 /* Unify Home (body.landing) header, hero typography, spacing & alignment with comparison pages */
 body.landing header{padding:13px 0}
 body.landing main{margin:0 auto;padding:0 0 40px;text-align:left}

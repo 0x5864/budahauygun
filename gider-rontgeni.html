@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head><style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F5F5">
+<title>Aylık Sabit Gider Röntgeni · BuDahaUygun</title>
+<link rel="icon" type="image/svg+xml" href="logos/budahauygun-simge.svg?v=denge-1">
+<link rel="icon" type="image/png" href="logos/budahauygun-simge.png?v=denge-1">
+<link rel="stylesheet" href="home.min.css?v=sky-2">
+<link rel="stylesheet" href="internet.min.css?v=customer-1">
+<script defer src="gider-rontgeni.js?v=rontgen-1"></script>
+<link rel="stylesheet" href="motion.min.css?v=cream-1">
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="corners.css?v=8px-1">
+<link rel="stylesheet" href="palette.min.css?v=13">
+<link rel="stylesheet" href="page-menus.min.css?v=9">
+<script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=24">
+</head>
+<body class="broadband esim-plans sub-plans traffic-plans rontgen-plans">
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
+<nav class="pageMenus" aria-label="Menü">
+<a class="sister-brand" href="https://aramabul.com/" target="_blank" rel="noopener noreferrer" aria-label="AramaBul’a git"><img src="logos/aramabul-logo.webp" alt="AramaBul" width="112" height="20"></a>
+<details class="nav-burger"><summary aria-label="Menüyü aç"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="burger-panel">
+<div class="burger-primary">
+<a href="mobil.html">Mobil telefon</a>
+<a href="ev-interneti.html">Ev interneti</a>
+<a href="televizyon.html">Televizyon paketleri</a>
+<a href="yurt-disi-internet.html">Yurt dışı internet (eSIM)</a>
+<a href="dijital-abonelikler.html">Dijital abonelikler</a>
+<a href="dijital-abonelikler.html?grup=ai-bulut">Yapay zekâ ve bulut</a>
+<a href="ev-sarj.html">Elektrikli araç şarjı</a>
+<a href="kargo.html">Kargo fiyatları</a>
+</div>
+<div class="burger-secondary">
+<a href="gider-rontgeni.html" aria-current="page">Sabit gider röntgeni</a>
+<a href="altyapi-sorgulama.html">Altyapı sorgulama</a>
+<a href="hiz-testi.html">İnternet hız testi</a>
+<a href="cayma-bedeli-hesaplama.html">Cayma bedeli</a>
+<a href="tarife-takibi.html">Taahhüt hatırlatması</a>
+<a href="hakkimizda.html">Hakkımızda ve yöntem</a>
+<a href="hakkimizda.html#bildir">Hatalı fiyat bildir</a>
+</div>
+</div></details>
+</nav>
+</header>
+<main>
+<div id="intro"><div class="intro-copy"><h1>Aylık <em>sabit gider röntgeni</em></h1><p>30 saniyede mevcut faturalarını ve aboneliklerini gir; yılda kaç TL fazla ödediğini ve nereden tasarruf edebileceğini tek ekranda gör.</p></div></div>
+
+<div class="filter-panel esim-panel">
+<div class="rontgen-inputs">
+<div class="rontgen-field">
+<label for="inMobile">Mobil hat (TL/ay)</label>
+<input id="inMobile" type="number" inputmode="numeric" min="0" step="10" value="650">
+<div class="quick-pills"><button type="button" data-fill="inMobile:450">₺450</button><button type="button" data-fill="inMobile:650">₺650</button><button type="button" data-fill="inMobile:900">₺900</button></div>
+</div>
+<div class="rontgen-field">
+<label for="inInternet">Ev interneti (TL/ay)</label>
+<input id="inInternet" type="number" inputmode="numeric" min="0" step="10" value="1050">
+<div class="quick-pills"><button type="button" data-fill="inInternet:750">₺750</button><button type="button" data-fill="inInternet:1050">₺1.050</button><button type="button" data-fill="inInternet:1400">₺1.400</button></div>
+</div>
+<div class="rontgen-field">
+<label for="inTv">TV paketi (TL/ay)</label>
+<input id="inTv" type="number" inputmode="numeric" min="0" step="10" value="350">
+<div class="quick-pills"><button type="button" data-fill="inTv:0">Yok</button><button type="button" data-fill="inTv:350">₺350</button><button type="button" data-fill="inTv:650">₺650</button></div>
+</div>
+</div>
+<div class="filter-row"><strong id="dig-title">Dijital abonelikler</strong><div id="digitalChips" class="esim-chips" role="group" aria-labelledby="dig-title"></div></div>
+<div class="filters esim-subfilters">
+<span class="notice" style="margin:0">Tüm hesaplamalar cihazında yapılır; hiçbir tutar sunucuya gönderilmez.</span>
+<button id="clear" type="button">Varsayılana dön</button>
+</div>
+</div>
+
+<section class="traffic-summary" aria-label="Gider ve tasarruf özeti">
+<article class="summary-card">
+<span class="summary-kicker">Mevcut Aylık Sabit Giderin</span>
+<strong id="curMonthly" class="summary-value">—</strong>
+<p id="curYearly" class="summary-sub"></p>
+<p id="curBreakdown" class="summary-meta"></p>
+</article>
+
+<article class="summary-card summary-primary">
+<span class="summary-kicker">Yıllık Tasarruf Potansiyelin</span>
+<strong id="saveYearly" class="summary-value">—</strong>
+<p id="saveMonthly" class="summary-sub"></p>
+<p class="summary-note">Hesaplama, BuDahaUygun kataloglarındaki güncel en uygun paketler ve aktif cashback limitlerine göre yapılır.</p>
+</article>
+
+<article class="summary-card">
+<span class="summary-kicker">Özeti Paylaş &amp; Takip Et</span>
+<p class="summary-meta">Tasarruf özetini arkadaşlarınla paylaşabilir veya taahhüt bitiş tarihin için ücretsiz takvim hatırlatması kurabilirsin.</p>
+<div class="rontgen-actions">
+<a id="waShare" class="rontgen-btn-primary" href="#" target="_blank" rel="noopener noreferrer">WhatsApp’ta paylaş ↗</a>
+<button id="copyShare" type="button" class="rontgen-btn-sec">Özeti kopyala</button>
+<a class="rontgen-btn-sec" href="tarife-takibi.html#hatirlatma">Hatırlatma kur →</a>
+</div>
+</article>
+</section>
+
+<section><div class="tools"><h2 id="heading" aria-live="polite"></h2></div>
+<div id="offers"></div></section>
+</main>
+</body></html>
