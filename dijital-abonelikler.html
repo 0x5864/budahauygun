@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head><style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F5F5">
+<title>Dijital abonelikler ve cashback eşleştirici · BuDahaUygun</title>
+<link rel="icon" type="image/svg+xml" href="logos/budahauygun-simge.svg?v=denge-1">
+<link rel="icon" type="image/png" href="logos/budahauygun-simge.png?v=denge-1">
+<link rel="stylesheet" href="home.min.css?v=sky-2">
+<link rel="stylesheet" href="internet.min.css?v=customer-1">
+<script defer src="abonelik-catalog.js?v=sub-1"></script>
+<script defer src="abonelik.js?v=sub-1"></script>
+<link rel="stylesheet" href="motion.min.css?v=cream-1">
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="corners.css?v=8px-1">
+<link rel="stylesheet" href="palette.min.css?v=13">
+<link rel="stylesheet" href="page-menus.min.css?v=9">
+<script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=18">
+</head>
+<body class="broadband sub-plans">
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
+<nav class="pageMenus" aria-label="Menü">
+<a class="sister-brand" href="https://aramabul.com/" target="_blank" rel="noopener noreferrer" aria-label="AramaBul’a git"><img src="logos/aramabul-logo.webp" alt="AramaBul" width="112" height="20"></a>
+<details class="nav-burger"><summary aria-label="Menüyü aç"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="burger-panel">
+<div class="burger-primary">
+<a href="mobil.html">Mobil telefon</a>
+<a href="ev-interneti.html">Ev interneti</a>
+<a href="televizyon.html">Televizyon paketleri</a>
+<a href="yurt-disi-internet.html">Yurt dışı internet (eSIM)</a>
+<a href="dijital-abonelikler.html" aria-current="page">Dijital abonelikler</a>
+<a href="trafik-sigortasi.html">Trafik sigortası</a>
+</div>
+<div class="burger-secondary">
+<a href="altyapi-sorgulama.html">Altyapı sorgulama</a>
+<a href="hiz-testi.html">İnternet hız testi</a>
+<a href="cayma-bedeli-hesaplama.html">Cayma bedeli</a>
+<a href="tarife-takibi.html">Taahhüt hatırlatması</a>
+<a href="hakkimizda.html">Hakkımızda ve yöntem</a>
+<a href="hakkimizda.html#bildir">Hatalı fiyat bildir</a>
+</div>
+</div></details>
+</nav>
+</header>
+<main>
+<div id="intro"><div class="intro-copy"><h1>Sana en uygun <em>dijital aboneliği bul</em></h1><p>Netflix, Spotify, YouTube, Disney+, bulut ve yapay zekâ paketlerini kişi başı maliyet ve aktif cashback iadeleriyle karşılaştır.</p></div></div>
+
+<div class="filter-panel esim-panel">
+<div class="filter-row"><strong id="cat-title">Kategori</strong><div id="category" class="esim-chips" role="group" aria-labelledby="cat-title"></div></div>
+<div class="filter-row"><strong id="type-title">Plan tipi</strong><div id="planType" class="esim-chips" role="group" aria-labelledby="type-title"></div></div>
+<div class="filter-row"><strong id="cb-title">Cashback kartı</strong><div id="cashback" class="esim-chips" role="group" aria-labelledby="cb-title"></div></div>
+<div class="filters esim-subfilters">
+<div class="budget"><label for="bill">En yüksek net aylık bütçe</label><input id="bill" type="number" inputmode="numeric" min="0" step="10" placeholder="TL"></div>
+<button id="clear" type="button">Filtreleri temizle</button>
+</div>
+</div>
+
+<div id="subSummary" class="esim-savings" role="status" hidden></div>
+
+<details class="notice-details"><summary>Cashback tavanları ve fiyat kontrol notları (01.01.2027)</summary><p class="notice">Fiyatlar ilgili servislerin resmî web veya Türkiye mağaza listelerinden 01.01.2027 itibarıyla derlenmiştir. ON Dijital (aylık 250 TL tavan) ve Papara (aylık 150 TL ortak tavan) cashback iadeleri yalnızca ilgili platformların kendi web sitelerinden yapılan kart ödemelerinde geçerlidir; App Store / Google Play faturalandırmaları hariç tutulabilir. Sepet hesabında aylık ortak tavan otomatik uygulanır; verilerin yalnızca kendi tarayıcında saklanır.</p></details>
+
+<section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
+<div class="filter-row"><strong>Sıralama</strong><div id="sort" role="group" aria-label="Abonelikleri sırala">
+<button id="sortPrice" type="button" data-key="price">Net fiyat <span aria-hidden="true">↑</span><span aria-hidden="true">↓</span></button>
+</div></div>
+</div>
+<div id="offers"></div></section>
+<details><summary>Aile paketleri ve cashback nasıl hesaplanıyor?</summary><p>Aile ve ortak planlarda toplam aylık ücret maksimum kişi sayısına bölünerek kişi başı maliyet gösterilir. Cashback kartı seçildiğinde her kartın kapsadığı servislerde indirim oranı uygulanır; sepete birden fazla abonelik eklediğinde kartın aylık toplam iade tavanı (ör. ON Dijital 250 TL, Papara 150 TL) aşılmadan gerçek net tutar hesaplanır.</p></details>
+</main>
+</body></html>
