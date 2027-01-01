@@ -1249,6 +1249,23 @@ body.landing .choices a:is(:hover,:focus-visible){box-shadow:0 0 0 2px var(--blu
 body.landing .choices a:is(:hover,:focus-visible) :is(span,b,svg){box-shadow:none!important;scale:none!important;translate:none!important}
 body.landing .choices a::before{display:none!important}
 
+/* Kargo custom desi inputs */
+body.kargo-plans .kargo-dims{gap:10px 14px!important}
+body.kargo-plans .kargo-dims .dims-title{flex:0 0 122px;font-size:13.5px;font-weight:600;color:var(--ink-soft)!important}
+body.kargo-plans .kargo-dims label{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink-soft)!important}
+body.kargo-plans .kargo-dims input{
+  width:68px;height:34px;padding:0 8px;background:var(--box-bg)!important;color:var(--ink)!important;
+  border:1px solid var(--control-border)!important;border-radius:7px;font-size:13.5px;box-shadow:none!important
+}
+body.kargo-plans .desi-badge{
+  display:inline-flex;align-items:center;height:32px;padding:0 10px;margin:0;
+  border-radius:7px!important;background:var(--tint)!important;color:var(--blue)!important;
+  font-size:13px;font-weight:650;white-space:nowrap
+}
+@media(max-width:700px){
+  body.kargo-plans .kargo-dims .dims-title{flex:0 0 100%}
+}
+
 /* Unify Home (body.landing) header, hero typography, spacing & alignment with comparison pages */
 body.landing header{padding:13px 0}
 body.landing main{margin:0 auto;padding:0 0 40px;text-align:left}
