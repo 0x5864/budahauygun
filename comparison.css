@@ -35,6 +35,8 @@ body #finder #clear,body.broadband #clear,body #matrix #dismiss{
 body header .pageMenus details[open] summary,body header .pageMenus details summary:hover,
 body #clear:hover{background:var(--tint)}
 body header .pageMenus details.nav-burger summary{background:var(--box-bg);color:var(--ink)!important;box-shadow:var(--control-shadow)}
+body header .pageMenus a.sister-brand{background:var(--box-bg);box-shadow:var(--control-shadow)}
+body header .pageMenus a.sister-brand:is(:hover,:focus-visible){background:var(--tint)}
 body header .pageMenus details.nav-burger[open] summary,
 body header .pageMenus details.nav-burger summary:hover{background:var(--tint);color:var(--blue)!important;box-shadow:var(--control-shadow)}
 body header .pageMenus .burger-panel{
