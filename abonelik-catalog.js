@@ -492,7 +492,20 @@ const subCatalog = [
     url: 'https://one.google.com/about/plans'
   },
 
-  // --- ChatGPT & Claude ---
+  // --- ChatGPT, Claude, Perplexity, Grok, GitHub Copilot, Midjourney ---
+  {
+    id: 'chatgpt-go',
+    serviceId: 'openai',
+    provider: 'ChatGPT',
+    logo: 'openai.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'ChatGPT Go (App Store TR)',
+    monthly: 249.99,
+    people: 1,
+    note: 'OpenAI’ın ekonomik giriş seviyesi paketi. App Store TR yerel fiyatı.',
+    url: 'https://chatgpt.com/pricing'
+  },
   {
     id: 'chatgpt-plus',
     serviceId: 'openai',
@@ -507,6 +520,19 @@ const subCatalog = [
     url: 'https://chatgpt.com/pricing'
   },
   {
+    id: 'chatgpt-pro-100',
+    serviceId: 'openai',
+    provider: 'ChatGPT',
+    logo: 'openai.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'ChatGPT Pro 100 (App Store TR)',
+    monthly: 5299.99,
+    people: 1,
+    note: 'Yoğun profesyonel kullanım için yüksek limitli Pro paketi.',
+    url: 'https://chatgpt.com/pricing'
+  },
+  {
     id: 'claude-pro',
     serviceId: 'claude',
     provider: 'Claude',
@@ -518,6 +544,111 @@ const subCatalog = [
     people: 1,
     note: 'App Store TR yerel fiyatı ₺999,99/ay (web $20 + kur/vergi ile daha yüksek olabilir).',
     url: 'https://claude.ai/upgrade'
+  },
+  {
+    id: 'perplexity-pro-aylik',
+    serviceId: 'perplexity',
+    provider: 'Perplexity',
+    logo: 'perplexity.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'Perplexity Pro (Aylık · App Store TR)',
+    monthly: 999.99,
+    people: 1,
+    note: 'Canlı web araştırması ve çoklu model erişimi. App Store TR yerel fiyatı.',
+    url: 'https://www.perplexity.ai/pro'
+  },
+  {
+    id: 'perplexity-pro-yillik',
+    serviceId: 'perplexity',
+    provider: 'Perplexity',
+    logo: 'perplexity.svg',
+    category: 'ai',
+    planType: 'annual',
+    name: 'Perplexity Pro (Yıllık Peşin)',
+    monthly: 833.33,
+    annualPrice: 9999.99,
+    people: 1,
+    note: 'App Store TR yıllık tek çekim ₺9.999,99 (aylık ₺833,33). Aylığa göre yılda ₺2.000 tasarruf.',
+    url: 'https://www.perplexity.ai/pro'
+  },
+  {
+    id: 'grok-plus',
+    serviceId: 'grok',
+    provider: 'Grok / X',
+    logo: 'grok.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'X Plus / Grok Plus (Aylık)',
+    monthly: 379.99,
+    people: 1,
+    note: 'Giriş seviyesi Grok ve X abonelik paketi (Türkiye mağaza fiyatı).',
+    url: 'https://x.ai/grok'
+  },
+  {
+    id: 'grok-premium',
+    serviceId: 'grok',
+    provider: 'Grok / X',
+    logo: 'grok.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'X Premium / Grok Premium (Aylık)',
+    monthly: 1749.99,
+    people: 1,
+    note: 'Yüksek limitli Grok erişimi ve X Premium özellikleri (Türkiye mağaza fiyatı).',
+    url: 'https://x.ai/grok'
+  },
+  {
+    id: 'github-copilot-pro',
+    serviceId: 'github',
+    provider: 'GitHub Copilot',
+    logo: 'github.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'Copilot Pro ($10/ay)',
+    monthly: 517.00,
+    people: 1,
+    note: 'Kodlama asistanı ve çoklu model sohbet. $10/ay × ₺51,70 referans kuru.',
+    url: 'https://github.com/features/copilot/plans'
+  },
+  {
+    id: 'github-copilot-pro-plus',
+    serviceId: 'github',
+    provider: 'GitHub Copilot',
+    logo: 'github.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'Copilot Pro+ ($39/ay)',
+    monthly: 2016.30,
+    people: 1,
+    note: 'Yüksek premium istek limiti. $39/ay × ₺51,70 referans kuru.',
+    url: 'https://github.com/features/copilot/plans'
+  },
+  {
+    id: 'midjourney-basic',
+    serviceId: 'midjourney',
+    provider: 'Midjourney',
+    logo: 'midjourney.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'Midjourney Basic ($10/ay)',
+    monthly: 517.00,
+    people: 1,
+    note: 'Aylık 3,3 saat Fast GPU görsel üretimi. $10/ay × ₺51,70 referans kuru.',
+    url: 'https://www.midjourney.com/'
+  },
+  {
+    id: 'midjourney-standard',
+    serviceId: 'midjourney',
+    provider: 'Midjourney',
+    logo: 'midjourney.svg',
+    category: 'ai',
+    planType: 'personal',
+    name: 'Midjourney Standard ($30/ay)',
+    monthly: 1551.00,
+    people: 1,
+    note: 'Aylık 15 saat Fast GPU + sınırsız Relax modu. $30/ay × ₺51,70 referans kuru.',
+    url: 'https://www.midjourney.com/'
   }
 ]
 
