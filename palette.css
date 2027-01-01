@@ -95,3 +95,45 @@ html body.landing > :is(header, main, footer) {
   max-width: none;
   margin-inline: auto;
 }
+
+/* Shared data-entry controls; preserve checkbox, radio and button styles. */
+html body :is(input:not([type]),input:is([type="text"],[type="number"],[type="search"],[type="email"],[type="tel"],[type="url"],[type="password"],[type="date"],[type="time"]),select,textarea){background:#fff!important;border:1px solid #d1d5db!important;box-shadow:none!important;font-size:14px!important;font-weight:400!important}
+html body :is(input:not([type]),input:is([type="text"],[type="number"],[type="search"],[type="email"],[type="tel"],[type="url"],[type="password"],[type="date"],[type="time"]),select,textarea)::placeholder{color:#6b7280!important;font-size:14px!important;font-weight:400!important;opacity:1}
+html body :is(input:not([type]),input:is([type="text"],[type="number"],[type="search"],[type="email"],[type="tel"],[type="url"],[type="password"],[type="date"],[type="time"]),select,textarea):focus-visible{outline:2px solid #145784;outline-offset:2px}
+
+/* Dark mode support across tool & secondary pages matching unified design system */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-bg: #0b1320;
+    --box-bg: #132033;
+    --card-shadow: 0 2px 8px rgba(0,0,0,.35), 0 0 0 1px #2b3e56;
+    --control-shadow: inset 0 0 0 1px #334961;
+  }
+  body, body :where(a,article,aside,b,button,caption,code,dd,details,dialog,div,dt,em,fieldset,footer,form,h1,h2,h3,h4,h5,header,i,input,label,legend,li,main,nav,option,output,p,section,select,small,span,strong,summary,table,td,textarea,th,time) {
+    color: #e8f0fa !important;
+  }
+  body header, body section, body aside .row { border-color: #2b3e56 !important; }
+  body main p, body main small, body main label { color: #b2c7df !important; }
+  body main a:not(.query):not(.brand):not(.sister-brand) { color: #85c2ff !important; }
+  body #start, body #bildir a, body.broadband article a.query,
+  body main button[type=submit], body #apply, body #download,
+  body main button.secondary {
+    background: #1465b6;
+    border-color: #1465b6;
+    color: #fff !important;
+  }
+  body main article img:not(.brand-logo) {
+    background: #d2dde9;
+    border-radius: 6px;
+    padding: 3px 5px;
+  }
+  html body :is(input:not([type]),input:is([type="text"],[type="number"],[type="search"],[type="email"],[type="tel"],[type="url"],[type="password"],[type="date"],[type="time"]),select,textarea) {
+    background: #1a2b43 !important;
+    border-color: #405a7a !important;
+    color: #e8f0fa !important;
+  }
+  html body :is(input:not([type]),input:is([type="text"],[type="number"],[type="search"],[type="email"],[type="tel"],[type="url"],[type="password"],[type="date"],[type="time"]),select,textarea)::placeholder {
+    color: #869fb9 !important;
+  }
+}
