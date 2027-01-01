@@ -3,17 +3,43 @@ const tryFmt = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TR
 const money = tl => tryFmt.format(tl).replace(/,00$/, '')
 
 const STORAGE_KEY = 'bdu_subs_basket_v1'
+const isAiCloud = new URLSearchParams(location.search).get('grup') === 'ai-bulut'
+const activeCatalog = subCatalog.filter(p =>
+  isAiCloud ? (p.category === 'ai' || p.category === 'cloud') : (p.category === 'streaming' || p.category === 'music')
+)
+const activeCategories = subCategories.filter(c =>
+  c.id === 'all' || (isAiCloud ? (c.id === 'ai' || c.id === 'cloud') : (c.id === 'streaming' || c.id === 'music'))
+)
+const activePlanTypes = subPlanTypes.filter(t =>
+  t.id === 'all' || activeCatalog.some(p => p.planType === t.id)
+)
+
 const state = {
   category: 'all',
   planType: 'all',
-  cardId: 'on-dijital',
+  cardId: isAiCloud ? 'none' : 'on-dijital',
   descending: false
+}
+
+if (isAiCloud) {
+  document.title = 'Yapay zekâ ve bulut depolama abonelikleri · BuDahaUygun'
+  const intro = byId('intro')
+  if (intro) {
+    intro.querySelector('h1').innerHTML = 'Sana en uygun <em>yapay zekâ ve bulut planını bul</em>'
+    intro.querySelector('p').textContent = 'ChatGPT, Claude, Gemini, Perplexity, Grok, GitHub Copilot, Midjourney, iCloud+ ve Google One fiyatlarını karşılaştır.'
+  }
+  const cbRow = byId('cashback')?.closest('.filter-row')
+  if (cbRow) cbRow.hidden = true
+  for (const a of document.querySelectorAll('.burger-primary a')) {
+    if (a.getAttribute('href') === 'dijital-abonelikler.html') a.removeAttribute('aria-current')
+    if (a.getAttribute('href') === 'dijital-abonelikler.html?grup=ai-bulut') a.setAttribute('aria-current', 'page')
+  }
 }
 
 function loadBasket() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
-    return new Set(Array.isArray(raw) ? raw.filter(id => subCatalog.some(p => p.id === id)) : [])
+    return new Set(Array.isArray(raw) ? raw.filter(id => activeCatalog.some(p => p.id === id)) : [])
   } catch {
     return new Set()
   }
@@ -26,7 +52,7 @@ function saveBasket() {
 
 function renderFilters() {
   const catEl = byId('category')
-  for (const c of subCategories) {
+  for (const c of activeCategories) {
     const btn = document.createElement('button')
     btn.type = 'button'
     btn.value = c.id
@@ -36,7 +62,7 @@ function renderFilters() {
   }
 
   const typeEl = byId('planType')
-  for (const t of subPlanTypes) {
+  for (const t of activePlanTypes) {
     const btn = document.createElement('button')
     btn.type = 'button'
     btn.value = t.id
@@ -64,7 +90,7 @@ function singlePlanCashback(plan, card) {
 
 function renderBasketSummary() {
   const box = byId('subSummary')
-  const selected = subCatalog.filter(p => basket.has(p.id))
+  const selected = activeCatalog.filter(p => basket.has(p.id))
   if (!selected.length) {
     box.hidden = true
     return
@@ -116,7 +142,7 @@ function refresh() {
   const bill = byId('bill')
   const limit = bill.value !== '' ? Number(bill.value) : Infinity
 
-  const visible = subCatalog
+  const visible = activeCatalog
     .filter(p =>
       (state.category === 'all' || p.category === state.category) &&
       (state.planType === 'all' || p.planType === state.planType)
@@ -228,7 +254,7 @@ byId('bill').oninput = refresh
 byId('clear').onclick = () => {
   state.category = 'all'
   state.planType = 'all'
-  state.cardId = 'on-dijital'
+  state.cardId = isAiCloud ? 'none' : 'on-dijital'
   state.descending = false
   byId('bill').value = ''
   updateSort()
