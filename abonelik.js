@@ -2,7 +2,6 @@ const byId = id => document.getElementById(id)
 const tryFmt = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' })
 const money = tl => tryFmt.format(tl).replace(/,00$/, '')
 
-const STORAGE_KEY = 'bdu_subs_basket_v1'
 const isAiCloud = new URLSearchParams(location.search).get('grup') === 'ai-bulut'
 const activeCatalog = subCatalog.filter(p =>
   isAiCloud ? (p.category === 'ai' || p.category === 'cloud') : (p.category === 'streaming' || p.category === 'music')
@@ -38,20 +37,6 @@ if (isAiCloud) {
     if (a.getAttribute('href') === 'dijital-abonelikler.html') a.removeAttribute('aria-current')
     if (a.getAttribute('href') === 'dijital-abonelikler.html?grup=ai-bulut') a.setAttribute('aria-current', 'page')
   }
-}
-
-function loadBasket() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
-    return new Set(Array.isArray(raw) ? raw.filter(id => activeCatalog.some(p => p.id === id)) : [])
-  } catch {
-    return new Set()
-  }
-}
-
-const basket = loadBasket()
-function saveBasket() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...basket])) } catch {}
 }
 
 function renderFilters() {
@@ -92,43 +77,6 @@ function renderFilters() {
 function singlePlanCashback(plan, card) {
   if (!card.rate || !card.eligibleServices.includes(plan.serviceId)) return 0
   return Math.min(card.monthlyCap, Number((plan.monthly * card.rate).toFixed(2)))
-}
-
-function renderBasketSummary() {
-  const box = byId('subSummary')
-  const selected = activeCatalog.filter(p => basket.has(p.id))
-  if (!selected.length) {
-    box.hidden = true
-    return
-  }
-  box.hidden = false
-  const calc = calcCardCashbackForList(selected, state.cardId)
-  const bestCard = subCashbackCards
-    .filter(c => c.id !== 'none')
-    .map(c => calcCardCashbackForList(selected, c.id))
-    .sort((a, b) => b.cashbackMonthly - a.cashbackMonthly)[0]
-
-  const annualSave = calc.cashbackMonthly * 12
-  let tip = ''
-  if (calc.cashbackMonthly > 0) {
-    tip = `Seçili kart (${calc.card.label.split(' ')[0]}) ile ayda <b>${money(calc.cashbackMonthly)}</b> (yılda <b>${money(annualSave)}</b>) nakit iade alırsın.`
-  } else if (bestCard && bestCard.cashbackMonthly > 0) {
-    tip = `İpucu: <b>${bestCard.card.label}</b> seçersen bu sepette ayda <b>${money(bestCard.cashbackMonthly)}</b> (yılda <b>${money(bestCard.cashbackMonthly * 12)}</b>) geri alabilirsin.`
-  } else {
-    tip = 'Seçili abonelikler için aktif kart cashback kampanyası bulunmuyor; aile veya yıllık planlarla tasarruf edebilirsin.'
-  }
-
-  box.innerHTML = `
-    <div class="sub-sum-head">
-      <div>
-        <strong>Sepetin (${selected.length} abonelik):</strong>
-        Liste <span>${money(calc.grossMonthly)}/ay</span> · Net <b>${money(calc.netMonthly)}/ay</b> (${money(calc.netMonthly * 12)}/yıl)
-      </div>
-      <button type="button" id="clearBasket" class="sub-clear-btn">Sepeti temizle</button>
-    </div>
-    <p class="sub-sum-tip">${tip}</p>
-  `
-  byId('clearBasket').onclick = () => { basket.clear(); saveBasket(); refresh() }
 }
 
 function updateSort() {
@@ -174,13 +122,11 @@ function refresh() {
     list.textContent = bill.validity.valid
       ? 'Bu filtrelere uygun abonelik yok. Filtreleri temizleyerek tekrar dene.'
       : 'Sıfır veya daha büyük bir TL tutarı gir.'
-    renderBasketSummary()
     return
   }
 
   for (const p of visible) {
     const el = document.createElement('article')
-    if (basket.has(p.id)) el.classList.add('picked')
 
     const h3 = document.createElement('h3')
     const logo = new Image()
@@ -239,24 +185,9 @@ function refresh() {
     link.textContent = 'İncele ↗'
     link.setAttribute('aria-label', p.provider + ' ' + p.name + ' incele')
 
-    const pick = document.createElement('label')
-    pick.className = 'pick'
-    const cb = document.createElement('input')
-    cb.type = 'checkbox'
-    cb.checked = basket.has(p.id)
-    cb.onchange = () => {
-      if (cb.checked) basket.add(p.id)
-      else basket.delete(p.id)
-      saveBasket()
-      el.classList.toggle('picked', cb.checked)
-      renderBasketSummary()
-    }
-    pick.append(cb, 'Sepetime ekle')
-
-    el.append(h3, campaign, price, specs, payment, link, pick)
+    el.append(h3, campaign, price, specs, payment, link)
     list.append(el)
   }
-  renderBasketSummary()
 }
 
 byId('bill').oninput = refresh
