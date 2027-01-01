@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head><style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F5F5">
+<title>Yurt dışı internet (eSIM vs Operatör) · BuDahaUygun</title>
+<link rel="icon" type="image/svg+xml" href="logos/budahauygun-simge.svg?v=denge-1">
+<link rel="icon" type="image/png" href="logos/budahauygun-simge.png?v=denge-1">
+<link rel="stylesheet" href="home.min.css?v=sky-2">
+<link rel="stylesheet" href="internet.min.css?v=customer-1">
+<script defer src="esim-catalog.js?v=esim-1"></script>
+<script defer src="esim.js?v=esim-1"></script>
+<link rel="stylesheet" href="motion.min.css?v=cream-1">
+<script defer src="motion.js"></script>
+<link rel="stylesheet" href="corners.css?v=8px-1">
+<link rel="stylesheet" href="palette.min.css?v=13">
+<link rel="stylesheet" href="page-menus.min.css?v=8">
+<script defer src="page-menus.js?v=2"></script>
+<link rel="stylesheet" href="comparison.min.css?v=16">
+</head>
+<body class="broadband esim-plans">
+<header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
+<nav class="pageMenus" aria-label="Menü">
+<details class="nav-burger"><summary aria-label="Menüyü aç"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="burger-panel">
+<div class="burger-primary">
+<a href="mobil.html">Mobil telefon</a>
+<a href="ev-interneti.html">Ev interneti</a>
+<a href="televizyon.html">Televizyon paketleri</a>
+<a href="yurt-disi-internet.html" aria-current="page">Yurt dışı internet (eSIM)</a>
+<a href="trafik-sigortasi.html">Trafik sigortası</a>
+</div>
+<div class="burger-secondary">
+<a href="altyapi-sorgulama.html">Altyapı sorgulama</a>
+<a href="hiz-testi.html">İnternet hız testi</a>
+<a href="cayma-bedeli-hesaplama.html">Cayma bedeli</a>
+<a href="tarife-takibi.html">Taahhüt hatırlatması</a>
+<a href="hakkimizda.html">Hakkımızda ve yöntem</a>
+<a href="hakkimizda.html#bildir">Hatalı fiyat bildir</a>
+</div>
+</div></details>
+</nav>
+</header>
+<main>
+<div id="intro"><div class="intro-copy"><h1>Sana en uygun <em>yurt dışı interneti bul</em></h1><p>Bölge, seyahat süresi ve GB ihtiyacına göre eSIM paketleri ile operatör günlük yurt dışı ücretlerini toplam TL maliyetiyle karşılaştır.</p></div></div>
+
+<div class="filter-panel esim-panel">
+<div class="filter-row"><strong id="region-title">Bölge / Ülke</strong><div id="region" class="esim-chips" role="group" aria-labelledby="region-title"></div></div>
+<div class="filter-row"><strong id="days-title">Seyahat süresi</strong><div id="days" class="esim-chips" role="group" aria-labelledby="days-title"></div></div>
+<div class="filter-row"><strong id="gb-title">En az internet</strong><div id="gauges" class="esim-chips" role="group" aria-labelledby="gb-title"></div></div>
+<div class="filter-row"><strong id="provider-title">Sağlayıcı</strong><div id="provider" role="group" aria-labelledby="provider-title"></div></div>
+<div class="filters esim-subfilters">
+<div class="filter-row"><strong id="type-title">Tür</strong><div class="boxes" role="group" id="type" aria-labelledby="type-title"><label><input type="checkbox" value="esim">eSIM (Sadece veri)</label><label><input type="checkbox" value="roaming">Operatör Roaming</label></div></div>
+<div class="budget"><label for="bill">En yüksek toplam bütçe</label><input id="bill" type="number" inputmode="numeric" min="0" step="10" placeholder="TL"></div>
+<button id="clear" type="button">Filtreleri temizle</button>
+</div>
+</div>
+
+<div id="esimSavings" class="esim-savings" role="status" hidden></div>
+
+<details class="notice-details"><summary>Kur, operatör roaming ve eSIM notları (01.01.2027)</summary><p class="notice">Döviz fiyatları 01.01.2027 TCMB referans kuru (1 USD = ₺51,70) üzerinden TL’ye çevrilir; kart ekstrende banka kuru uygulanır. Operatör günlük yurt dışı ücretleri yalnızca kullanım yapılan günler için alınır; bazı Turkcell Platinum ve Vodafone Red tarifelerinde ücretsiz gün hakkı bulunabilir. eSIM paketleri veri odaklıdır (WhatsApp, FaceTime gibi uygulamalarla görüşme yapılabilir) ve cihazının eSIM desteklemesi gerekir.</p></details>
+
+<section><div class="tools"><h2 id="heading" aria-live="polite"></h2>
+<div class="filter-row"><strong>Sıralama</strong><div id="sort" role="group" aria-label="Seçenekleri sırala">
+<button id="sortPrice" type="button" data-key="price">Toplam fiyat <span aria-hidden="true">↑</span><span aria-hidden="true">↓</span></button>
+</div></div>
+</div>
+<div id="offers"></div></section>
+<details><summary>Toplam seyahat maliyeti nasıl hesaplanıyor?</summary><p>Sabit eSIM paketlerinde ilan edilen USD tutarı referans kurla çarpılır. Kullandığın kadar öde (Roamless FLEX) seçeneğinde seçtiğin GB miktarı GB başı birim ücretle çarpılır. Operatör yurt dışı paketlerinde seçtiğin gün sayısı günlük kullanım ücretiyle çarpılır.</p></details>
+</main>
+<div id="tray" hidden><span id="chosen" role="status"></span><select id="drop" aria-label="Seçilen paketi çıkar"></select><button id="empty" type="button">Temizle</button><button id="compare" type="button">Karşılaştır →</button></div><dialog id="matrix" aria-labelledby="matrixTitle"><div class="matrix-head"><h2 id="matrixTitle">Yurt dışı internet karşılaştırması</h2><button id="dismiss" type="button" aria-label="Kapat">✕</button></div><div id="grid" tabindex="0"></div><p>En düşük toplam maliyet ve günlük ortalama maviyle vurgulanır. Kart ekstrende banka kuru uygulanır.</p></dialog></body></html>
