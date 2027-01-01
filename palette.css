@@ -54,7 +54,7 @@ body #tray #chosen, body #grid td.best, body #grid td.best * {
 }
 
 /* Keep filter choices separate from actions. */
-body header .pageMenus details summary,
+body header .pageMenus details.nav-burger > summary,
 body #finder #clear, body #clear, body #catalog .offer .inspect,
 body #offers article > a, body #profile #compareDetail,
 body #tray :is(#compare,#empty), body #matrix #dismiss,

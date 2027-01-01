@@ -18,10 +18,10 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 <link rel="stylesheet" href="motion.min.css?v=cream-1">
 <script defer src="motion.js"></script>
 <link rel="stylesheet" href="corners.css?v=8px-1">
-<link rel="stylesheet" href="palette.min.css?v=15">
-<link rel="stylesheet" href="page-menus.min.css?v=10">
-<script defer src="page-menus.js?v=2"></script>
-<link rel="stylesheet" href="comparison.min.css?v=24">
+<link rel="stylesheet" href="palette.min.css?v=16">
+<link rel="stylesheet" href="page-menus.min.css?v=11">
+<script defer src="page-menus.js?v=3"></script>
+<link rel="stylesheet" href="comparison.min.css?v=25">
 </head>
 <body class="landing">
 <header><a class="brand" href="./"><picture><source srcset="logos/budahauygun-logo-dark.svg?v=denge-1" media="(prefers-color-scheme: dark)"><img class="brand-logo" src="logos/budahauygun-logo.svg?v=denge-1" alt="BuDahaUygun" width="176" height="36"></picture></a>
@@ -29,8 +29,16 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 <a class="sister-brand" href="https://aramabul.com/" target="_blank" rel="noopener noreferrer" aria-label="AramaBul’a git"><img src="logos/aramabul-logo.webp" alt="AramaBul" width="112" height="20"></a>
 <details class="nav-burger"><summary aria-label="Menüyü aç"><svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></summary><div class="burger-panel">
 <div class="burger-primary">
-<a href="mobil.html">Mobil telefon</a>
-<a href="ev-interneti.html">Ev interneti</a>
+<details class="burger-group"><summary>Mobil telefon</summary><div class="burger-sub">
+<a href="mobil.html">Mobil tarifeleri karşılaştır</a>
+<a href="cayma-bedeli-hesaplama.html">Cayma bedeli hesaplama</a>
+<a href="tarife-takibi.html">Taahhüt hatırlatması</a>
+</div></details>
+<details class="burger-group"><summary>Ev interneti</summary><div class="burger-sub">
+<a href="ev-interneti.html">Ev interneti karşılaştır</a>
+<a href="altyapi-sorgulama.html">Altyapı sorgulama</a>
+<a href="hiz-testi.html">İnternet hız testi</a>
+</div></details>
 <a href="televizyon.html">Televizyon paketleri</a>
 <a href="yurt-disi-internet.html">Yurt dışı internet (eSIM)</a>
 <a href="dijital-abonelikler.html">Dijital abonelikler</a>
@@ -40,10 +48,6 @@ if (['operator','tarife','liste','hat','islem'].some(key => query.has(key)) ||
 </div>
 <div class="burger-secondary">
 <a href="gider-rontgeni.html">Sabit gider röntgeni</a>
-<a href="altyapi-sorgulama.html">Altyapı sorgulama</a>
-<a href="hiz-testi.html">İnternet hız testi</a>
-<a href="cayma-bedeli-hesaplama.html">Cayma bedeli</a>
-<a href="tarife-takibi.html">Taahhüt hatırlatması</a>
 <a href="hakkimizda.html">Hakkımızda ve yöntem</a>
 <a href="hakkimizda.html#bildir">Hatalı fiyat bildir</a>
 </div>

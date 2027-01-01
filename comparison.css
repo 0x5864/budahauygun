@@ -28,28 +28,34 @@ html body,html body :where(header,main,nav,footer,dialog,button,label,div,a,span
 }
 body header{border-color:var(--line);padding-block:13px}
 body .brand,body #intro em,body main summary,body main p a,body footer a{color:var(--blue)!important}
-body header .pageMenus details summary,body header .pageMenus details[open] summary,
+body header .pageMenus details.nav-burger > summary,body header .pageMenus details.nav-burger[open] > summary,
 body #finder #clear,body.broadband #clear,body #matrix #dismiss{
   background:var(--box-bg);color:var(--blue)!important;box-shadow:var(--control-shadow);border:0
 }
-body header .pageMenus details[open] summary,body header .pageMenus details summary:hover,
+body header .pageMenus details.nav-burger[open] > summary,body header .pageMenus details.nav-burger > summary:hover,
 body #clear:hover{background:var(--tint)}
-body header .pageMenus details.nav-burger summary{background:var(--box-bg);color:var(--ink)!important;box-shadow:var(--control-shadow)}
+body header .pageMenus details.nav-burger > summary{background:var(--box-bg);color:var(--ink)!important;box-shadow:var(--control-shadow)}
 body header .pageMenus a.sister-brand{background:var(--box-bg);box-shadow:var(--control-shadow)}
 body header .pageMenus a.sister-brand:is(:hover,:focus-visible){background:var(--tint)}
-body header .pageMenus details.nav-burger[open] summary,
-body header .pageMenus details.nav-burger summary:hover{background:var(--tint);color:var(--blue)!important;box-shadow:var(--control-shadow)}
+body header .pageMenus details.nav-burger[open] > summary,
+body header .pageMenus details.nav-burger > summary:hover{background:var(--tint);color:var(--blue)!important;box-shadow:var(--control-shadow)}
 body header .pageMenus .burger-panel{
   background:var(--box-bg);border:1px solid var(--line);
   box-shadow:0 16px 40px rgba(10,25,45,.16)
 }
-body header .pageMenus .burger-primary a{
-  color:var(--ink)!important;border-bottom-color:var(--line-soft)
+body header .pageMenus .burger-primary > a,
+body header .pageMenus .burger-group > summary{
+  background:transparent;color:var(--ink)!important;border-bottom-color:var(--line-soft);box-shadow:none
 }
-body header .pageMenus .burger-primary a:is(:hover,:focus-visible),
+body header .pageMenus .burger-group{border-bottom-color:var(--line-soft)}
+body header .pageMenus .burger-primary > a:is(:hover,:focus-visible),
+body header .pageMenus .burger-group > summary:is(:hover,:focus-visible),
 body header .pageMenus .burger-secondary a:is(:hover,:focus-visible){
   background:var(--chip-bg)
 }
+body header .pageMenus .burger-sub{background:var(--page-bg)}
+body header .pageMenus .burger-sub a{color:var(--muted)!important}
+body header .pageMenus .burger-sub a:is(:hover,:focus-visible){background:var(--chip-bg);color:var(--ink)!important}
 body header .pageMenus .burger-secondary a{
   color:var(--muted)!important
 }
