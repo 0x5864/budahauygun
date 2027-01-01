@@ -147,7 +147,8 @@ function updatePicking(){
   tray.hidden = !count
   document.body.classList.toggle('picking',Boolean(count))
   byId('chosen').textContent = count + ' / 4 tarife seçildi'
-  byId('compare').disabled = count < 2
+  byId('compare').disabled = count < 1
+  byId('compare').textContent = count === 1 ? 'Detayları gör →' : 'Karşılaştır →'
   const drop = byId('drop')
   drop.replaceChildren(new Option('Seçilen tarifeyi çıkar',''))
   for(const p of pickedPlans) drop.add(new Option(p.provider+' · '+p.name,String(plans.indexOf(p))))
@@ -168,6 +169,7 @@ byId('empty').onclick = () => {pickedPlans.clear();updatePicking()}
 byId('dismiss').onclick = () => matrix.close()
 function renderMatrix(){
   const selected = [...pickedPlans]
+  byId('matrixTitle').textContent = selected.length === 1 ? 'Tarife detayı' : 'Tarife karşılaştırması'
   const table = document.createElement('table')
   const head = table.createTHead().insertRow()
   function cell(row, value, heading=false, best=false){
@@ -184,7 +186,7 @@ function renderMatrix(){
     const remove = document.createElement('button')
     remove.type='button';remove.textContent='Çıkar'
     remove.setAttribute('aria-label',p.provider+' '+p.name+' tarifesini çıkar')
-    remove.onclick=()=>{togglePick(p,false);if(pickedPlans.size<2)matrix.close();else renderMatrix()}
+    remove.onclick=()=>{togglePick(p,false);if(pickedPlans.size<1)matrix.close();else renderMatrix()}
     th.append(document.createElement('br'),remove)
   }
   const body=table.createTBody()
@@ -214,7 +216,7 @@ function renderMatrix(){
   }
   byId('grid').replaceChildren(table)
 }
-byId('compare').onclick=()=>{if(pickedPlans.size>=2){renderMatrix();matrix.showModal()}}
+byId('compare').onclick=()=>{if(pickedPlans.size>=1){renderMatrix();matrix.showModal()}}
 
 function customerType() {
   return byId('customer').querySelector('input:checked').value

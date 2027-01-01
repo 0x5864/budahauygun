@@ -361,7 +361,8 @@ function sync(){
   chosen.forEach(t=>el('drop').add(new Option(label(t),t.id)))
   el('tray').hidden=!n
   document.body.classList.toggle('picking',n>0)
-  el('compare').disabled=n<2
+  el('compare').disabled=n<1
+  el('compare').textContent=n===1?'Detayları gör →':'Karşılaştır →'
   put('chosen',n+' / 4 tarife seçildi')
   for(const box of el('catalog').querySelectorAll('input[type=checkbox]')){
     box.checked=chosen.has(box.value)
@@ -542,7 +543,8 @@ el('catalog').onclick=e=>{
 }
 function matrix(){
   const items=[...chosen.values()]
-  if(items.length<2){el('matrix').close();return}
+  if(items.length<1){el('matrix').close();return}
+  put('matrixTitle',items.length===1?'Tarife detayı':'Tarife karşılaştırması')
   const line=(name,fn,score,format=x=>x)=>{
     const values=items.map(fn)
     const best=score&&values.every(v=>v!=null)?score(...values.map(qty)):null
@@ -678,7 +680,7 @@ if(!selected&&operator<0&&params.has('liste')){
     if(offer)chosen.set(id,offer)
   }
   catalog()
-  if(chosen.size>1)el('compare').click()
+  if(chosen.size>=1)el('compare').click()
   else if(chosen.size===1)location.replace(href([...chosen.values()][0]))
 }
 window.addEventListener('hashchange',()=>{
